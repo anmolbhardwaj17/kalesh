@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:53:18.764Z",
+  "updated": "2026-12-11T14:53:22.179Z",
   "phases": [
     {
       "id": "P0",
@@ -21423,7 +21423,8 @@
       ],
       "created": "2026-11-26T22:07:31.284Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 220
     },
     {
       "id": "P2-492",
@@ -21451,7 +21452,8 @@
       ],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 110
     },
     {
       "id": "P2-493",
@@ -21478,7 +21480,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 60
     },
     {
       "id": "P2-494",
@@ -21506,7 +21509,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 80
     },
     {
       "id": "P2-495",
@@ -21564,7 +21568,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.285Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 200
     },
     {
       "id": "P2-497",
@@ -21591,7 +21596,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 180
     },
     {
       "id": "P2-498",
@@ -21617,7 +21623,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 190
     },
     {
       "id": "P2-499",
@@ -21647,7 +21654,8 @@
       ],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 210
     },
     {
       "id": "P2-500",
@@ -21673,7 +21681,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 230
     },
     {
       "id": "P2-501",
@@ -21728,7 +21737,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 250
     },
     {
       "id": "P2-503",
@@ -21756,7 +21766,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "system",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 360
     },
     {
       "id": "P2-504",
@@ -21782,7 +21793,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.286Z",
       "type": "system",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 300
     },
     {
       "id": "P2-505",
@@ -21868,7 +21880,8 @@
       "notes": [],
       "created": "2026-11-26T22:07:31.287Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 340
     },
     {
       "id": "P2-508",
@@ -42180,7 +42193,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.381Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 10
     },
     {
       "id": "P2X-002",
@@ -42206,7 +42220,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.382Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 20
     },
     {
       "id": "P2X-003",
@@ -42231,7 +42246,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.382Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 30
     },
     {
       "id": "P2X-004",
@@ -42258,7 +42274,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.382Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 40
     },
     {
       "id": "P2X-005",
@@ -42282,7 +42299,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.383Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 50
     },
     {
       "id": "P2X-006",
@@ -42308,7 +42326,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.383Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 70
     },
     {
       "id": "P2X-007",
@@ -42335,7 +42354,8 @@
       "created": "2026-12-11T14:48:45.383Z",
       "type": "tooling",
       "lane": "reel",
-      "look": false
+      "look": false,
+      "order": 90
     },
     {
       "id": "P2X-008",
@@ -42361,7 +42381,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.383Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 100
     },
     {
       "id": "P2X-009",
@@ -42389,7 +42410,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 120
     },
     {
       "id": "P2X-010",
@@ -42415,7 +42437,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 130
     },
     {
       "id": "P2X-011",
@@ -42440,7 +42463,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "planner",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 140
     },
     {
       "id": "P2X-012",
@@ -42465,7 +42489,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "planner",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 150
     },
     {
       "id": "P2X-013",
@@ -42491,7 +42516,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "planner",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 160
     },
     {
       "id": "P2X-014",
@@ -42525,7 +42551,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "reel",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 170
     },
     {
       "id": "P2X-015",
@@ -42551,7 +42578,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.385Z",
       "type": "reel",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 240
     },
     {
       "id": "P2X-016",
@@ -42577,7 +42605,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.386Z",
       "type": "reel",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 260
     },
     {
       "id": "P2X-017",
@@ -42603,7 +42632,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.386Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 270
     },
     {
       "id": "P2X-018",
@@ -42630,7 +42660,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.386Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 280
     },
     {
       "id": "P2X-019",
@@ -42656,7 +42687,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.386Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 290
     },
     {
       "id": "P2X-020",
@@ -42681,7 +42713,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.387Z",
       "type": "system",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 310
     },
     {
       "id": "P2X-021",
@@ -42707,7 +42740,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.387Z",
       "type": "system",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 320
     },
     {
       "id": "P2X-022",
@@ -42735,7 +42769,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.387Z",
       "type": "reel",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 330
     },
     {
       "id": "P2X-023",
@@ -42759,7 +42794,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.387Z",
       "type": "planner",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 350
     },
     {
       "id": "P2X-024",
@@ -42785,7 +42821,8 @@
       "notes": [],
       "created": "2026-12-11T14:48:45.387Z",
       "type": "tooling",
-      "lane": "reel"
+      "lane": "reel",
+      "order": 370
     },
     {
       "id": "P2-1188",
