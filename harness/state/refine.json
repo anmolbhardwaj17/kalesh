@@ -2959,7 +2959,11 @@
       "where": "COP1",
       "what": "no marker on the stolen car; at 112 m it is hard to pick out",
       "from": "P2-1143",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:17.924Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-231",

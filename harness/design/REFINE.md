@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 315 (open 273, closed 42). Open by sev: car 33, 10m 62, 3m 42, perf 28, check 108.
+Rows: 315 (open 272, closed 43). Open by sev: car 33, 10m 61, 3m 42, perf 28, check 108.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 44 (10m 26, 3m 9, perf 1, check 8)
+- hud: 43 (10m 25, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
@@ -103,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (273)
+## Open rows (272)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -295,7 +295,6 @@ None: no system has 2 open rows of one class.
 | R-227 | 12-11 | self | cc_median_fence | - | 10m | old row | old code fence now also draws with the screen shader at 0.55 cover | P2-867 |
 | R-228 | 12-11 | self | world/lanes | - | car | CP east (1286, -1241) | car lanes dead-end about 590 m short of ITO, so COP1 ends there (gp_flee_cop1) | P2-1143 |
 | R-229 | 12-11 | self | world/props | - | car | (232, -1754) | trees stand in the carriageway and stop every car | P2-1143 |
-| R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 |
 | R-231 | 12-11 | self | missions/chaser | - | perf | flee | route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost | P2-1143 |
 | R-232 | 12-11 | self | traffic | - | check | space ring a.hold_u and hold_at (traffic_space_ring.gd) | route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test | P2-1155 |
 | R-233 | 12-11 | self | verify | - | check | traffic_ring_frame_space shot b | the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction | P2-1155 |
@@ -381,7 +380,7 @@ None: no system has 2 open rows of one class.
 | R-314 | 12-11 | self | hud | - | 10m | stolen car | no GPS route or ribbon to a moving car, only the blip, pin and compass mark | P2-1159 |
 | R-315 | 12-11 | self | missions | - | check | gp_passenger_ride PSG1 | fails at ride 0: the fare boards, the same on main's code | P2-1159 |
 
-## Closed rows (42)
+## Closed rows (43)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -426,6 +425,7 @@ None: no system has 2 open rows of one class.
 | R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 | 12-11 by P2-1152: the jeep enters from side arm s476.1:1 at jn10248656815, about 399 m ahead, in both M02 routes |
 | R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 | 12-11 by P2-1159 |
+| R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 | 12-11 by P2-1159 |
 | R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 | 12-11 by P2-1159 |
 
 ## Notes
