@@ -3993,3 +3993,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 17:02 [P2-1175] tagged: lane world, look false
 - 2026-12-11 17:02 [P2-1176] tagged: lane world, look false
 - 2026-12-11 17:02 [P2-1177] tagged: lane world, look false
+- 2026-12-11 17:02 order set: P2-1158, P2-1160, P2-1159, P2-1161, P2-1162, P2-1163, P2-1164, P2-1165, P2-1166, P2-1167, P2-1168, P2-1169, P2-1170, P2-1171, P2-1172, P2-1173, P2-1174, P2-1178, P2-1179
