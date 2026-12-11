@@ -48,6 +48,8 @@
 ## The damage (P2-336, game/vehicles/platform/damage/; game/debug/car_damage_probe.gd):
 ##   damage {measure}, hit {at, dir, kmh, slideKmh, slideDir}, repair, dstate, dapply {state}, dents {on, copies, fill}, frame {keep, diff}
 ## Breaking parts, wheels and engine (P2-337, P2-338): breaks, wheels, debris {spawn, clear}, smoke {fx, copies}
+## Seated bodies in physics cars (P2-1150, game/debug/car_seat_probe.gd): seatcar {tune, side, ahead}, seat {car, seat, look},
+##   seats {measure, show, calls}
 extends Node
 
 const PlatformCars := preload("res://vehicles/platform/platform_cars.gd")
@@ -60,6 +62,7 @@ const PartsProbe := preload("res://debug/car_parts_probe.gd")
 const DamageProbe := preload("res://debug/car_damage_probe.gd")
 const SheetProbe := preload("res://debug/car_sheet_probe.gd")
 const RawModel := preload("res://scenes/carbay/carbay_model.gd")
+const SeatProbe := preload("res://debug/car_seat_probe.gd")
 
 var _ray := PhysicsRayQueryParameters3D.new()
 ## Extra exhaust pictures for the cost probe (exhaust {copies}): the cost of one is the A/B over n of them.
@@ -75,6 +78,10 @@ func hook(_method: String, a: Array) -> Dictionary:
 	var cmd: String = a[0] if a.size() > 0 and a[0] is String else "fit"
 	var o: Dictionary = a[1] if a.size() > 1 and a[1] is Dictionary else {}
 	match cmd:
+		"seat", "seats", "seatcar":
+			# P2-1150: bodies in the seats of physics cars (car_seat_probe.gd, game/ai/car_riders.gd)
+			var sr: Dictionary = await SeatProbe.hook(cmd, o, get_tree())
+			return {"ok": false, "error": "car(%s): %s" % [cmd, sr.error]} if sr.has("error") else {"ok": true, "result": sr}
 		"lights":
 			# every light in the scene (P2-460: what makes a highlight on the glass), {name, kind, pos, energy, specular,
 			# visible, range}

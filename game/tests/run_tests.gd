@@ -166,6 +166,7 @@ const SUITES := [
 	"res://tests/test_boot_preload.gd",
 	"res://tests/test_room_image_cache.gd",
 	"res://tests/test_far_ring.gd",
+	"res://tests/test_car_seats.gd",
 ]
 
 

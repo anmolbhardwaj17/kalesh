@@ -1939,3 +1939,9 @@ Owner, 2026-12-10: "Bro i feel it still doesnt have hud and thes corner graphics
 - Decision: `state().hud` stays the hud(true|false) bool (other tools read it); the saved choices show as `state().progress.settings.hud` and what the HUD runs with as `hud('settings')`.
 - Decision: the subtitle size steps are Normal 1.0 (the signed GTA VI caption size), Large 1.3 and Larger 1.6; reduced motion keeps the fade and drops the slide (HUD.md "reduced motion fades only"), so nothing pops.
 - Why: settings are a player preference, not game progress; the harness relaunch keeps the save folder, so the same file proves they hold after a relaunch.
+
+## 2026-12-11: seats in physics cars come from the pack mount, then a measured table, then an estimate; seated bodies are written before the draw (P2-1150)
+- Decision: `car_seats.gd seat_of` takes a seat from the vehicle pack's `seat_driver` or `seat_front` mount first, then `game/data/vehicles/car_seats.json` by the tune's model (the Ertiga and Innova H-points measured off the mesh profile), then an estimate from the tune's wheelbase, width and roof. Any physics car gets a seat; the measured rows win where the model is known.
+- Decision: one call, `CarRiders.seat(vehicle, seat, look)`, takes a crowd row or a lead id. A crowd row is drawn by a small crowd of its own (the traffic riders' way); a lead is its own rig under the car's Lean node, so a mission sees the same Meera it sees on foot.
+- Decision: crowd transforms are written in `frame_pre_draw`, since a write in `_process` drew the body one physics tick behind the car.
+- Why: missions (the chaser's dark car, the police jeep) need people at the wheel now, without waiting for a mount in every pack, and the offset bar (under 2 cm while driving) is only met when the write follows the last physics step.
