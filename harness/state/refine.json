@@ -3159,7 +3159,11 @@
       "where": "fighter_brain.gd",
       "what": "581 of 600 lines; P3-029 should split out the event reactions before adding more",
       "from": "P2-1146",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T23:40:36.716Z",
+        "by": "P2-1163"
+      }
     },
     {
       "id": "R-247",
