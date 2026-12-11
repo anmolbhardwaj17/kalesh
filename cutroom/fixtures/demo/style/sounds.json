@@ -1,0 +1,10 @@
+{
+  "about": "The sound map of the demo style pack: a cue sheet names these ids, each a file relative to this folder. A cue whose id is not here (and is no file, music track or plate) plays nothing and is listed.",
+  "sounds": {
+    "music_click": "../audio/click_96bpm.wav",
+    "bed_street": "../audio/bed_street.wav",
+    "hit_low": "../audio/cue_hit.wav",
+    "whoosh_air": "../audio/cue_whoosh.wav",
+    "riser_up": "../audio/cue_riser.wav"
+  }
+}
