@@ -4084,3 +4084,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:21 [P2X-006] tagged: lane reel, look auto
 - 2026-12-11 20:22 [P2X-007] tagged: lane reel, look auto
 - 2026-12-11 20:22 [P2-1186] skipped: split into P2-1188 (gameplay: HUD halo as stacked outlines), P2-1189 (world: perf hook and budget judge split 3D and HUD canvas calls) and P2-1190 (world: tile shadow casters); budget call in decisions.md 2026-12-11 'perf_baseline judges 3D and HUD draw calls apart'
+- 2026-12-11 20:22 [P2X-008] tagged: lane reel, look auto
