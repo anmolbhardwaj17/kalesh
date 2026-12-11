@@ -7,6 +7,8 @@
 //   parseFrameRef(v, fps)            a frame number from an integer or 'HH:MM:SS:FF' / 'SS:FF'
 //   readFrames(file, opts)           raw frames as Buffers: { frames, w, h } (rgb24 or gray), selected or all
 //   streamFrames(file, opts, onFrame) the same, frame by frame, for long clips
+//   probeAudio(file) / parseAudioProbe(json)   { duration_s, codec, sample_rate, channels } of the first audio stream
+//   loudness(file) / parseLoudness(text)       { lufs, lra, true_peak_db } from ffmpeg's EBU R128 scanner
 import { spawn, spawnSync } from 'node:child_process';
 
 const ENV = { ffmpeg: 'CUTROOM_FFMPEG', ffprobe: 'CUTROOM_FFPROBE' };
@@ -145,4 +147,50 @@ export function streamFrames(file, { width, height, pix = 'gray' }, onFrame) {
     p.on('error', (e) => reject(e.code === 'ENOENT' ? new Error(`media: ffmpeg not found (set ${ENV.ffmpeg} or put ffmpeg on the PATH)`) : e));
     p.on('close', (code) => (code === 0 ? resolve(n) : reject(new Error(`media: ffmpeg failed (${code}): ${err.trim().split('\n').slice(-1)[0] || 'no message'}`))));
   });
+}
+
+/** Audio probe data from ffprobe JSON (the first audio stream; cover art is skipped). Throws when there is none. */
+export function parseAudioProbe(json) {
+  const streams = (json && json.streams) || [];
+  const a = streams.find((s) => s.codec_type === 'audio');
+  if (!a) throw new Error('media: no audio stream');
+  const dur = Number(a.duration) || Number(json.format && json.format.duration) || 0;
+  return {
+    duration_s: Math.round(dur * 1000) / 1000,
+    codec: a.codec_name || '',
+    sample_rate: Number(a.sample_rate) || 0,
+    channels: Number(a.channels) || 0,
+  };
+}
+
+/** Probes an audio file with ffprobe. */
+export function probeAudio(file) {
+  return parseAudioProbe(JSON.parse(String(run('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]))));
+}
+
+/**
+ * The summary of ffmpeg's ebur128 filter: { lufs, lra, true_peak_db }. Integrated loudness is required; a field the
+ * text lacks is null. Silence reads as -70 LUFS (the filter's floor), which a caller can refuse.
+ */
+export function parseLoudness(text) {
+  const t = String(text || '');
+  const at = t.lastIndexOf('Summary:');
+  const s = at >= 0 ? t.slice(at) : t;
+  const num = (re) => { const m = re.exec(s); return m ? Number(m[1]) : null; };
+  const lufs = num(/\bI:\s*(-?\d+(?:\.\d+)?|-?inf)\s*LUFS/i);
+  if (lufs === null || Number.isNaN(lufs)) throw new Error('media: no integrated loudness in the ebur128 summary');
+  return { lufs, lra: num(/\bLRA:\s*(-?\d+(?:\.\d+)?)\s*LU\b/), true_peak_db: num(/\bPeak:\s*(-?\d+(?:\.\d+)?)\s*dBFS/) };
+}
+
+/** Integrated loudness (LUFS), loudness range (LU) and true peak (dBFS) of a file's audio, by ffmpeg's ebur128 filter. */
+export function loudness(file) {
+  const bin = tool('ffmpeg');
+  const r = spawnSync(bin, ['-nostdin', '-hide_banner', '-nostats', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], { maxBuffer: 1 << 26 });
+  if (r.error) {
+    if (r.error.code === 'ENOENT') throw new Error(`media: ffmpeg not found (set ${ENV.ffmpeg} or put ffmpeg on the PATH)`);
+    throw r.error;
+  }
+  const err = String(r.stderr || '');
+  if (r.status !== 0) throw new Error(`media: ffmpeg failed (${r.status}): ${err.trim().split('\n').slice(-1)[0] || 'no message'}`);
+  return parseLoudness(err);
 }

@@ -1,0 +1,5 @@
+# The music folder: tracks by mood with their sidecars. The media and sidecars are never committed (P2X-005);
+# only this file and README.md are.
+*
+!.gitignore
+!README.md

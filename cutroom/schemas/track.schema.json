@@ -1,0 +1,24 @@
+{
+  "$id": "cutroom/track",
+  "title": "Track sidecar",
+  "description": "The sidecar of one music track in the music folder (<music>/<mood>/<name>.json beside <name>.mp3): where it came from, its licence, the credit line and whether a piece cut to it may be posted. A track with no sidecar, or a sidecar with no licence, is refused.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "source_url", "licence", "credit", "posting_allowed", "stand_in"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "artist": { "type": "string", "minLength": 1 },
+    "mood": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$", "description": "Optional; when given it must equal the mood folder the track sits in." },
+    "source_url": { "type": "string", "minLength": 1, "description": "Where the file came from: the download URL of a stand-in (http or https), or the owner's own words for his tracks." },
+    "page_url": { "type": "string", "pattern": "^https?://", "description": "The page whose licence line was read." },
+    "licence": { "type": "string", "minLength": 1, "description": "The licence line, e.g. CC0-1.0, CC-BY-3.0, CC-BY-4.0, Pixabay-Content-License; owner for the owner's own track." },
+    "licence_url": { "type": "string", "pattern": "^https?://" },
+    "credit": { "type": "string", "description": "The credit line to print with a posted piece. Required to be non-empty for a CC-BY licence." },
+    "posting_allowed": { "enum": ["yes", "no"], "description": "Whether the licence lets a posted piece use the track." },
+    "owner_ok": { "type": "boolean", "description": "The owner said a piece cut to this stand-in may be posted. Absent means no." },
+    "stand_in": { "type": "boolean", "description": "True for a licence-free stand-in, false for the owner's own track." },
+    "bpm": { "type": "number", "exclusiveMinimum": 0, "maximum": 400 },
+    "fetched": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "notes": { "type": "string" }
+  }
+}
