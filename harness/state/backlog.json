@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:49:23.930Z",
+  "updated": "2026-12-11T14:49:27.431Z",
   "phases": [
     {
       "id": "P0",
@@ -21567,7 +21567,10 @@
       "accept": [
         "Each of the 4 rejected cuts fails with at least one reason matching the owner words (the report sets reason and words side by side, 4 of 4)",
         "The piece 1 draft result is printed check by check, and every check names its case (0 checks without a case)",
-        "A run on a 15 s cut takes under 60 s (printed with the load)"
+        "A run on a 15 s cut takes under 60 s (printed with the load)",
+        "Unit tests (vitest) cover the logic including the refusal and edge cases; a test that touches harness state runs on a scratch HARNESS_ROOT copy (HARNESS_STATE=local), never on the real state",
+        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
+        "typecheck and npm run check:merge are green on the final tree (the summary line is in the report)"
       ],
       "deps": [
         "P2-495"
