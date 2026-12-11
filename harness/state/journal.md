@@ -3790,3 +3790,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 06:48 [P2-1140] edited: desc+
 - 2026-12-11 06:48 [P2-1138] skipped: Replaced after its third fail (REPLAN 2026-12-11): the apart rule assumed bodies stay on their lane lines and failed CP (0.82 m overlap, 32.6 to 42.8 s stand). Its work lands as P2-1153 (exit queue rule alone), P2-1154 (sideways offset bound in the ledger, the missing foundation) and P2-1155 (apart rule on the offset bound). WIP stays on branch task/P2-1138-frame-junction-capacity.
 - 2026-12-11 06:48 order set: P2-1153, P2-1154, P2-1155, P2-1140, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 06:49 [P2-1153] start (attempt 1): Exit queue rule alone: a junction request refused only by the queue on its own exit holds no later request by order
