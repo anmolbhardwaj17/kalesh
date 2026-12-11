@@ -1,0 +1,18 @@
+{
+  "$id": "cutroom/stylepack",
+  "title": "Style pack pointers",
+  "description": "The optional <style>/pack.json: where each part of the style pack lives when it is not in the style folder itself. Paths are relative to the style folder.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "about": { "type": "string" },
+    "text": { "type": "string", "pattern": "\\.json$", "description": "The text styles file (kind textstyles). Default text.json in the style folder." },
+    "fonts": { "type": "string", "minLength": 1, "description": "The folder the text styles' font files are in. Default: the text file's folder." },
+    "images": { "type": "string", "minLength": 1, "description": "The folder the text styles' card images are in. Default: the text file's folder." },
+    "sounds": { "type": "string", "pattern": "\\.json$", "description": "The sound map { sounds: { id: file } }, files relative to the map. Default sounds.json." },
+    "looks": { "type": "string", "minLength": 1, "description": "The looks folder. Default looks." },
+    "music": { "type": "string", "minLength": 1, "description": "The music folder; a config's own music path wins. Default music." },
+    "rules": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "The house rule files the pack follows." }
+  }
+}

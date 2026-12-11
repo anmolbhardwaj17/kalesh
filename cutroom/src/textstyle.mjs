@@ -1,6 +1,8 @@
 // Text styles: the style pack's text.json read for one frame size, and every check a title event must pass before
 // anything is drawn. No size, position, font or safe rectangle lives in this file: each comes from the pack.
-//   readTextPack(styleDir)              { file, dir, pack } (validated) or throws a Refusal-shaped error ({ lines })
+//   readTextPack(styleDir)              { file, dir, fontDir, imageDir, pack } (validated) or throws a Refusal-shaped
+//                                       error ({ lines }). The text file, the font folder and the card image folder
+//                                       come from the pack's pack.json when it has one (stylepack.mjs)
 //   frameOf(pack, W, H)                 the shape key (exact size, else orientation), the design frame and its scale
 //   safeArea(pack, frame, platforms)    the safe rectangle and keep-outs in frame pixels (platforms intersect)
 //   titleEvents(edit, pack, frame)      text and card events laid out in frame pixels, with the refusals of the
@@ -12,30 +14,34 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { validate, formatErrors, deriveCuts } from './schemas.mjs';
+import { stylePack } from './stylepack.mjs';
 
 export const TEXT_FILE = 'text.json';
 const refuse = (lines) => Object.assign(new Error(lines.join('\n')), { lines });
 
 /** Reads <style>/text.json and checks it against the textstyles schema and its own cross references. */
 export function readTextPack(styleDir) {
-  const file = path.join(styleDir, TEXT_FILE);
+  const sp = stylePack(styleDir);
+  if (sp.errors.length) throw refuse(sp.errors);
+  const file = sp.text;
+  const fontDir = sp.fonts, imageDir = sp.images;
   if (!fs.existsSync(file)) throw refuse([`text styles: no ${TEXT_FILE} in the style pack ${styleDir}`]);
   let pack;
   try { pack = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { throw refuse([`text styles: ${file} does not parse: ${e.message.split('\n')[0]}`]); }
   const v = validate('textstyles', pack);
   if (!v.ok) throw refuse(formatErrors('text styles', v.errors));
   const errors = [];
-  for (const [fid, f] of Object.entries(pack.fonts)) if (!fs.existsSync(path.join(styleDir, f.file))) errors.push(`text styles: fonts.${fid}.file no file at ${f.file}`);
+  for (const [fid, f] of Object.entries(pack.fonts)) if (!fs.existsSync(path.join(fontDir, f.file))) errors.push(`text styles: fonts.${fid}.file no file at ${f.file}${sp.raw && sp.raw.fonts ? ` in ${sp.raw.fonts}` : ''}`);
   for (const [sid, s] of Object.entries(pack.styles)) {
     s.lines.forEach((l, i) => { if (!pack.fonts[l.font]) errors.push(`text styles: styles.${sid}.lines[${i}].font ${l.font} is not a font of the pack (${Object.keys(pack.fonts).join(', ')})`); });
     if (s.reveal === 'fade' && !s.fade_frames) errors.push(`text styles: styles.${sid}.fade_frames is required for a fade`);
   }
   for (const [cid, c] of Object.entries(pack.cards || {})) {
-    if (!fs.existsSync(path.join(styleDir, c.image))) errors.push(`text styles: cards.${cid}.image no file at ${c.image}`);
+    if (!fs.existsSync(path.join(imageDir, c.image))) errors.push(`text styles: cards.${cid}.image no file at ${c.image}${sp.raw && sp.raw.images ? ` in ${sp.raw.images}` : ''}`);
     if (c.reveal === 'fade' && !c.fade_frames) errors.push(`text styles: cards.${cid}.fade_frames is required for a fade`);
   }
   if (errors.length) throw refuse(errors);
-  return { file, dir: styleDir, pack };
+  return { file, dir: styleDir, fontDir, imageDir, pack };
 }
 
 const orientation = (W, H) => (W > H ? 'wide' : H > W ? 'vertical' : 'square');
@@ -136,7 +142,13 @@ export function titleEvents(edit, packInfo, frame) {
     const width = card.width[keyIn(card.width, frame.W, frame.H)];
     if (!width) { errors.push(`${id}: card ${c.card} has no width for ${frame.key}`); return; }
     const e = common(id, c, card, `card ${c.card}`);
-    if (e) events.push({ ...e, kind: 'card', card: c.card, image: path.join(dir, card.image), width: width * frame.s, design_width: width });
+    if (!e) return;
+    if (card.hold_s !== undefined) {
+      const want = card.hold_s * edit.fps;
+      if (Math.abs(e.out - e.at - want) > 1 + 1e-9) errors.push(`${where(e)} lasts ${e.out - e.at} frames, card ${c.card} holds ${card.hold_s} s (${Math.round(want * 100) / 100} frames at ${edit.fps} fps, one frame either way)`);
+    }
+    events.push({ ...e, kind: 'card', card: c.card, image: path.join(packInfo.imageDir || dir, card.image), width: width * frame.s, design_width: width,
+      field: card.field || null, hold_s: card.hold_s ?? null });
   });
   return { events, errors };
 }
@@ -168,10 +180,11 @@ const sha = (buf) => crypto.createHash('sha1').update(buf).digest('hex');
 /** The key of a rendered title set: the events, the shape and rate, the cuts, the platforms, the pack and its files. */
 export function titlesKey(edit, packInfo, platforms) {
   const { pack, dir, file } = packInfo;
-  const files = [...Object.values(pack.fonts).map((f) => f.file), ...Object.values(pack.cards || {}).map((c) => c.image)].sort();
+  const fontDir = packInfo.fontDir || dir, imageDir = packInfo.imageDir || dir;
+  const files = [...Object.values(pack.fonts).map((f) => path.join(fontDir, f.file)), ...Object.values(pack.cards || {}).map((c) => path.join(imageDir, c.image))].sort();
   return sha(JSON.stringify({
     v: 1, shape: edit.shape, fps: edit.fps, text: edit.text || [], cards: edit.cards || [], cuts: deriveCuts(edit), platforms,
-    pack: sha(fs.readFileSync(file)), files: files.map((f) => [f, sha(fs.readFileSync(path.join(dir, f)))]),
+    pack: sha(fs.readFileSync(file)), files: files.map((f) => [path.relative(dir, f), sha(fs.readFileSync(f))]),
   })).slice(0, 16);
 }
 

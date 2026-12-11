@@ -138,7 +138,7 @@ export async function renderTitles({ cfg, piece, editFile = null, platforms = nu
   let boxes;
   const tr = Date.now();
   try {
-    await session.load(pageHtml({ W, H, events, fonts: packInfo.pack.fonts, fontDir: packInfo.dir }));
+    await session.load(pageHtml({ W, H, events, fonts: packInfo.pack.fonts, fontDir: packInfo.fontDir }));
     boxes = await session.measure();
     // every refusal at once, and all of them before a single frame is shot
     const errs = [...errors, ...boxErrors(events, boxes, safe, 'box')];
@@ -154,7 +154,8 @@ export async function renderTitles({ cfg, piece, editFile = null, platforms = nu
     ink[e.id] = inkBox(rgba[e.id], W, H);
     if (!ink[e.id]) throw new OverlayRefusal([`${e.id}: drew nothing (no pixel with alpha)`]);
   }
-  const inkErrs = boxErrors(events, ink, safe, 'ink');
+  // a card on a field inks the whole frame by design: its image's box was checked above
+  const inkErrs = boxErrors(events.filter((e) => !e.field), ink, safe, 'ink');
   if (inkErrs.length) throw new OverlayRefusal(inkErrs);
 
   fs.mkdirSync(out, { recursive: true });
@@ -166,7 +167,7 @@ export async function renderTitles({ cfg, piece, editFile = null, platforms = nu
     const box = evenBox(ink[e.id], W, H);
     const clip = writeClip(e, rgba[e.id], W, box, edit.fps, clipDir);
     return {
-      id: e.id, kind: e.kind, ...(e.kind === 'text' ? { text: e.text, style: e.style, sizes: e.lines.map((l) => ({ design: l.design_size, px: Math.round(l.size * 100) / 100 })) } : { card: e.card, width: Math.round(e.width) }),
+      id: e.id, kind: e.kind, ...(e.kind === 'text' ? { text: e.text, style: e.style, sizes: e.lines.map((l) => ({ design: l.design_size, px: Math.round(l.size * 100) / 100 })) } : { card: e.card, width: Math.round(e.width), field: e.field, hold_s: e.hold_s }),
       at: e.at, out: e.out, reveal: e.reveal, fade_frames: e.fade_frames, anchor: e.anchor, x: Math.round(e.x * 100) / 100, y: Math.round(e.y * 100) / 100,
       box: boxes[e.id], ink: ink[e.id], clip: { ...clip, x: box.x0, y: box.y0, w: box.w, h: box.h },
     };

@@ -1,7 +1,7 @@
 // The sound mix, file part: `cutroom mix <piece>` reads the piece's cue sheet (sound.json), its edit list and its
 // brief, resolves each cue's source, renders the mix (sound.mjs), masters it to the format row's loudness with
 // ffmpeg, measures the master and writes the report and the timeline view.
-//   readSoundMap(styleDir)          the style pack's sound map: <style>/sounds.json { "sounds": { id: file } }
+//   readSoundMap(styleDir)          the style pack's sound map: <style>/sounds.json (or its pack.json's sounds) { "sounds": { id: file } }, files relative to the map
 //   resolveSource(cue, ctx)         a cue's file: a path, a sound map id, a music track id, a plate's shot id
 //   masterArgs(pre, out, gain, ceil) the ffmpeg arguments of the master pass (pure)
 //   writeWav(file, L, R, rate)      a 32-bit float stereo WAV
@@ -17,6 +17,7 @@ import { beatMap, SR as BEAT_SR } from './beat.mjs';
 import { Refusal } from './assemble.mjs';
 import { RATE, planMix, renderTrack, mixDown, rmsDb, decimate, findOnset, dbToLin } from './sound.mjs';
 import { timelineSheet } from './timeline.mjs';
+import { stylePack } from './stylepack.mjs';
 
 const MEDIA = /\.(wav|mp3|ogg|flac|m4a|aac|opus|mp4|mov|m4v|mkv|webm)$/i;
 /** Measure rate for onsets (Hz), the window of a source matched against the master and the search either side. */
@@ -31,8 +32,10 @@ const MAX_PASSES = 3;
 
 /** The sound map of a style pack: { map: { id: absolute file }, file, errors }. No file: an empty map. */
 export function readSoundMap(styleDir) {
-  const file = styleDir ? path.join(styleDir, 'sounds.json') : null;
   const out = { map: {}, file: null, errors: [] };
+  const sp = styleDir ? stylePack(styleDir) : null;
+  if (sp && sp.errors.length) { out.errors.push(...sp.errors); return out; }
+  const file = sp ? sp.sounds : null;
   if (!file || !fs.existsSync(file)) return out;
   out.file = file;
   let doc;
@@ -41,7 +44,7 @@ export function readSoundMap(styleDir) {
   if (!sounds || typeof sounds !== 'object' || Array.isArray(sounds)) { out.errors.push(`sound map ${file}: "sounds" must be an object of id to file`); return out; }
   for (const [id, f] of Object.entries(sounds)) {
     if (typeof f !== 'string' || !f) out.errors.push(`sound map ${file}: ${id} must name a file`);
-    else out.map[id] = path.resolve(styleDir, f);
+    else out.map[id] = path.resolve(path.dirname(file), f);
   }
   return out;
 }

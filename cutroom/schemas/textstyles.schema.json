@@ -17,7 +17,7 @@
         "additionalProperties": false,
         "required": ["file", "family", "weight"],
         "properties": {
-          "file": { "type": "string", "pattern": "\\.(woff2|woff|ttf|otf)$", "description": "Relative to the style pack folder." },
+          "file": { "type": "string", "pattern": "\\.(woff2|woff|ttf|otf)$", "description": "Relative to the style pack folder (or the fonts folder of its pack.json)." },
           "family": { "type": "string", "minLength": 1 },
           "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
           "italic": { "type": "boolean" },
@@ -105,11 +105,13 @@
         "additionalProperties": false,
         "required": ["image", "width", "reveal", "place"],
         "properties": {
-          "image": { "type": "string", "pattern": "\\.(png|webp|svg)$", "description": "Relative to the style pack folder; its alpha is kept." },
+          "image": { "type": "string", "pattern": "\\.(png|webp|svg)$", "description": "Relative to the style pack folder (or the images folder of its pack.json); its alpha is kept." },
           "width": { "type": "object", "description": "Width in pixels per shape key; the height follows the image.", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } },
           "reveal": { "enum": ["whole", "fade"] },
           "fade_frames": { "type": "integer", "minimum": 1, "maximum": 24 },
-          "place": { "$ref": "#/$defs/place" }
+          "place": { "$ref": "#/$defs/place" },
+          "field": { "$ref": "#/$defs/colour", "description": "A plain full-frame field drawn behind the image (an end card on a clean dark ground). The safe rectangle is checked on the image's box." },
+          "hold_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 30, "description": "How long the card holds; an event that differs by more than one frame is refused." }
         }
       }
     }

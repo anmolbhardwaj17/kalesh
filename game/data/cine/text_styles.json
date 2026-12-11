@@ -1,0 +1,97 @@
+{
+  "about": "P2-492: the one source of Kalesh's text styles and safe areas (harness/design/REELS.md 'Text rules', the owner's numbers). The film package's overlay renderer reads it through harness/film/style/pack.json (fonts in harness/assets/fonts, card images in harness/film/style/cards); the in-game title and subtitle layers (P3-003) read the same file later. Pixels are on each shape's design frame. Positions are the text block's box (the CSS layout box: line height times size per line plus the gaps), as the old reels placed them. The location title appears whole; the subtitle and the hook line fade 4 and 5 frames. No shadow, no box behind a title, no dark patch: only the subtitle has its plain translucent square box. Safe areas on 1080x1920: clear the top 230 px, the bottom 480 px and the right 140 px from y 900 down; the side margin of 60 px is the house's own; the cover keeps the middle 1080x1440 (y 240 to 1680). The end card is the owner's wordmark as uploaded (public/assets/keyart/keyart_kalesh_wordmark.webp), keyed tight off its grey ground by cutroom key (record beside the card), on a clean dark field for 1.2 s. KALESH is never typed in a font. Fonts: Geist and Geist Mono, SIL Open Font License 1.1 (harness/assets/fonts/Geist-OFL.txt).",
+  "colour": "#F2EFE9",
+  "fonts": {
+    "sans_semibold": { "file": "Geist-SemiBold.woff2", "family": "Geist", "weight": 600, "licence": "OFL-1.1" },
+    "sans_medium": { "file": "Geist-Medium.woff2", "family": "Geist", "weight": 500, "licence": "OFL-1.1" },
+    "sans_light": { "file": "Geist-Light.woff2", "family": "Geist", "weight": 300, "licence": "OFL-1.1" },
+    "mono": { "file": "GeistMono-Medium.woff2", "family": "Geist Mono", "weight": 500, "licence": "OFL-1.1" }
+  },
+  "shapes": {
+    "vertical": {
+      "design": [1080, 1920],
+      "safe": {
+        "default": { "rect": [60, 230, 1020, 1440], "avoid": [[940, 900, 1080, 1920]] },
+        "instagram_reels": { "rect": [60, 230, 1020, 1440], "avoid": [[940, 900, 1080, 1920]] },
+        "cover": { "rect": [60, 240, 1020, 1680] }
+      }
+    },
+    "wide": {
+      "design": [1920, 1080],
+      "safe": {
+        "default": { "rect": [96, 54, 1824, 1026] }
+      }
+    }
+  },
+  "styles": {
+    "location": {
+      "lines": [
+        { "font": "sans_semibold", "size": 30, "tracking": 0.01 },
+        { "font": "sans_medium", "size": 26, "tracking": 0.01 },
+        { "font": "mono", "size": 26, "tracking": 0.02 }
+      ],
+      "max_lines": 3,
+      "max_chars": 30,
+      "line_height": 1,
+      "gap": 10,
+      "reveal": "whole",
+      "place": {
+        "vertical": { "anchor": "top-right", "x": 990, "y": 270 },
+        "wide": { "anchor": "top-right", "x": 1810, "y": 96 }
+      }
+    },
+    "subtitle": {
+      "lines": [{ "font": "sans_medium", "size": 34 }],
+      "colour": "#FFFFFF",
+      "max_lines": 1,
+      "max_chars": 42,
+      "line_height": 1.15,
+      "box": { "colour": "rgba(0,0,0,0.55)", "pad": [22, 12] },
+      "reveal": "fade",
+      "fade_frames": 4,
+      "place": {
+        "vertical": { "anchor": "bottom", "x": 540, "y": 1420 },
+        "wide": { "anchor": "bottom", "x": 960, "y": 960 }
+      }
+    },
+    "subtitle_yellow": {
+      "lines": [{ "font": "sans_medium", "size": 34 }],
+      "colour": "#FFD33D",
+      "max_lines": 1,
+      "max_chars": 42,
+      "line_height": 1.15,
+      "box": { "colour": "rgba(0,0,0,0.55)", "pad": [22, 12] },
+      "reveal": "fade",
+      "fade_frames": 4,
+      "place": {
+        "vertical": { "anchor": "bottom", "x": 540, "y": 1420 },
+        "wide": { "anchor": "bottom", "x": 960, "y": 960 }
+      }
+    },
+    "hook": {
+      "lines": [{ "font": "sans_light", "size": 46, "tracking": 0.2 }],
+      "max_lines": 1,
+      "max_chars": 26,
+      "line_height": 1.1,
+      "reveal": "fade",
+      "fade_frames": 5,
+      "place": {
+        "vertical": { "anchor": "center", "x": 540, "y": 820 },
+        "wide": { "anchor": "center", "x": 960, "y": 540 }
+      }
+    }
+  },
+  "cards": {
+    "end": {
+      "image": "kalesh_wordmark.png",
+      "width": { "vertical": 760, "wide": 900 },
+      "field": "#0B0B0C",
+      "hold_s": 1.2,
+      "reveal": "whole",
+      "place": {
+        "vertical": { "anchor": "center", "x": 540, "y": 900 },
+        "wide": { "anchor": "center", "x": 960, "y": 540 }
+      }
+    }
+  }
+}

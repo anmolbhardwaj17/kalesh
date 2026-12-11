@@ -34,6 +34,8 @@
     { "path": "package.json", "vitest": ["harness/bin/mergecheck.test.mjs"] },
     { "path": "vitest.config.ts", "vitest": ["harness/bin/mergecheck.test.mjs"] },
     { "path": "cutroom/", "vitest": ["cutroom/**/*.test.mjs"], "_note": "the film package (P2X-001): its own tests, no game" },
+    { "path": "harness/film/", "vitest": ["harness/film/**/*.test.mjs"], "_note": "Kalesh as the film package's client (P2-492): the style pack and its checks" },
+    { "path": "game/data/cine/text_styles.json", "vitest": ["harness/film/stylepack.test.mjs"], "_note": "P2-492: the one source of the reel text styles, checked against the owner's numbers" },
     { "path": "game/project.godot", "godot": ["test_boot_preload.gd", "test_scene.gd"], "scenarios": ["drive_north"] },
     { "path": "game/tests/run_tests.gd", "godot": ["test_test_dirs.gd", "test_sim_clock.gd"] },
     { "path": "game/tests/check.gd", "godot": ["test_test_dirs.gd", "test_sim_clock.gd"] },
