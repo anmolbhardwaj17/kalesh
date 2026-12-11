@@ -16,6 +16,17 @@
 ##   result           the last move's record ({done: false} while it plays)
 ##   clear            lets any held move go and takes the victim away
 ##   info             the set's moves per lead and the rules' contact ticks
+## P2-1162, the player's melee in play (combat/player_fighter.gd, combat_host.gd, training_dummy.gd). These stage only
+## the dummy; the player fights with the keys (input('attack'|'block'|'dodge'|'interact')):
+##   spawn {kind: 'dummy', distM: 1.6, look, health, id}   a training dummy distM in front of the player, facing it
+##                    (a lead body, by default the next lead): {id, pos, look, health}
+##   swing {id}       the dummy's scripted swing at the player (its first fist move), pressed at the next combat tick:
+##                    {pressTick, startT (sim s), contactTick, contactT (sim s of its contact), move}
+##   state            {player (player_fighter.gd info), dummies {id: state}, hits (the last 32 contacts: by, target,
+##                    move, landed, reason, damage, blocked, knockdown, stagger, hitTick (ticks from the move's start),
+##                    contactTick (combat.json), animTick (the striker's action slot tick), health, t, tick), tick, stepUs}
+##   player {shake}   the camera shake setting for this run (true, false, or null: the profile's setting)
+##   despawn {id}     takes a dummy away (every dummy without id)
 extends Node
 
 const Moves := preload("res://combat/combat_moves.gd")
@@ -27,11 +38,13 @@ const LEADS := ["bittu", "meera", "danny"]
 const VICTIM_M := 1.25
 const PLANT_TOL := 0.025
 const VICTIM := "CombatVictim"
+const Dummy := preload("res://combat/training_dummy.gd")
 ## Ticks the feet are still read after a move hands back to the guard (its cross fade).
 const TAIL := 8
 
 var _rec := {}
 var _rules := {}
+var _dummies := {}
 
 
 func hook(_method: String, a: Array) -> Dictionary:
@@ -61,6 +74,8 @@ func hook(_method: String, a: Array) -> Dictionary:
 				v.queue_free()
 			await fp.ticks(2)
 			return {"ok": true, "result": {"cleared": true}}
+		"spawn", "swing", "state", "player", "despawn":
+			return await _melee(cmd, fp, c, o)
 		"move":
 			var r: Dictionary = await _start(fp, c, o)
 			if r.has("error"):
@@ -70,7 +85,70 @@ func hook(_method: String, a: Array) -> Dictionary:
 					await fp.ticks(1)
 				return {"ok": true, "result": _rec}
 			return {"ok": true, "result": r}
-	return {"ok": false, "error": "combat(cmd): unknown cmd %s (move, result, clear, info)" % cmd}
+	return {"ok": false, "error": "combat(cmd): unknown cmd %s (move, result, clear, info, spawn, swing, state, player, despawn)" % cmd}
+
+
+## The melee commands of P2-1162 (spawn, swing, state, player, despawn).
+func _melee(cmd: String, fp: Node, c: CharacterBody3D, o: Dictionary) -> Dictionary:
+	var pm: Node = fp.mode_node()
+	var fighter: Node = pm.get("fighter") if pm != null else null
+	if fighter == null:
+		return {"ok": false, "error": "combat(%s): the player has no fighter (player_mode.gd)" % cmd}
+	var host: Node = fighter.host
+	for id: String in _dummies.keys():
+		if not is_instance_valid(_dummies[id]):
+			_dummies.erase(id)
+	match cmd:
+		"spawn":
+			if str(o.get("kind", "dummy")) != "dummy":
+				return {"ok": false, "error": "combat(spawn): kind %s (dummy)" % o.get("kind")}
+			var id := str(o.get("id", "dummy"))
+			if _dummies.has(id):
+				_dummies[id].remove()
+				_dummies.erase(id)
+				await fp.ticks(2)
+			var look := str(o.get("look", LEADS[(LEADS.find(str(c.look)) + 1) % 3]))
+			var spot := Moves.mark(c.global_position, float(c.motor.heading), float(o.get("distM", 1.6)))
+			var d: Node = Dummy.new()
+			d.setup(host, c.get_parent() as Node3D, spot.x, spot.z, wrapf(float(c.motor.heading) + PI, -PI, PI), look, id)
+			_dummies[id] = d
+			if o.has("health"):
+				host.core.fighter(id).health = float(o.health)
+			await fp.ticks(2)
+			return {"ok": true, "result": {"id": id, "look": look, "pos": [spot.x, spot.z], "health": host.core.fighter(id).health}}
+		"swing":
+			var d: Node = _dummies.get(str(o.get("id", "dummy")))
+			if d == null:
+				return {"ok": false, "error": "combat(swing): no dummy %s (spawn first)" % o.get("id", "dummy")}
+			d.swing()
+			while d.swing_rec.is_empty():
+				await fp.ticks(1)
+			var r: Dictionary = d.swing_rec.duplicate()
+			if r.has("startT"):
+				r["contactT"] = float(r.startT) + float(r.contactTick) / 60.0
+			if r.has("refused"):
+				return {"ok": false, "error": "combat(swing): refused in phase %s" % r.get("phase", "")}
+			return {"ok": true, "result": r}
+		"state":
+			var out: Dictionary = host.info()
+			out["player"] = fighter.info()
+			out["dummies"] = {}
+			for id: String in _dummies:
+				out.dummies[id] = _dummies[id].info()
+			out.erase("fighters")
+			return {"ok": true, "result": out}
+		"player":
+			if o.has("shake"):
+				fighter.shake_override = o.shake
+			return {"ok": true, "result": {"shake": fighter.shake_on()}}
+		"despawn":
+			for id: String in _dummies.keys():
+				if not o.has("id") or str(o.id) == id:
+					_dummies[id].remove()
+					_dummies.erase(id)
+			await fp.ticks(2)
+			return {"ok": true, "result": {"dummies": _dummies.keys()}}
+	return {"ok": false, "error": "combat(%s)" % cmd}
 
 
 func _start(fp: Node, c: CharacterBody3D, o: Dictionary) -> Dictionary:

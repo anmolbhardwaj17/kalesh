@@ -11,6 +11,7 @@ extends Node
 const OnFoot := preload("res://characters/on_foot.gd")
 const Leads := preload("res://characters/leads.gd")
 const FootCamera := preload("res://camera/on_foot_camera.gd")
+const Fighter := preload("res://combat/player_fighter.gd")
 
 const ENTER_REACH := 2.6
 ## The walk to the door gives up after WALK_MAX_S (the character is put at the door), then getting in or out takes
@@ -36,6 +37,9 @@ var chase_camera: Camera3D
 var vehicle: Node3D
 ## The last switch: {from, to, ticks, s, side, ok}.
 var last_switch := {}
+## The player's melee on foot (P2-1162, combat/player_fighter.gd; it reads the attack, block, dodge and interact keys
+## only while `mode` is "foot").
+var fighter: Node
 
 var _f_was := false
 var _phase_t := 0
@@ -72,6 +76,8 @@ func setup(world: Node3D, start_vehicle: Node3D, chase: Camera3D, cam_parent: No
 	foot_camera.far = chase.far if chase != null else 3000.0
 	cam_parent.add_child(foot_camera)
 	foot_camera.target_path = foot_camera.get_path_to(character)
+	fighter = Fighter.new()
+	fighter.setup(self, character, self)
 	vehicle = start_vehicle
 	if start_vehicle != null:
 		mode = "vehicle"

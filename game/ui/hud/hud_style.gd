@@ -80,7 +80,7 @@ const STYLES := {
 const ICONS := [
 	"star_filled", "star_dim", "chip_witnesses", "chip_clothes", "chip_face", "chip_vehicle", "key_ring", "pad_south",
 	"pad_east", "pad_west", "pad_north", "player_arrow", "north_disc", "waypoint_dot", "objective_dot", "weapon_pistol",
-	"weapon_lathi", "giver_talk", "custom_flag",
+	"weapon_lathi", "giver_talk", "custom_flag", "weapon_fists",
 ]
 ## The panel tint ends: by day a light cool grey, by night a soft navy violet (rgb, then the panel's alpha).
 const TINT_DAY := Color(0.70, 0.71, 0.73, 0.58)

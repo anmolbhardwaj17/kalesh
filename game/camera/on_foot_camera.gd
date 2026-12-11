@@ -45,6 +45,11 @@ const SWAY_SIDE := 0.006
 const SWAY_ROLL := 0.0035
 
 ## [lift (rad, the camera rises over the head and looks down), shoulder share] tried in order when a wall is close.
+## The hit shake (P2-1162, kick()): trauma 0..1 decays at SHAKE_DECAY a second; the camera turns by up to SHAKE_RAD
+## times trauma squared about its yaw, pitch and roll (a turn only: the camera never moves into a wall), at SHAKE_HZ.
+const SHAKE_DECAY := 4.0
+const SHAKE_RAD := 0.03
+const SHAKE_HZ := 23.0
 const POSES := [[0.0, 1.0], [0.0, 0.0], [0.35, 0.5], [0.7, 0.3], [1.05, 0.1], [1.35, 0.0]]
 
 var yaw := 0.0
@@ -68,6 +73,9 @@ var _sway_t := 0.0
 var _pivot_y := NAN
 var _sphere := PhysicsShapeQueryParameters3D.new()
 var _target_id := 0
+## The hit shake now (0..1).
+var trauma := 0.0
+var _shake_t := 0.0
 
 
 func _ready() -> void:
@@ -98,6 +106,11 @@ func snap_behind(h: float) -> void:
 	if t != null and "view_yaw" in t:
 		t.view_yaw = yaw
 	follow(0.0)
+
+
+## A hit's shake (P2-1162, combat/player_fighter.gd; the camera shake setting turns it off there): adds trauma.
+func kick(amount: float) -> void:
+	trauma = clampf(trauma + amount, 0.0, 1.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -216,6 +229,12 @@ func follow(dt: float) -> void:
 		b = b * Basis(Vector3.BACK, SWAY_ROLL * k * sin(ph * 0.5 + 0.6))
 	else:
 		_sway_t = 0.0
+	if trauma > 0.0:
+		_shake_t += dt
+		var k2 := trauma * trauma * SHAKE_RAD
+		var ph := TAU * SHAKE_HZ * _shake_t
+		b = b * Basis.from_euler(Vector3(k2 * sin(ph * 1.13), k2 * sin(ph + 1.7), k2 * 0.6 * sin(ph * 0.71 + 0.4)))
+		trauma = maxf(0.0, trauma - SHAKE_DECAY * dt)
 	global_transform = Transform3D(b, at)
 	if space != null:
 		var feet := t.global_position
