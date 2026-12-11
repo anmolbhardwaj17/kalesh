@@ -306,7 +306,7 @@ func _build_tree() -> void:
 	if not lead_model.is_empty() and Layers.supported(_lib):
 		layers = Layers.new()
 		layers.tree = tree
-		layers.build(bt, "rate", "k", skeleton)
+		layers.build(bt, "rate", "k", skeleton, look_id)
 	else:
 		bt.connect_node("output", 0, "rate")
 	tree.name = "AnimTree"
@@ -386,7 +386,7 @@ func step(dt: float, c_state: String, speed: float, crouched: bool, intent := ""
 		layers.post(dt)
 	# no forced bone update here: body_feel.gd reads the bones it needs (that updates them), and a body it does not
 	# touch is updated by the skeleton itself before it is drawn
-	feel.update(dt, c_state == "ground" and not _shot in ["sit_enter", "sit", "sit_exit", "drive", "vault"])
+	feel.update(dt, c_state == "ground" and not _shot in ["sit_enter", "sit", "sit_exit", "drive", "vault"] and not (layers != null and layers.acting()))
 	var us := Time.get_ticks_usec() - t0
 	if us_ring.size() < 120:
 		us_ring.append(us)

@@ -12,8 +12,13 @@
 ##            its amount a quick rise and a decay over the clip.
 ##   aim      spine aim IK after the tree: the turn to an aim yaw and pitch (relative to where the body faces) shared
 ##            by the spine, chest and upper chest (SHARE), eased by AIM_RATE; the head look of body_feel.gd follows.
-## The legs and the planted feet are never touched by any layer. All three are driven on the sim tick (step()).
+##   action   (P2-1160, anim_actions.gd) the full body action slot between the upper layer and the flinch: one shot
+##            combat moves over the whole body, legs included, when the lead has a combat set (rig/combat_<id>.res).
+## Outside the action slot the legs and the planted feet are never touched by any layer. All are driven on the sim tick
+## (step()).
 extends RefCounted
+
+const Actions := preload("res://characters/anim_actions.gd")
 
 const P := "%GeneralSkeleton:"
 ## Upper body actions: clip, held (true: until cleared) or once, and optionally the one arm that acts ("Left" or
@@ -58,6 +63,8 @@ var _fl_t := 0.0
 var _fl_len := 0.0
 var _fl_strength := 1.0
 var _spine := []
+## The full body action slot (P2-1160), null on a lead with no combat set.
+var actions: Actions
 
 
 ## True when a lead's set has the layer clips.
@@ -66,8 +73,8 @@ static func supported(lib: AnimationLibrary) -> bool:
 
 
 ## Adds the layers between `from` (the node that was the tree's output) and the output of `bt`. `lib_prefix` is the
-## library name the Up_* and Add_* clips are in ("k").
-func build(bt: AnimationNodeBlendTree, from: String, lib_prefix: String, sk: Skeleton3D) -> void:
+## library name the Up_* and Add_* clips are in ("k"); `id` the lead whose combat set feeds the action slot.
+func build(bt: AnimationNodeBlendTree, from: String, lib_prefix: String, sk: Skeleton3D, id := "") -> void:
 	skeleton = sk
 	var up := AnimationNodeBlend2.new()
 	up.filter_enabled = true
@@ -89,7 +96,11 @@ func build(bt: AnimationNodeBlendTree, from: String, lib_prefix: String, sk: Ske
 	bt.connect_node("fl_seek", 0, "fl_anim")
 	var add := AnimationNodeAdd2.new()
 	bt.add_node("flinch", add, Vector2(1100, 0))
-	bt.connect_node("flinch", 0, "upper")
+	var acts := Actions.new()
+	acts.tree = tree
+	var under := acts.build(bt, "upper", id) if id != "" else "upper"
+	actions = acts if under != "upper" else null
+	bt.connect_node("flinch", 0, under)
 	bt.connect_node("flinch", 1, "fl_seek")
 	bt.connect_node("output", 0, "flinch")
 	for n in SHARE:
@@ -167,8 +178,20 @@ func aim(on: bool, yaw := 0.0, pitch := 0.0) -> void:
 	aim_target = Vector2(clampf(yaw, -AIM_YAW_MAX, AIM_YAW_MAX), clampf(pitch, -AIM_PITCH_MAX, AIM_PITCH_MAX)) if on else Vector2.ZERO
 
 
+## A full body move of the action slot (anim_actions.gd act()); false without a combat set or for an unknown move.
+func act(move: String) -> bool:
+	return actions != null and actions.act(move)
+
+
+## True while the action slot shows a move (the body feel lets the feet go).
+func acting() -> bool:
+	return actions != null and actions.acting()
+
+
 ## Before the tree advances: the weights of this tick.
 func pre(dt: float) -> void:
+	if actions != null:
+		actions.pre(dt)
 	if _pending != "":
 		# the shown action eases out; at zero the mask changes and the waiting one starts (it eases in from the
 		# next tick)
@@ -216,4 +239,5 @@ func post(dt: float) -> void:
 
 func info() -> Dictionary:
 	return {"upper": upper_action, "upperW": snappedf(upper_w, 0.001), "flinch": flinch_kind, "flinchAmount": snappedf(flinch_amount, 0.001),
-		"aim": [snappedf(aim_now.x, 0.001), snappedf(aim_now.y, 0.001)], "aimOn": aim_on}
+		"aim": [snappedf(aim_now.x, 0.001), snappedf(aim_now.y, 0.001)], "aimOn": aim_on,
+		"action": actions.info() if actions != null else {}}

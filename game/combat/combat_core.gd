@@ -9,7 +9,9 @@
 ## (knocked down), out (health 0 or knocked out; nothing more lands).
 ##
 ## The combo is a state machine per weapon (melee.<weapon>.combo: moves with windup, active and recovery ticks, so the
-## animation task can retime each move in the data).
+## animation task can retime each move in the data). A move with a `contact` tick (P2-1160: the tick of its clip where
+## the striking hand or foot is furthest forward, written by tools/characters/mixamo_build.mjs --combat) lays its active
+## window round it: windup = contact - active / 2 (windup_of()), so the hit lands on the frame the blow is drawn.
 ##   press(id, "attack")  idle: move 0 starts. In windup or active: the press is buffered. In the recovery of a move that
 ##                        has a next one: the next starts at once. The chain point of a move is the start of its
 ##                        recovery (the end of it for the combo's last move, which then starts move 0); a buffered press
@@ -257,7 +259,7 @@ func _start_move(f: Fighter, i: int) -> void:
 	f.pressed_tick = -1
 	f.struck = {}
 	f.last_combat_tick = tick_now
-	_enter(f, "windup", int(_move(f).windup))
+	_enter(f, "windup", windup_of(_move(f)))
 	_emit("combat:move", {"id": f.id, "weapon": f.weapon, "move": String(_move(f).id), "index": i})
 
 
@@ -509,6 +511,13 @@ func _combo(f: Fighter) -> Array:
 func _move(f: Fighter) -> Dictionary:
 	var c := _combo(f)
 	return c[f.move] if f.move >= 0 and f.move < c.size() else {}
+
+
+## A move's windup in ticks: its contact tick less half its active window when it has one, else its `windup`.
+static func windup_of(m: Dictionary) -> int:
+	if m.has("contact"):
+		return maxi(1, int(m.contact) - int(m.get("active", 1)) / 2)
+	return int(m.get("windup", 1))
 
 
 func _pistol() -> Dictionary:
