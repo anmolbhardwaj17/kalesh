@@ -46,6 +46,8 @@ func _ready() -> void:
 		var kept := continue_arg(OS.get_cmdline_user_args())
 		folder = HARNESS_DIR + (kept if kept != "" else "%d" % OS.get_process_id()) + "/"
 	save = Save.new(folder, "default")
+	# P2-1148: the player settings (the HUD page) hold from boot, before any play scene loads the save
+	save.load_settings()
 	var clock := get_node_or_null("/root/SimClock")
 	if clock != null:
 		clock.sim_tick.connect(_tick)

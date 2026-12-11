@@ -95,6 +95,8 @@ var target_plan := Vector2.INF
 var blip := {}
 var left_m := -1.0
 var route_px := PackedVector2Array()
+## The route line drawn (P2-1148: the HUD page's navigation setting, false for chevrons only; the dot and the distance stay).
+var show_route := true
 var pieces_drawn := 0
 var builds := 0
 var build_ms := 0.0
@@ -365,7 +367,7 @@ func _show_route(gps: Node, xf: Transform2D) -> void:
 		_route.points = left
 	_route.width = ROUTE_GLOW_PX * k / maxf(0.001, scale_px)
 	_route.default_color = col
-	_route.visible = left.size() >= 2
+	_route.visible = left.size() >= 2 and show_route
 	var rm := _route.material as ShaderMaterial
 	rm.set_shader_parameter("player_plan", player_plan)
 	rm.set_shader_parameter("px_per_m", scale_px)

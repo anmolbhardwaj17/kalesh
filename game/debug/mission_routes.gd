@@ -41,6 +41,7 @@ extends Node
 const HudStyle := preload("res://ui/hud/hud_style.gd")
 const HudStyleSheet := preload("res://debug/hud_style_sheet.gd")
 const Info := preload("res://ui/hud/hud_info.gd")
+const HudSettings := preload("res://ui/hud/hud_settings.gd")
 const MissionFrame := preload("res://debug/mission_frame.gd")
 
 
@@ -152,7 +153,11 @@ func _hud(a: Array) -> Dictionary:
 			return {"ok": true, "result": hud.wanted.info()}
 		"weapon":
 			return {"ok": true, "result": hud.weapon.info(hud.motion.info().get("weapon", {}))}
-	return {"ok": false, "error": "hud(cmd): cmd is info, layout, demo, minimap, compass, hints, map, subs, say, givers, style, wanted or weapon, or hud(true|false) (got '%s')" % cmd}
+		"settings":
+			# P2-1148, read only: the HUD page's choices, what the HUD runs with, the last write to the profile
+			return {"ok": true, "result": {"settings": hud.settings.info(), "applied": HudSettings.applied(hud),
+				"loaded": hud.settings_loaded, "write": hud.settings_write, "layout": hud.motion.layout, "motion": hud.motion.info()}}
+	return {"ok": false, "error": "hud(cmd): cmd is info, layout, demo, minimap, compass, hints, map, subs, say, givers, style, wanted, weapon or settings, or hud(true|false) (got '%s')" % cmd}
 
 
 ## hud('minimap', {probe}) (P2-1119): a bright white card drawn on a canvas layer under the HUD behind the left half

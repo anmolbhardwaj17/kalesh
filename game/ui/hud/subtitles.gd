@@ -14,6 +14,7 @@
 ## Hidden with the HUD (pause, a card that covers the HUD, the map screen, fly mode, no player): it asks Hud.hidden.
 ## In the group "hud" (hud(false) hides it). Debug: hud('subs') is info() plus Lines.info().
 ## Show and hide go through the HUD's motion module (Hud.motion, group "subtitles").
+## P2-1148: the HUD page's subtitle size (Hud.settings.subtitle_k(): 1.0, 1.3 or 1.6 times the caption style).
 extends CanvasLayer
 
 const Style := preload("res://ui/hud/hud_style.gd")
@@ -36,6 +37,8 @@ const DEVANAGARI := Vector2i(0x0900, 0x097F)
 
 var show_speaker := false
 var k := 1.0
+## The caption size factor of the HUD page (P2-1148).
+var size_k := 1.0
 var _box: VBoxContainer
 var _speaker: Label
 var _line: Label
@@ -68,6 +71,12 @@ func _ready() -> void:
 	_speaker = _label(_box)
 	_line = _label(_box)
 	_box.visible = false
+
+
+func _size_k() -> float:
+	var hud := get_node_or_null("/root/Hud")
+	var st: Variant = hud.get("settings") if hud != null else null
+	return float(st.subtitle_k()) if st != null else 1.0
 
 
 static func _config() -> Dictionary:
@@ -194,17 +203,18 @@ static func base_line(screen: Vector2, k: float, h: float, feet_y: float, hud_ba
 func _fill(cur: Dictionary) -> void:
 	var screen := get_viewport().get_visible_rect().size
 	k = maxf(0.5, screen.y / 1080.0)
-	var sig := "%d|%s|%.3f|%s|%.1f" % [_seq, screen, k, show_speaker, Style.day_now]
+	size_k = _size_k()
+	var sig := "%d|%s|%.3f|%s|%.1f|%.2f" % [_seq, screen, k, show_speaker, Style.day_now, size_k]
 	if sig == _sig:
 		return
 	_sig = sig
 	var c := caption_of(cur)
 	_text = c.text
 	_fallback = c.fallback
-	Style.apply(_line, "caption", k)
-	Style.apply(_speaker, "caption", k * 0.8)
+	Style.apply(_line, "caption", k * size_k)
+	Style.apply(_speaker, "caption", k * size_k * 0.8)
 	_speaker.label_settings.font_color = Style.TEXT_DIM
-	var px := Style.px("caption", k)
+	var px := Style.px("caption", k * size_k)
 	_wrapped = wrap_rows(_text, _line.label_settings.font, px, screen.x * MAX_W_FRAC)
 	_line.text = "\n".join(_wrapped)
 	_speaker.text = str(cur.get("speaker", "")) if show_speaker else ""
@@ -358,6 +368,6 @@ func info() -> Dictionary:
 		"startOverlapPx": _overlap(pr, start) if shown else 0.0, "prompt": _rect(prompt),
 		"promptOverlapPx": _overlap(pr, prompt) if shown else 0.0, "devanagari": devanagari_count(_line.text) if shown else 0,
 		"feetY": snappedf(float(hud.get("feet_y")), 0.1) if hud != null and hud.get("feet_y") != null else -1.0,
-		"feetGap": snappedf(FEET_GAP * k, 0.1),
+		"feetGap": snappedf(FEET_GAP * k, 0.1), "sizeK": size_k,
 		"maxWidth": snappedf(get_viewport().get_visible_rect().size.x * MAX_W_FRAC, 0.1),
 		"screen": [get_viewport().get_visible_rect().size.x, get_viewport().get_visible_rect().size.y]}
