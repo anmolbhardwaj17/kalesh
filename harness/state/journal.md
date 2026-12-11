@@ -4185,3 +4185,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 21:42 refine R-301 added from P2X-005 [check] film music: no real Punjabi, Delhi pop or Bollywood stand-in; those mood folders are empty until the owner's tracks arrive
 - 2026-12-11 21:42 refine R-302 added from P2X-005 [check] film music: music files live only in the reel worktree's gitignored folder; a fresh clone must refetch from the sidecar URLs
 - 2026-12-11 21:42 refine R-303 added from P2X-005 [check] film music: stand-ins peak above 0 dBTP (up to +0.7); the mix must limit before posting
+- 2026-12-11 21:42 [P2-493] start (attempt 1): Beat map: the grid, the sections and the drop of a track, with a picture of it
