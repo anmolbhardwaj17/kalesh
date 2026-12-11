@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T13:46:56.979Z",
+  "updated": "2026-12-11T13:52:51.149Z",
   "phases": [
     {
       "id": "P0",
@@ -41312,7 +41312,7 @@
       "agent": "content-writer",
       "priority": 2,
       "kind": "content",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T11:29:24.635Z",
@@ -41321,7 +41321,10 @@
       "lane": "gameplay",
       "look": false,
       "order": 10,
-      "started": "2026-12-11T13:46:56.979Z"
+      "started": "2026-12-11T13:46:56.979Z",
+      "done": "2026-12-11T13:52:51.132Z",
+      "summary": "M03.json (31 lines) and M04.json (30 lines) cover 6 of 6 beats each; barks.json 41 barks, at least 3 per kind; ui.csv 49 new keys, no duplicates; 0 Devanagari in hinglish, longest 67 chars; voice and sfx requests registered. Independent Sonnet reader: 17 of 20 natural, the 3 flagged lines (plus the same wording in bk_370) rewritten to its suggestions; respect read: no flags, no em dashes. check:merge OK (writer run).",
+      "commit": "d1974d9b3"
     },
     {
       "id": "P2-1159",

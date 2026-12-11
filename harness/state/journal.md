@@ -4012,3 +4012,5 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 17:03 [P3-035] deps now: P3-002, P3-019, P2-1147, P2-1161
 - 2026-12-11 17:03 [P3-040] deps now: P3-026, P3-028, P3-032, P3-033, P3-035, P3-039, P2-1171, P2-1172
 - 2026-12-11 19:16 [P2-1158] start (attempt 1): M03 and M04 text: mission lines, combat barks, police barks, UI words, Hinglish captions
+- 2026-12-11 19:22 [P2-1158] done: M03.json (31 lines) and M04.json (30 lines) cover 6 of 6 beats each; barks.json 41 barks, at least 3 per kind; ui.csv 49 new keys, no duplicates; 0 Devanagari in hinglish, longest 67 chars; voice and sfx requests registered. Independent Sonnet reader: 17 of 20 natural, the 3 flagged lines (plus the same wording in bk_370) rewritten to its suggestions; respect read: no flags, no em dashes. check:merge OK (writer run).
+- 2026-12-11 19:22 refine R-279 added from P2-1158 [3m] story: three M03 captions are 61 to 67 characters; trim to 60 when the captions get a length pass

@@ -3524,6 +3524,18 @@
       "what": "marking a milestone changes harness/data/milestones.json but leaves harness/data/map/manifest.json with the old hash, so mapdata.test drifts each time; re-export the manifest in the milestone command",
       "from": "P2-1184",
       "state": "open"
+    },
+    {
+      "id": "R-279",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "story",
+      "class": "",
+      "sev": "3m",
+      "where": "game/data/lines/M03.json",
+      "what": "three M03 captions are 61 to 67 characters; trim to 60 when the captions get a length pass",
+      "from": "P2-1158",
+      "state": "open"
     }
   ],
   "notes": [
