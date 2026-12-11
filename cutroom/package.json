@@ -24,6 +24,9 @@
     "./conform": "./src/conform.mjs",
     "./conform_check": "./src/conform_check.mjs",
     "./assemble": "./src/assemble.mjs",
+    "./sound": "./src/sound.mjs",
+    "./mix": "./src/mix.mjs",
+    "./timeline": "./src/timeline.mjs",
     "./adapters/footage": "./adapters/footage/index.mjs"
   },
   "engines": {

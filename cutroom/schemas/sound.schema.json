@@ -1,34 +1,171 @@
 {
   "$id": "cutroom/sound",
   "title": "Sound cue sheet",
-  "description": "The sound designer's cue sheet on the timeline of the cut: music edit, bed, stems, hits, whooshes, the riser, the one silence, J and L leads.",
+  "description": "The sound designer's cue sheet on the timeline of the cut (frames at the edit's rate): the music edit from its beat map, the bed, the stems of the plates, hits, whooshes, the riser, the one silence, J and L leads, ducks and fades. cutroom mix renders it to the loudness of the format row.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["piece", "fps", "loudness_lufs", "cues"],
+  "required": [
+    "piece",
+    "fps",
+    "loudness_lufs",
+    "cues"
+  ],
   "properties": {
-    "piece": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
-    "fps": { "enum": [24, 25, 30, 50, 60] },
-    "loudness_lufs": { "type": "number", "minimum": -30, "maximum": -6 },
-    "true_peak_db": { "type": "number", "maximum": 0 },
+    "piece": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "fps": {
+      "enum": [
+        24,
+        25,
+        30,
+        50,
+        60
+      ]
+    },
+    "loudness_lufs": {
+      "type": "number",
+      "minimum": -30,
+      "maximum": -6,
+      "description": "Integrated loudness of the mix. Must equal the format row's audio.loudness_lufs."
+    },
+    "true_peak_db": {
+      "type": "number",
+      "maximum": 0,
+      "description": "True peak ceiling in dBTP. Defaults to the format row's audio.true_peak_dbtp."
+    },
     "cues": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "kind", "at", "frames"],
+        "required": [
+          "id",
+          "kind",
+          "at",
+          "frames"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
-          "kind": { "enum": ["music", "bed", "stem", "hit", "whoosh", "riser", "silence", "sfx", "voice"] },
-          "source": { "type": "string", "minLength": 1, "description": "A sound id of the style pack's sound map or a file. Not used by a silence." },
-          "source_in": { "type": "integer", "minimum": 0 },
-          "at": { "type": "integer", "minimum": 0, "description": "Timeline frame." },
-          "frames": { "type": "integer", "minimum": 1 },
-          "gain_db": { "type": "number", "minimum": -60, "maximum": 12 },
-          "fade_in": { "type": "integer", "minimum": 0 },
-          "fade_out": { "type": "integer", "minimum": 0 },
-          "lead": { "enum": ["J", "L"] },
-          "lead_frames": { "type": "integer", "minimum": 1, "maximum": 60 }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          },
+          "kind": {
+            "enum": [
+              "music",
+              "bed",
+              "stem",
+              "hit",
+              "whoosh",
+              "riser",
+              "silence",
+              "sfx",
+              "voice"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A sound id of the style pack's sound map (<style>/sounds.json), a music track id of the music folder, a shot id of the piece's final plates (a stem), or a file relative to the piece folder. Not used by a silence."
+          },
+          "source_in": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Source frame (at the sheet's rate) heard at the cue's `at` frame. A stem whose source is a shot of the edit defaults to that clip's in frame."
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Timeline frame of the cue: where the picture it belongs to starts. A J lead starts the audio lead_frames earlier."
+          },
+          "frames": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Length on the timeline. An L lead carries the audio lead_frames past it."
+          },
+          "gain_db": {
+            "type": "number",
+            "minimum": -60,
+            "maximum": 12
+          },
+          "fade_in": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fade_out": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lead": {
+            "enum": [
+              "J",
+              "L"
+            ],
+            "description": "J: the audio starts lead_frames before `at` (sync kept: the source starts that much earlier too). L: the audio runs lead_frames past at + frames."
+          },
+          "lead_frames": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "description": "Length of the J or L lead. Default half a second."
+          },
+          "from_beat": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Music only: the beat of the track's beat map heard at `at`."
+          },
+          "drop_at": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Music only: the timeline frame where the beat map's drop lands (sets the start point)."
+          },
+          "edits": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Music only: section edits on the grid, in play order. At source beat at_beat the music jumps to source beat to_beat (a 10 ms crossfade).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "at_beat",
+                "to_beat"
+              ],
+              "properties": {
+                "at_beat": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "to_beat": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "duck": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "A marked hit: the bed and the music go down by these amounts for the cue's frames (2 frame attack before it, release after).",
+            "properties": {
+              "bed_db": {
+                "type": "number",
+                "minimum": -40,
+                "maximum": 0
+              },
+              "music_db": {
+                "type": "number",
+                "minimum": -40,
+                "maximum": 0
+              },
+              "release": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60
+              }
+            }
+          }
         }
       }
     }
