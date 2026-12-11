@@ -3808,3 +3808,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 07:26 refine R-211 added from P2-835 [check] road_bollard: needs a dated photo of this kind
 - 2026-12-11 07:26 refine R-212 added from P2-835 [3m] traffic_cone: cleaner and brighter than the photo, sleeve edge steps
 - 2026-12-11 07:26 refine R-213 added from P2-835 [check] lookdev: 3 m cells frame the bollard small
+- 2026-12-11 07:27 [P2-867] start (attempt 1): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
