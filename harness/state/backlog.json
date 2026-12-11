@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:04:59.640Z",
+  "updated": "2026-12-11T15:05:04.004Z",
   "phases": [
     {
       "id": "P0",
@@ -42803,7 +42803,7 @@
     },
     {
       "id": "P2X-024",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Edit list export for DaVinci Resolve (FCPXML)",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Stretch. `cutroom export-timeline <piece> --format fcpxml` writes the conformed edit as an FCPXML 1.9 timeline (clips with in and out, cuts, audio tracks, markers on the beats) that DaVinci Resolve imports, for hand finishing of a hero piece. The Resolve bridge on the owner's machine can then grade and render with him present (it asks before any render). The unattended path stays ffmpeg and never needs Resolve. Opening the file in Resolve is the owner's try, never a check of this ticket. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
