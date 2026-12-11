@@ -216,12 +216,12 @@ describe('mission template and the travel budget', () => {
     expect(out.map((o) => o.id)).toEqual(['P4-901']);
   });
 
-  it('the real drive_times.json: M02 passes, M12 passes as a journey, M01 leg 2 (5.6 min auto) fails as the final map says', () => {
+  it('the real drive_times.json: M02 passes, M12 passes as a journey, M01 passes with its long legs 2 and 3 marked for dialogue', () => {
     const real = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'design', 'map', 'roads', 'drive_times.json'), 'utf8'));
     const b = budgetOf(tpl);
     expect(checkMission('M02', real, { budget: b }).ok).toBe(true);
     expect(checkMission('M12', real, { budget: b }).ok).toBe(true);
-    expect(checkMission('M01', real, { budget: b }).problems.join(' ')).toMatch(/M01 leg 2 \(auto\): 5\.6 min/);
+    expect(checkMission('M01', real, { budget: b }).ok).toBe(true);
   });
 
   it('travel_budget.mjs prints FAIL and exits 1 on the fixture file', () => {

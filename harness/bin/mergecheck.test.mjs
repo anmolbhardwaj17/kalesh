@@ -205,7 +205,7 @@ describe('mergecheck cli', () => {
   it('--dry with --changed prints the plan and runs nothing', () => {
     const out = execFileSync('node', [CLI, '--dry', '--changed', 'harness/bin/quickset.mjs'], { cwd: ROOT, encoding: 'utf8' });
     expect(out).toMatch(/merge check plan: 1 changed files \(simulated by --changed\)/);
-    expect(out).toMatch(/harness\/bin\/quickset.test.mjs \(sibling test\)/);
+    expect(out).toMatch(/harness\/bin\/quickset.test.mjs \(sibling test[,)]/);
     expect(out).toMatch(/smoke: none/);
     expect(out).toMatch(/--dry, nothing run/);
   });
