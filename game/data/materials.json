@@ -148,6 +148,7 @@
     "res://world/infra/tunnel_mural_inside.gdshader": "tunnel_mural",
     "res://world/infra/tunnel_glow.gdshader": "emit_tunnel",
     "res://world/plots/fence.gdshader": "plot_fence",
+    "res://world/plots/fence_screen.gdshader": "plot_fence",
     "res://world/plots/paint.gdshader": "plot_paint",
     "res://world/vegetation/foliage.gdshader": "foliage",
     "res://vehicles/shaders/vehicle_b.gdshader": "vehicle_body",
@@ -210,6 +211,9 @@
     "res://vehicles/platform/car_contact.gdshader": "shade, not a surface: the screen space contact shadow decal under traffic and parked cars (P2-639, game/vehicles/platform/contact_shadow.gd)",
     "res://render/shaders/bird_flock.gdshader": "a particles process shader, no surface: the wheeling pigeon flock over a chowk (P2-058)",
     "res://render/shaders/bird_card.gdshader": "the draw pass of the pigeon flock (P2-058): unshaded camera-facing bird cards, not a library surface",
-    "res://world/landmarks/flag_cloth.gdshader": "the national flag's cloth on a landmark mast (P2-058, red_fort_gate.gd): its own tricolour and wind motion, not a library surface"
+    "res://world/landmarks/flag_cloth.gdshader": "the national flag's cloth on a landmark mast (P2-058, red_fort_gate.gd): its own tricolour and wind motion, not a library surface",
+    "res://ui/hud/minimap_glass.gdshader": "HUD canvas (P2-1119, P2-1120), not a world surface: the minimap's frosted glass",
+    "res://ui/hud/minimap_roads.gdshader": "HUD canvas (P2-1119, P2-1120), not a world surface: the minimap's road lines",
+    "res://ui/hud/minimap_route.gdshader": "HUD canvas (P2-1119, P2-1120), not a world surface: the minimap's route line"
   }
 }
