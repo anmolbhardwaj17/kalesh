@@ -4153,3 +4153,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 20:40 refine R-285 added from P2-1160 [3m] combat anim: the right dodge mirrored; no real left dodge clip and no shot read
 - 2026-12-11 20:43 [P2X-001] done: cutroom/ is a self-contained node package: doctor CLI (5 config parts ok; a wrong flag prints usage, exit 2; a broken adapter names its missing method), adapter contract subjects/scout/capture with a validator, 6 schemas (brief, plan, edit, sound, look, delivery) each refusing a bad file with the field named (13 tests), cuts derived from clips. Guard: 0 project words or paths in 30 files. check:merge OK 4d27e89bc.
 - 2026-12-11 20:43 refine R-286 added from P2X-001 [check] cutroom: the root tsc syntax check does not cover cutroom/*.mjs yet; vitest imports catch syntax errors for now
+- 2026-12-11 20:43 [P2X-002] start (attempt 1): Footage adapter: a folder of clips as plates, with the demo project
