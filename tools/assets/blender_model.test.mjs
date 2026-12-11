@@ -24,6 +24,23 @@ describe('blender_model.mjs planModel', () => {
     expect(planModel(['cp_column', '--out'], { exists: yes }).exit).toBe(2);
     expect(planModel(['cp_column', '--nope', 'x'], { exists: yes }).exit).toBe(2);
   });
+  it('--bake passes the rest to the bake and refuses its own --low or --out (P2-968)', () => {
+    const p = planModel(['k4_window_bay', '--bake', '--wear', 'all', '--lookdev', 'used'], { exists: yes });
+    expect(p.kind).toBe('k4_window_bay');
+    expect(p.bake).toEqual(['--wear', 'all', '--lookdev', 'used']);
+    expect(planModel(['k4_window_bay'], { exists: yes }).bake).toBe(null);
+    expect(planModel(['k4_window_bay', '--bake', '--low', 'x.glb'], { exists: yes }).exit).toBe(2);
+    expect(planModel(['k4_window_bay', '--bake', '--out', 'd'], { exists: yes }).exit).toBe(2);
+  });
+  it('the K4 pieces have a model script, a recipe and a kind script that is not a code build (P2-968)', () => {
+    for (const kind of ['k4_window_bay', 'k4_balcony_bay']) {
+      expect(fs.existsSync(path.join(ROOT, 'tools', 'assets', 'blender_models', `${kind}.py`)), kind).toBe(true);
+      expect(fs.existsSync(path.join(ROOT, 'tools', 'assets', 'bake_recipes', `${kind}.py`)), kind).toBe(true);
+      const gd = fs.readFileSync(path.join(ROOT, 'game', 'world', 'props', 'kinds', `${kind}.gd`), 'utf8');
+      expect(gd, kind).toContain('const SOURCE := "blender_model"');
+      expect(gd, kind).not.toMatch(/func build\(/);
+    }
+  });
   it('every piece of kits.json pieces.cp has a model script, a recipe and a kind script that is not a code build', () => {
     const kits = JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'world', 'kits', 'kits.json'), 'utf8'));
     const pieces = Object.values(kits.pieces.cp.pieces);

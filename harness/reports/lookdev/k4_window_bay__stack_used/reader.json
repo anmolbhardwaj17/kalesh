@@ -1,0 +1,43 @@
+{
+ "asset": "k4_window_bay__stack_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "K4-02/K4-03 series, 2023-11-30, Sourabh.biswas003, CC BY-SA 4.0",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "k4_window_bay__stack_used"
+ ],
+ "bar": "common",
+ "minutes": 10,
+ "rows": [
+  {
+   "differs": "Back 3/4 view: the back wall is missing or culled. Only the chhajja bars float in the air in three rows with nothing behind them. Seen from behind or the air, it reads as floating sticks.",
+   "notice": 10
+  },
+  {
+   "differs": "Repetition: nine identical bays, same windows, same chhajja, same stain, in a rigid grid. Reads copy-pasted at 10 m. The photo wall has varied paint and wear.",
+   "notice": 10
+  },
+  {
+   "differs": "Chhajja: a thin pale dash over each window, weak at noon. It is not the strong shadow line the board describes. It only shows well at 22:00 under the lamp.",
+   "notice": 10
+  },
+  {
+   "differs": "Colour: warm yellow buff and a bit saturated, against faded cream or orange paint in the photo and board. Acceptable for plaster.",
+   "notice": 3
+  },
+  {
+   "differs": "Wear: even mottling only. No damp streaks at the base, no paint fade, no soot, as the board asks.",
+   "notice": 3
+  },
+  {
+   "differs": "Form: a blank three floor slab with no arch, parapet or tank. These are other kit pieces, out of scope. Close bay has a grille, ventilator and sill, as the photo.",
+   "notice": 0
+  },
+  {
+   "differs": "No speckle, dither or moire at 10 m or 31 m. The far view reads as a small tan block with a window grid.",
+   "notice": 0
+  }
+ ]
+}

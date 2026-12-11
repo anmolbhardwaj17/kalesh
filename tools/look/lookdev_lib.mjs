@@ -15,8 +15,9 @@ One game run (shoot.mjs, the heavy lock), then the sheet:
   --size w,h           the asset's width and height in metres for the framing (default: game/data/props_street.json)
   --date <YYYY-MM-DD>  the sheet's date (default: today)
   --out <file.jpg>     the sheet path (default above)
-  --aim <y,d[,fov]>    the near cells stand d m off on the ground and look up at y m, through a fov degree lens
-                       when given (a tall mast's head: 8.8,5,28)
+  --aim <y,d[,fov[,eye]]>  the near cells stand d m off on the ground and look up at y m, through a fov degree lens
+                       when given (a tall mast's head: 8.8,5,28); eye: their eye height (default 1.6 m), level with
+                       y for a square on elevation with no lens taper (a 3 by 3 stack: 4.8,10,60,4.8)
   --light-cal          the light calibration on (game arg --light-cal=on, P2-831): the sheet says light rig: calibrated
   --sheet-only         no game run: draw the sheet again from the shots already taken
 
@@ -59,7 +60,7 @@ export function parseLookdevArgs(argv) {
   }
   if (o.aim !== null) {
     const s = o.aim.split(',').map(Number);
-    if ((s.length !== 2 && s.length !== 3) || !(s[0] > 0 && s[0] <= 40) || !(s[1] >= 1 && s[1] <= 30) || (s.length === 3 && !(s[2] >= 10 && s[2] <= 60))) return { ok: false, error: `--aim "${o.aim}" is not y,d[,fov] in metres and degrees (the height the near cells look at, their distance, a narrower lens)` };
+    if ((s.length < 2 || s.length > 4) || !(s[0] > 0 && s[0] <= 40) || !(s[1] >= 1 && s[1] <= 30) || (s.length >= 3 && !(s[2] >= 10 && s[2] <= 60)) || (s.length === 4 && !(s[3] > 0 && s[3] <= 40))) return { ok: false, error: `--aim "${o.aim}" is not y,d[,fov[,eye]] in metres and degrees (the height the near cells look at, their distance, a narrower lens, their eye height)` };
     o.aim = s;
   }
   if (o.date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(o.date)) return { ok: false, error: `--date "${o.date}" is not YYYY-MM-DD` };
@@ -88,6 +89,8 @@ export const VIEWS = [
 // (1.7 m) 10 m off, as a player sees it.
 // (P2-1011) `aim` [y, d, fov?]: the near cells stand d m off on the ground (eye 1.6 m) and look up at y m over the
 // stage, through a narrower lens when fov is given (a tall mast's head and glass: lamp_street_pole --aim 8.8,5,28).
+// (P2-968) aim[3]: the near cells' eye height instead of 1.6 m (level with y: a stacked facade square on, its
+// verticals parallel, not tapered by a lens looking up).
 export function posesFor(size, origin = [0, 0.15, 0], mount = 0, aim = null) {
   const [w, h] = size;
   const t = Math.tan((FOV * Math.PI) / 360);
@@ -99,7 +102,7 @@ export function posesFor(size, origin = [0, 0.15, 0], mount = 0, aim = null) {
     const aimed = !!aim && kind === 'near';
     const d = hung ? 1.6 : aimed ? aim[1] : kind === 'near' ? near : far;
     const a = (az * Math.PI) / 180;
-    const eye = aimed ? 1.6 : mount > 0 ? (kind === 'near' ? ty - origin[1] - 1.2 : 1.7) : kind === 'near' ? Math.max(1.6, ty + 0.4) : Math.max(1.7, ty + 0.6);
+    const eye = aimed ? (aim[3] ?? 1.6) : mount > 0 ? (kind === 'near' ? ty - origin[1] - 1.2 : 1.7) : kind === 'near' ? Math.max(1.6, ty + 0.4) : Math.max(1.7, ty + 0.6);
     const r = (x) => Math.round(x * 1000) / 1000;
     const shown = hung ? 2 : d;
     const tyv = aimed ? origin[1] + aim[0] : ty;

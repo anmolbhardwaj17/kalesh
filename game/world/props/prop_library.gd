@@ -163,9 +163,6 @@ static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> Sh
 	var key := "%s|%s" % [kind_id, id]
 	if _own_cache.has(key):
 		return _own_cache[key]
-	var m := ShaderMaterial.new()
-	m.shader = OWN_SHADER
-	m.resource_name = "prop_own_%s" % id
 	var albedo: Array[Texture2D] = []
 	var rough: Array[Texture2D] = []
 	for st: String in WEAR_STATES:
@@ -175,10 +172,22 @@ static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> Sh
 		albedo.append(load(pa) as Texture2D)
 		var pr := Kinds.wear_path(kind_id, "roughness", st)
 		rough.append(load(pr) as Texture2D if ResourceLoader.exists(pr) else null)
+	var m := own_material_from(kind_id, id, src, albedo, rough)
+	_own_cache[key] = m
+	return m
+
+
+## (P2-968) prop_baked.gdshader for a slot from the given wear states' maps (WEAR_STATES order; none: the model's own
+## albedo is the one state), with the kind's VARY for the slot. own_material passes the library's maps; the look-dev
+## stack (lookdev_stack.gd) passes a bake's, so the stack draws the game's material and its variation.
+static func own_material_from(kind_id: String, id: String, src: BaseMaterial3D, albedo: Array[Texture2D], rough: Array[Texture2D]) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = OWN_SHADER
+	m.resource_name = "prop_own_%s" % id
 	if albedo.is_empty():
 		albedo.append(src.albedo_texture)
 		rough.append(null)
-	var has_rough := not rough.has(null)
+	var has_rough := rough.size() == albedo.size() and not rough.has(null)
 	for i in WEAR_STATES.size():
 		var j := mini(i, albedo.size() - 1)
 		m.set_shader_parameter("albedo_%s" % WEAR_STATES[i], albedo[j])
@@ -194,9 +203,43 @@ static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> Sh
 	m.set_shader_parameter("has_ao", src.ao_enabled and src.ao_texture != null)
 	if src.ao_texture != null:
 		m.set_shader_parameter("ao_tex", src.ao_texture)
+	_vary(m, (Kinds.info(kind_id).get("vary", {}) as Dictionary).get(id, {}))
 	Lib.tag(m, id)
-	_own_cache[key] = m
 	return m
+
+
+## (P2-968) A slot's per instance variation from its kind's VARY row (prop_baked.gdshader): tint (0..1, the plaster
+## tints' strength), wear (shift the wear state by the seed), curtain (the curtains' authored colour, hex: the slot's
+## light texels take the instance's curtain colour), open {rect: [x0, x1, y0, y1] on the face in the model's space,
+## z: behind this model z, share: of instances}.
+static func _vary(m: ShaderMaterial, v: Dictionary) -> void:
+	if v.is_empty():
+		return
+	m.set_shader_parameter("vary_tint", float(v.get("tint", 0.0)))
+	m.set_shader_parameter("vary_wear", bool(v.get("wear", false)))
+	if v.has("curtain"):
+		m.set_shader_parameter("vary_curtain", true)
+		var c := Color(str(v["curtain"])).srgb_to_linear()
+		m.set_shader_parameter("curtain_ref", Vector3(c.r, c.g, c.b))
+	var op: Dictionary = v.get("open", {})
+	if not op.is_empty():
+		var r: Array = op["rect"]
+		m.set_shader_parameter("open_rect", Vector4(float(r[0]), float(r[1]), float(r[2]), float(r[3])))
+		m.set_shader_parameter("open_z", float(op.get("z", 0.0)))
+		m.set_shader_parameter("open_share", float(op.get("share", 0.0)))
+
+
+## (P2-968) The seed of a placed piece's variation (prop_baked.gdshader), 0..1, fixed by its place like wear_state.
+static func vary_seed(at: Vector3) -> float:
+	var h := hash(Vector3i(roundi(at.x * 10.0), roundi(at.y * 10.0), roundi(at.z * 10.0)) * 7 + Vector3i(1, 3, 5))
+	return float(absi(h) % 10007) / 10007.0
+
+
+## (P2-968) The MultiMesh custom data of a piece: its wear state (red, wear_custom) and its variation seed (green).
+static func vary_custom(state: int, at: Vector3) -> Color:
+	var c := wear_custom(state)
+	c.g = vary_seed(at)
+	return c
 
 
 ## (P2-1056) The kalesh_tiling record of a baked slot (tools/assets/blender_bake.mjs stampTiling: {set, tile_m, px_per_m,

@@ -3,9 +3,15 @@
 ## COLS bays across by ROWS storeys, each bay stepped by its own LOD0 width and height, so a piece that only reads as
 ## part of a building (the K3 office bay: its floor band carried at its head, band over window ribbon over band) is
 ## judged as it stands on a slab front. Look-dev only.
+## (P2-968) A kind with VARY (a repeated piece that varies per instance from one mesh) draws the game's material
+## (prop_library.gd own_material_from, prop_baked.gdshader) with this bake's wear states, each bay with the state asked
+## and its own seed from its place (prop_library.gd vary_seed, as mass_pieces.gd gives a placed piece), so the stack
+## shows the variation the game gives.
 extends RefCounted
 
 const Baked := preload("res://scenes/lookdev/lookdev_baked.gd")
+const PropLib := preload("res://world/props/prop_library.gd")
+const Kinds := preload("res://world/props/prop_kinds.gd")
 const SUFFIX := "__stack_"
 const COLS := 3
 const ROWS := 3
@@ -54,11 +60,57 @@ static func build(kind: String, state: String) -> Node3D:
 		return null
 	var root := Node3D.new()
 	root.name = "Stack_%s" % kind
+	var vary: Dictionary = Kinds.info(kind).get("vary", {})
+	var maps := _maps(kind) if not vary.is_empty() else {}
+	var mats := {}
 	for r in ROWS:
 		for c in COLS:
-			var n := Baked.load_node(kind, state)
+			var n := Baked.load_node(kind, "" if not maps.is_empty() else state)
 			if n == null:
 				continue
 			n.position = Vector3((float(c) - float(COLS - 1) * 0.5) * step.x, float(r) * step.y, 0.0)
+			if not maps.is_empty():
+				_dress(n, kind, Baked.STATES.find(state), PropLib.vary_seed(n.position), maps, mats)
 			root.add_child(n)
 	return root
+
+
+## (P2-968) The bake's wear states' albedo and roughness ({albedo: [Texture2D], rough: [Texture2D]} in STATES order), or
+## {} when the bake has no wear states (the stack then draws the look-dev materials as before).
+static func _maps(kind: String) -> Dictionary:
+	var dir := Baked.dir_of(kind)
+	var albedo: Array[Texture2D] = []
+	var rough: Array[Texture2D] = []
+	for st: String in Baked.STATES:
+		var a := Baked._tex(dir.path_join("%s_albedo_%s.png" % [kind, st]))
+		if a == null:
+			return {}
+		albedo.append(a)
+		rough.append(Baked._tex(dir.path_join("%s_roughness_%s.png" % [kind, st])))
+	if rough.has(null):
+		rough.clear()
+	return {"albedo": albedo, "rough": rough}
+
+
+## (P2-968) One bay drawn with the game's material of each textured slot (shared across the stack in `mats`), its wear
+## state and its seed set per mesh as the instance uniforms the game's custom data stands for.
+static func _dress(n: Node3D, kind: String, state: int, seed: float, maps: Dictionary, mats: Dictionary) -> void:
+	for v: Node in n.find_children("*", "MeshInstance3D", true, false):
+		var mi := v as MeshInstance3D
+		var own := false
+		for k in mi.mesh.get_surface_count():
+			var src := mi.mesh.surface_get_material(k) as BaseMaterial3D
+			if src == null or src.albedo_texture == null or src.resource_name.begins_with("emit_"):
+				continue
+			var id := src.resource_name
+			if not mats.has(id):
+				var albedo: Array[Texture2D] = []
+				albedo.assign(maps["albedo"])
+				var rough: Array[Texture2D] = []
+				rough.assign(maps["rough"])
+				mats[id] = PropLib.own_material_from(kind, id, src, albedo, rough)
+			mi.set_surface_override_material(k, mats[id])
+			own = true
+		if own:
+			mi.set_instance_shader_parameter("state", maxi(state, 0))
+			mi.set_instance_shader_parameter("seed", seed)

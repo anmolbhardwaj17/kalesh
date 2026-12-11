@@ -1,0 +1,47 @@
+{
+ "asset": "k4_balcony_bay__stack_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "K4-02/K4-03 series, 2023-11-30, Sourabh.biswas003, CC BY-SA 4.0",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "k4_balcony_bay__stack_used"
+ ],
+ "bar": "common",
+ "minutes": 8,
+ "rows": [
+  {
+   "differs": "Balcony rails run as continuous bands across all three floors, so the front looks like an arcade of verandas. Board says one balcony per wing on the first floor, or DDA stacks (K4-11). Reads plausible for DDA flats but heavy for a Lodhi block.",
+   "notice": 10
+  },
+  {
+   "differs": "Repetition: identical door, window and rail in all nine bays, rigid grid. Reads copy-pasted at 10 m and from the air.",
+   "notice": 10
+  },
+  {
+   "differs": "Rail colour: dark thin steel rail reads clearly at 10 m and gives a strong horizontal line. Good. At 22:00 it goes near black but still reads.",
+   "notice": 0
+  },
+  {
+   "differs": "Form: slab is tall and tapers strongly in the 3/4 views. No arch, parapet railing or tank. Chhajja over the balcony door is hard to see in the stack.",
+   "notice": 10
+  },
+  {
+   "differs": "Colour: warm tan plaster, slightly more saturated than faded cream. Back face is a dull brown with a double door, flatter than the front.",
+   "notice": 3
+  },
+  {
+   "differs": "Wear: balcony slab edge and plaster are clean. No damp streaks, soot or paint fade. Close shots show only light mottling.",
+   "notice": 3
+  },
+  {
+   "differs": "Close bake: balcony projects about 1 m with a vertical-picket rail, as the board. Door is rich brown timber. Rail posts look a bit thin at 3 m.",
+   "notice": 3
+  },
+  {
+   "differs": "No speckle, dither or moire at 10 m or 31 m.",
+   "notice": 0
+  }
+ ]
+}
