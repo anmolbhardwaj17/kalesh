@@ -3512,6 +3512,18 @@
       "what": "the jeep has no car for about 12 s after the dark car is lost on the CP circle, until an arm ahead is found",
       "from": "P2-1152",
       "state": "open"
+    },
+    {
+      "id": "R-278",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "task.mjs milestone",
+      "what": "marking a milestone changes harness/data/milestones.json but leaves harness/data/map/manifest.json with the old hash, so mapdata.test drifts each time; re-export the manifest in the milestone command",
+      "from": "P2-1184",
+      "state": "open"
     }
   ],
   "notes": [

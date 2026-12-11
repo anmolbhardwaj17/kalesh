@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T11:32:53.604Z",
+  "updated": "2026-12-11T11:32:57.246Z",
   "phases": [
     {
       "id": "P0",
@@ -42035,12 +42035,15 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T11:32:20.364Z",
       "type": "fix",
-      "started": "2026-12-11T11:32:29.529Z"
+      "started": "2026-12-11T11:32:29.529Z",
+      "done": "2026-12-11T11:32:57.227Z",
+      "summary": "Fixed the three window reds of 2026-12-11: re-exported the map manifest (stale milestones.json hash after M02 went playable), the travel budget test now expects M01 to pass (leg 2 is 4.8 min on the real drive_times.json, was 5.6), and the merge check plan pattern allows the ', last 0 s' suffix. The three files pass (68 tests); check:merge OK 8175f5d71.",
+      "commit": "8175f5d71"
     },
     {
       "id": "P2-1185",

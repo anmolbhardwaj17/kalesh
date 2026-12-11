@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 277 (open 239, closed 38). Open by sev: car 32, 10m 57, 3m 39, perf 24, check 87.
+Rows: 278 (open 240, closed 38). Open by sev: car 32, 10m 57, 3m 39, perf 24, check 88.
 
 ## How to use it
 
@@ -24,7 +24,7 @@ None: no system has 2 open rows of one class.
 - missions: 13 (car 1, 10m 3, 3m 4, check 5)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
-- harness: 6 (check 6)
+- harness: 7 (check 7)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - vehicles: 6 (car 2, 10m 1, 3m 2, check 1)
 - combat: 5 (check 5)
@@ -93,7 +93,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (239)
+## Open rows (240)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -336,6 +336,7 @@ None: no system has 2 open rows of one class.
 | R-275 | 12-11 | self | missions | - | 3m | M02 Meera | her shirt is the built model's darker khaki; a lighter tone needs a Meera model update | P2-1152 |
 | R-276 | 12-11 | self | missions | - | 3m | M02 jeep meet | Meera cannot be read from the chase camera at 14 m; only the placed windscreen shot shows her | P2-1152 |
 | R-277 | 12-11 | self | missions | - | car | M02 jeep | the jeep has no car for about 12 s after the dark car is lost on the CP circle, until an arm ahead is found | P2-1152 |
+| R-278 | 12-11 | self | harness | - | check | task.mjs milestone | marking a milestone changes harness/data/milestones.json but leaves harness/data/map/manifest.json with the old hash, so mapdata.test drifts each time; re-export the manifest in the milestone command | P2-1184 |
 
 ## Closed rows (38)
 
