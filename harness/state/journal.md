@@ -4176,3 +4176,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 21:25 refine R-296 added from P2-1189 [perf] world: 3D draw calls 996 sit 4 under the look fail line of 1000 with no HUD in them; any world addition at the boot view fails (P2-1190 targets 900)
 - 2026-12-11 21:25 refine R-297 added from P2-1189 [check] harness: the window tool named in the project rules does not exist; the window is run by hand and the two draw call counts show only in the verify perf table
 - 2026-12-11 21:25 [P2-1190] start (attempt 1): Tile shadow casters: flat ground and roads cast no shadow, plot statics cast through one merged shadow-only mesh per tile
+- 2026-12-11 21:29 [P2X-004] done: cutroom board: status, next, brief commands; walks a piece's format row stage by stage, refuses missing, invalid or stale outputs, one fix round then SHELVED; role briefs under 4 KB with skills from crew/roles.json. vitest cutroom 101/101 (board 16/16), guard 0 project words, docpaths green. check:merge OK c3502f2cb.
+- 2026-12-11 21:29 refine R-298 added from P2X-004 [check] film board: only the format row's master shape is filmed; other shapes (1920x1080 cut) have no stage output yet
+- 2026-12-11 21:29 refine R-299 added from P2X-004 [check] film board: beat map and listen sheet are not editor or sound inputs until P2-493 lands
+- 2026-12-11 21:29 refine R-300 added from P2X-004 [check] film board: preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there

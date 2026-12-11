@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:55:49.731Z",
+  "updated": "2026-12-11T15:59:45.713Z",
   "phases": [
     {
       "id": "P0",
@@ -42292,14 +42292,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.382Z",
       "type": "tooling",
       "lane": "reel",
       "order": 40,
-      "started": "2026-12-11T15:46:38.162Z"
+      "started": "2026-12-11T15:46:38.162Z",
+      "done": "2026-12-11T15:59:45.696Z",
+      "summary": "cutroom board: status, next, brief commands; walks a piece's format row stage by stage, refuses missing, invalid or stale outputs, one fix round then SHELVED; role briefs under 4 KB with skills from crew/roles.json. vitest cutroom 101/101 (board 16/16), guard 0 project words, docpaths green. check:merge OK c3502f2cb.",
+      "commit": "c3502f2cb"
     },
     {
       "id": "P2X-005",

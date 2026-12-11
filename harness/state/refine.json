@@ -3752,6 +3752,42 @@
       "what": "the window tool named in the project rules does not exist; the window is run by hand and the two draw call counts show only in the verify perf table",
       "from": "P2-1189",
       "state": "open"
+    },
+    {
+      "id": "R-298",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film board",
+      "class": "",
+      "sev": "check",
+      "where": "plates and previs stages",
+      "what": "only the format row's master shape is filmed; other shapes (1920x1080 cut) have no stage output yet",
+      "from": "P2X-004",
+      "state": "open"
+    },
+    {
+      "id": "R-299",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film board",
+      "class": "",
+      "sev": "check",
+      "where": "brief",
+      "what": "beat map and listen sheet are not editor or sound inputs until P2-493 lands",
+      "from": "P2X-004",
+      "state": "open"
+    },
+    {
+      "id": "R-300",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "film board",
+      "class": "",
+      "sev": "check",
+      "where": "preflight",
+      "what": "preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there",
+      "from": "P2X-004",
+      "state": "open"
     }
   ],
   "notes": [

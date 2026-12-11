@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 297 (open 259, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 96.
+Rows: 300 (open 262, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 99.
 
 ## How to use it
 
@@ -39,6 +39,7 @@ None: no system has 2 open rows of one class.
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
 - boot: 3 (perf 2, check 1)
+- film board: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
@@ -100,7 +101,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (259)
+## Open rows (262)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -363,6 +364,9 @@ None: no system has 2 open rows of one class.
 | R-295 | 12-11 | self | hud | - | 3m | speed readout edge | reader: the new edge on KM/H is a touch tighter and crisper than the old soft halo in magnified crops | P2-1188 |
 | R-296 | 12-11 | self | world | - | perf | perf_baseline boot view | 3D draw calls 996 sit 4 under the look fail line of 1000 with no HUD in them; any world addition at the boot view fails (P2-1190 targets 900) | P2-1189 |
 | R-297 | 12-11 | self | harness | - | check | window.mjs | the window tool named in the project rules does not exist; the window is run by hand and the two draw call counts show only in the verify perf table | P2-1189 |
+| R-298 | 12-11 | self | film board | - | check | plates and previs stages | only the format row's master shape is filmed; other shapes (1920x1080 cut) have no stage output yet | P2X-004 |
+| R-299 | 12-11 | self | film board | - | check | brief | beat map and listen sheet are not editor or sound inputs until P2-493 lands | P2X-004 |
+| R-300 | 12-11 | self | film board | - | check | preflight | preflight stage prints cutroom preflight, which does not exist until P2-497; a producer stops there | P2X-004 |
 
 ## Closed rows (38)
 
