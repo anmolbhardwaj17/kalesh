@@ -8,7 +8,11 @@ This folder stands alone. It imports nothing from the project around it, has no 
 
 ```
 node bin/cutroom.mjs doctor [--config <file>]           check each part of the config
-node bin/cutroom.mjs validate <kind> <file> [...file]   check files against a schema
+node bin/cutroom.mjs validate <kind> <file> [...file] [--config <file>]
+                                                        check files against a schema; a brief also against its format row
+node bin/cutroom.mjs formats [--config <file>]          list and check the format rows
+node bin/cutroom.mjs new <id> --format <row> [--config <file>]
+                                                        make a piece folder and print its stages
 node bin/cutroom.mjs cuts <edit file>                   print the cuts derived from an edit list
 node bin/cutroom.mjs scout [--config <file>] [--piece <id>]
                                                         the adapter's scout: all subjects, or a piece's clips
@@ -30,6 +34,7 @@ Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
 | `pieces` | One folder per piece: brief, plan, edit, sound, delivery |
 | `output` | Plates, cuts and masters. Made on first use |
 | `rules` | The house rule files the crew reads |
+| `formats` | Optional. A folder of the project's own format rows, added to the package's `formats/` |
 
 Paths are relative to the config file. `doctor` prints one row per part and checks every look in the style pack against the look schema.
 
@@ -62,18 +67,43 @@ Refusals name the field: `shots[2].capture.clip x names no clip`, `sidecar: clip
 
 `fixtures/demo/` is a footage project made of generated media: six 3 s clips (three 540x960, three 960x540, at 24, 25 and 30 fps, each a distinct colour with clear motion, one with sound), a click track at 96 BPM and three cues (hit, whoosh, riser). `fixtures/demo/make.mjs` (or `cutroom demo`) makes them from ffmpeg test sources; they are gitignored, so no media is committed. Every core test runs on it.
 
-## The six file kinds
+## Formats are rows
+
+One JSON file per format in `formats/` (schema `schemas/format.schema.json`). A new format is a new file, no code: `cutroom formats` lists it and `cutroom new <id> --format <row>` uses it at once. A project can keep its own rows in the folder its config names as `formats`; an id is defined once only, and a row's id equals its file name.
+
+A row holds: the shapes (`size`, `role` master, cut or alt, an optional letterbox, an optional length per shape), the frame rates, `length_s` (`null` for a still, no `max` for any length), pacing (shot length range, the hook window: `line_by_s`, `motion_by_s`, `subject_by_s`, `premise_by_s`, the slideshow tolerance, a stopdown, the endings and the end card length), the structure (acts as shares of the length, adding up to 1), text limits (events, characters, lines on screen, how many candidate lines the brief writes), audio (music policy, loudness, true peak), the allowed layers, the platforms, an optional capture hint for the adapter, the delivery list (masters per platform and shape, the cover and its safe area, caption, sync note, or shot files) and the stages it runs, in pipeline order: treatment, scout, plan, previs, animatic, plates, edit, sound, finish, preflight, critic.
+
+| Row | Shapes | Length | Stages |
+|---|---|---|---|
+| short_vertical | 1080x1920, a 1920x1080 cut | 12 to 30 s, 30 fps, the line by 0.5 s | all 11 |
+| teaser_wide | 1920x1080, 2.39 letterbox allowed | 20 to 45 s | all |
+| build_story | 1080x1920 (30 to 45 s) or 1920x1080 (60 to 120 s) | 30 to 120 s | all |
+| gameplay_showcase | 1920x1080, the play camera with its overlay | 30 to 60 s | all |
+| feature_spotlight | 1080x1920 or 1920x1080 | 10 to 20 s | all |
+| still | 3840x2160 or 2160x3840 | none | treatment, scout, finish, critic |
+| trailer_wide (untested) | 1920x1080, 2.39 | 60 to 90 s | all |
+| long_cut (untested) | 1920x1080 | 120 to 300 s | all |
+| cutscene_previs (untested) | 1920x1080 inside 2.39 | any | treatment, scout, plan, previs, animatic; the output is shot files |
+
+A row is trusted only after one piece has passed with it. Until then it carries `"untested": true`, and `cutroom new` says so. When a piece passes, the row drops `untested` and names the piece in `trusted_by`.
+
+`cutroom new <id> --format <row>` makes `<pieces>/<id>/piece.json`: the format id, whether the row is untested, the date, and a copy of the row's stages, shapes and length, so a later change to the row does not move a piece in flight. The showrunner then writes `brief.json` beside it.
+
+The brief is checked against its row (`src/formats.mjs` `checkBrief`, and `cutroom validate brief`): the shapes and the frame rate must be the row's, the length inside the row's range and the range of each chosen shape, the structure must end inside the length, the brief holds as many candidate lines as the row asks with the chosen `line` among them, a `track` when the row has music and none when it has no sound, and only the layers and platforms the row allows. Each refusal names the field: `length_s must be 12 to 30 s for short_vertical, got 45`.
+
+## The seven file kinds
 
 Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its field, as `shots[1].capture`.
 
 | Kind | Made by | Holds |
 |---|---|---|
-| brief | showrunner | The idea in one sentence, the hook, the structure on the track, up to five lines |
+| brief | showrunner | The subject, the format row, the mood, length and shapes, the idea in one sentence, the hook, the structure on the track, the candidate lines and the chosen one, the track, the layers and the platforms |
 | plan | DP | The line through the piece, the scout, the shapes, the shots (lens, move, light, speed, why, capture) |
 | edit | editor | Clips with source, in, out and the cut type into each clip; text events. Cuts are derived (`deriveCuts`), never typed |
 | sound | sound designer | The cue sheet: music, bed, stems, hits, whooshes, riser, the silence, J and L leads, loudness |
 | look | style pack | One grade, grain, vignette and per-shot trims |
 | delivery | finisher | The masters per platform and shape, the cover, the caption, the sync note |
+| format | the package, or a project | One format row (above) |
 
 ## Lifting it out
 

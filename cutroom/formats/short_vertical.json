@@ -1,0 +1,125 @@
+{
+  "$schema": "../schemas/format.schema.json",
+  "id": "short_vertical",
+  "title": "Short vertical (reels, shorts)",
+  "basis": "The house rulebook's numbers for a reel, unchanged: 1080x1920 plus a 1920x1080 cut, 12 to 30 s, 30 fps, the line on screen by 0.5 s, one line of at most 42 characters, at most three text events, -14 LUFS, a cover with the subject and the line inside the middle 1080x1440.",
+  "shapes": [
+    {
+      "size": "1080x1920",
+      "role": "master"
+    },
+    {
+      "size": "1920x1080",
+      "role": "cut"
+    }
+  ],
+  "fps": [
+    30
+  ],
+  "length_s": {
+    "min": 12,
+    "max": 30
+  },
+  "pacing": {
+    "shot_s": {
+      "min": 0.3
+    },
+    "hook": {
+      "line_by_s": 0.5,
+      "motion_by_s": 0.5,
+      "premise_by_s": 2
+    },
+    "slideshow_within_pct": 15,
+    "end": [
+      "loop",
+      "end_card"
+    ],
+    "end_card_s": 1.2
+  },
+  "structure": [
+    {
+      "act": "hook",
+      "share": 0.1,
+      "what": "The strongest or strangest picture, the line on screen"
+    },
+    {
+      "act": "build",
+      "share": 0.4,
+      "what": "The one idea, rising to the drop"
+    },
+    {
+      "act": "drop",
+      "share": 0.4,
+      "what": "The biggest picture on the drop",
+      "drop": true
+    },
+    {
+      "act": "end",
+      "share": 0.1,
+      "what": "The best picture, a short end card or a loop"
+    }
+  ],
+  "text": {
+    "events": {
+      "min": 0,
+      "max": 3
+    },
+    "max_chars": 42,
+    "lines_on_screen": 1,
+    "across_cut": false,
+    "candidates": 5
+  },
+  "audio": {
+    "music": "cut_to_track",
+    "loudness_lufs": -14,
+    "true_peak_dbtp": -1
+  },
+  "layers": [
+    "footage",
+    "text",
+    "card",
+    "music",
+    "sfx",
+    "voice"
+  ],
+  "platforms": [
+    "instagram_reels",
+    "youtube_shorts",
+    "x"
+  ],
+  "delivery": {
+    "masters": [
+      {
+        "platform": "instagram_reels",
+        "shape": "1080x1920"
+      },
+      {
+        "platform": "youtube_shorts",
+        "shape": "1080x1920"
+      },
+      {
+        "platform": "x",
+        "shape": "1920x1080"
+      }
+    ],
+    "cover": {
+      "shape": "1080x1920",
+      "safe": "1080x1440"
+    },
+    "caption": true,
+    "sync_note": true
+  },
+  "stages": [
+    "treatment",
+    "scout",
+    "plan",
+    "previs",
+    "animatic",
+    "plates",
+    "edit",
+    "sound",
+    "finish",
+    "preflight",
+    "critic"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "$schema": "../schemas/format.schema.json",
+  "id": "long_cut",
+  "title": "Long cut (chapters)",
+  "untested": true,
+  "shapes": [
+    {
+      "size": "1920x1080",
+      "role": "master"
+    }
+  ],
+  "fps": [
+    30,
+    60
+  ],
+  "length_s": {
+    "min": 120,
+    "max": 300
+  },
+  "pacing": {
+    "shot_s": {
+      "min": 1
+    },
+    "hook": {
+      "motion_by_s": 0.5,
+      "premise_by_s": 10
+    },
+    "end": [
+      "chapter_card",
+      "end_card"
+    ],
+    "end_card_s": 2
+  },
+  "structure": [
+    {
+      "act": "intro",
+      "share": 0.1,
+      "what": "What this is"
+    },
+    {
+      "act": "chapters",
+      "share": 0.8,
+      "what": "One chapter per part, each with its card"
+    },
+    {
+      "act": "outro",
+      "share": 0.1,
+      "what": "The best picture"
+    }
+  ],
+  "text": {
+    "events": {
+      "min": 1,
+      "max": 12
+    },
+    "max_chars": 42,
+    "lines_on_screen": 1,
+    "across_cut": false,
+    "candidates": 5
+  },
+  "audio": {
+    "music": "calm_bed",
+    "loudness_lufs": -14,
+    "true_peak_dbtp": -1
+  },
+  "layers": [
+    "footage",
+    "text",
+    "card",
+    "music",
+    "sfx",
+    "voice"
+  ],
+  "platforms": [
+    "youtube"
+  ],
+  "delivery": {
+    "masters": [
+      {
+        "platform": "youtube",
+        "shape": "1920x1080"
+      }
+    ],
+    "cover": {
+      "shape": "1920x1080"
+    },
+    "caption": true,
+    "sync_note": false
+  },
+  "stages": [
+    "treatment",
+    "scout",
+    "plan",
+    "previs",
+    "animatic",
+    "plates",
+    "edit",
+    "sound",
+    "finish",
+    "preflight",
+    "critic"
+  ]
+}

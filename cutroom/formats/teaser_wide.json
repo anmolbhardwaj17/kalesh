@@ -1,0 +1,121 @@
+{
+  "$schema": "../schemas/format.schema.json",
+  "id": "teaser_wide",
+  "title": "Teaser, wide",
+  "shapes": [
+    {
+      "size": "1920x1080",
+      "role": "master",
+      "letterbox": 2.39
+    }
+  ],
+  "fps": [
+    24,
+    30
+  ],
+  "length_s": {
+    "min": 20,
+    "max": 45
+  },
+  "pacing": {
+    "shot_s": {
+      "min": 0.3
+    },
+    "hook": {
+      "motion_by_s": 0.5,
+      "premise_by_s": 3
+    },
+    "slideshow_within_pct": 15,
+    "stopdown": true,
+    "end": [
+      "button",
+      "end_card"
+    ],
+    "end_card_s": 1.5
+  },
+  "structure": [
+    {
+      "act": "cold_open",
+      "share": 0.15,
+      "what": "A quiet, strange open"
+    },
+    {
+      "act": "build",
+      "share": 0.45,
+      "what": "Rising action"
+    },
+    {
+      "act": "stopdown",
+      "share": 0.05,
+      "what": "One silence before the drop"
+    },
+    {
+      "act": "drop",
+      "share": 0.25,
+      "what": "The payoff on the drop",
+      "drop": true
+    },
+    {
+      "act": "button",
+      "share": 0.1,
+      "what": "A last beat after the title"
+    }
+  ],
+  "text": {
+    "events": {
+      "min": 1,
+      "max": 3
+    },
+    "max_chars": 42,
+    "lines_on_screen": 1,
+    "across_cut": false,
+    "candidates": 5
+  },
+  "audio": {
+    "music": "cut_to_track",
+    "loudness_lufs": -14,
+    "true_peak_dbtp": -1
+  },
+  "layers": [
+    "footage",
+    "text",
+    "card",
+    "music",
+    "sfx",
+    "voice"
+  ],
+  "platforms": [
+    "x",
+    "youtube"
+  ],
+  "delivery": {
+    "masters": [
+      {
+        "platform": "x",
+        "shape": "1920x1080"
+      },
+      {
+        "platform": "youtube",
+        "shape": "1920x1080"
+      }
+    ],
+    "cover": {
+      "shape": "1920x1080"
+    },
+    "caption": true,
+    "sync_note": false
+  },
+  "stages": [
+    "treatment",
+    "scout",
+    "plan",
+    "previs",
+    "animatic",
+    "plates",
+    "edit",
+    "sound",
+    "finish",
+    "preflight",
+    "critic"
+  ]
+}

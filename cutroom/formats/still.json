@@ -1,0 +1,71 @@
+{
+  "$schema": "../schemas/format.schema.json",
+  "id": "still",
+  "title": "Still (screenshot, key art, cover)",
+  "shapes": [
+    {
+      "size": "3840x2160",
+      "role": "master"
+    },
+    {
+      "size": "2160x3840",
+      "role": "alt"
+    }
+  ],
+  "fps": [],
+  "length_s": null,
+  "pacing": null,
+  "structure": [
+    {
+      "act": "frame",
+      "share": 1,
+      "what": "One frame"
+    }
+  ],
+  "text": {
+    "events": {
+      "min": 0,
+      "max": 1
+    },
+    "max_chars": 42,
+    "lines_on_screen": 1,
+    "candidates": 5
+  },
+  "audio": {
+    "music": "none"
+  },
+  "layers": [
+    "footage",
+    "text",
+    "card"
+  ],
+  "platforms": [
+    "x",
+    "instagram_feed",
+    "store_page"
+  ],
+  "delivery": {
+    "masters": [
+      {
+        "platform": "x",
+        "shape": "3840x2160"
+      },
+      {
+        "platform": "instagram_feed",
+        "shape": "2160x3840"
+      },
+      {
+        "platform": "store_page",
+        "shape": "3840x2160"
+      }
+    ],
+    "caption": true,
+    "sync_note": false
+  },
+  "stages": [
+    "treatment",
+    "scout",
+    "finish",
+    "critic"
+  ]
+}

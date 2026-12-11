@@ -1,7 +1,12 @@
 #!/usr/bin/env node
 // cutroom: a film toolset run by agents. One project config, one adapter per project.
 //   cutroom doctor [--config <file>]           check each part of the config: adapter, style, pieces, output, rules
-//   cutroom validate <kind> <file> [...file]   check files against a schema (kinds: brief, plan, edit, sound, look, delivery)
+//   cutroom validate <kind> <file> [...file] [--config <file>]
+//                                              check files against a schema (kinds: brief, plan, edit, sound, look, delivery,
+//                                              format); a brief is also checked against its format row
+//   cutroom formats [--config <file>]          list the format rows (the package's and the project's) and check each
+//   cutroom new <id> --format <row> [--config <file>]
+//                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
 //   cutroom cuts <edit file>                   print the cuts derived from an edit list's clips
 //   cutroom scout [--config <file>] [--piece <id>]
 //                                              the adapter's scout: all subjects, or the clips of a piece's plan
@@ -16,6 +21,8 @@ import { fileURLToPath } from 'node:url';
 import { readConfig, checkConfig, openAdapter, CONFIG_NAME } from '../src/config.mjs';
 import { KINDS, validateFile, formatErrors, deriveCuts } from '../src/schemas.mjs';
 import { capture, checkCaptureOptions } from '../src/adapter.mjs';
+import { loadFormats, validateBrief, BUILTIN_FORMATS } from '../src/formats.mjs';
+import { makePiece } from '../src/piece.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -23,7 +30,9 @@ const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n'
 
 const COMMANDS = {
   doctor: { flags: ['config'], positional: 0 },
-  validate: { flags: [], positional: -1 },
+  validate: { flags: ['config'], positional: -1 },
+  formats: { flags: ['config'], positional: 0 },
+  new: { flags: ['config', 'format'], positional: 1, required: ['format'] },
   cuts: { flags: [], positional: 1 },
   scout: { flags: ['config', 'piece'], positional: 0 },
   capture: { flags: ['config', 'piece', 'level', 'shape'], positional: 0, required: ['piece', 'level', 'shape'] },
@@ -76,17 +85,74 @@ async function doctor(flags) {
   return bad ? 1 : 0;
 }
 
-function validateCmd(rest) {
+/** The format folders: the package's, then the project's when a config names one. null after printing a refusal. */
+function formatDirs(flags) {
+  if (!flags.config) return [BUILTIN_FORMATS];
+  const cfg = readConfig(path.resolve(flags.config));
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return null; }
+  return cfg.paths.formats ? [BUILTIN_FORMATS, cfg.paths.formats] : [BUILTIN_FORMATS];
+}
+
+function validateCmd(rest, flags) {
   const [kind, ...files] = rest;
   if (!KINDS.includes(kind)) { console.error(`cutroom validate: kind must be one of ${KINDS.join(', ')}, got ${kind ?? '(none)'}`); return 2; }
   if (!files.length) { console.error('cutroom validate: name at least one file'); return 2; }
+  let rows = null;
+  if (kind === 'brief') {
+    const dirs = formatDirs(flags);
+    if (!dirs) return 1;
+    rows = loadFormats(dirs).rows;
+  }
   let bad = 0;
   for (const f of files) {
-    const r = validateFile(kind, f);
+    const r = rows ? briefFile(f, rows) : validateFile(kind, f);
     if (r.ok) console.log(`ok    ${f}`);
     else { bad++; console.log(`FAIL  ${f}`); for (const l of formatErrors(kind, r.errors)) console.log(`  ${l}`); }
   }
   return bad ? 1 : 0;
+}
+
+function briefFile(file, rows) {
+  const r = validateFile('brief', file);
+  return r.ok ? validateBrief(JSON.parse(fs.readFileSync(file, 'utf8')), rows) : r;
+}
+
+const lengthText = (r) => (r === null ? 'no length' : r.max === undefined ? `${r.min} s or more` : `${r.min} to ${r.max} s`);
+
+function formatsCmd(flags) {
+  const dirs = formatDirs(flags);
+  if (!dirs) return 1;
+  const { rows, errors, files } = loadFormats(dirs);
+  console.log(`cutroom formats: ${rows.size} row${rows.size === 1 ? '' : 's'} from ${dirs.join(', ')}`);
+  for (const r of [...rows.values()].sort((a, b) => a.id.localeCompare(b.id))) {
+    const own = path.dirname(files.get(r.id)) === BUILTIN_FORMATS ? '' : '  (project)';
+    console.log(`  ok    ${r.id.padEnd(18)} ${r.shapes.map((s) => s.size).join(' ').padEnd(20)} ${lengthText(r.length_s).padEnd(14)} ${String(r.stages.length).padStart(2)} stages${r.untested ? '  UNTESTED' : ''}${own}`);
+  }
+  for (const e of errors) console.log(`  FAIL  ${e}`);
+  return errors.length ? 1 : 0;
+}
+
+function newCmd([id], flags) {
+  const cfgFile = path.resolve(flags.config || CONFIG_NAME);
+  const cfg = readConfig(cfgFile);
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+  const dirs = cfg.paths.formats ? [BUILTIN_FORMATS, cfg.paths.formats] : [BUILTIN_FORMATS];
+  const { rows, errors } = loadFormats(dirs);
+  const row = rows.get(flags.format);
+  if (!row) {
+    console.error(`cutroom new: format ${flags.format} names no row (rows: ${[...rows.keys()].sort().join(', ')})`);
+    for (const e of errors) console.error(`  ${e}`);
+    return 1;
+  }
+  let made;
+  try { made = makePiece(cfg.paths.pieces, id, row); } catch (e) { console.error(`cutroom new: ${e.message}`); return 1; }
+  console.log(`cutroom new: piece ${id}, format ${row.id} (${row.title})${row.untested ? ', UNTESTED row: no piece has passed with it yet' : ''}`);
+  console.log(`  folder: ${made.dir}`);
+  console.log(`  stages (${row.stages.length}): ${row.stages.join(' ')}`);
+  console.log(`  shapes: ${row.shapes.map((s) => `${s.size} ${s.role}`).join(', ')}`);
+  console.log(`  length: ${lengthText(row.length_s)}${row.fps.length ? ` at ${row.fps.join(' or ')} fps` : ''}`);
+  console.log(`  next:   write ${path.join(made.dir, 'brief.json')} (the ${row.stages[0]} stage)`);
+  return 0;
 }
 
 function cutsCmd([file]) {
@@ -175,7 +241,9 @@ export async function main(argv) {
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
   if (a.cmd === 'help') { console.log(USAGE); return 0; }
   if (a.cmd === 'doctor') return doctor(a.flags);
-  if (a.cmd === 'validate') return validateCmd(a.rest);
+  if (a.cmd === 'validate') return validateCmd(a.rest, a.flags);
+  if (a.cmd === 'formats') return formatsCmd(a.flags);
+  if (a.cmd === 'new') return newCmd(a.rest, a.flags);
   if (a.cmd === 'cuts') return cutsCmd(a.rest);
   if (a.cmd === 'scout') return scoutCmd(a.flags);
   if (a.cmd === 'capture') return captureCmd(a.flags);
