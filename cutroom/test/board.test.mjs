@@ -282,7 +282,8 @@ describe('a machinery test never reaches READY', () => {
   it('the committed demo piece is a machinery test: no piece.json and the scout skipped', () => {
     const r = run('status', 'demo01', '--config', path.join(DEMO, 'cutroom.config.json'));
     expect(r.status).toBe(0);
-    expect(r.stdout).toMatch(/label: MACHINERY TEST \(no piece\.json: made by hand, not by cutroom new; scout has no output while plan, previs, plates, edit, sound, finish have one\)/);
+    expect(r.stdout).toMatch(/label: MACHINERY TEST \(no piece\.json: made by hand, not by cutroom new; scout has no output while plan, (previs, plates, )?edit, sound, finish have one\)/);
+    // previs and plates live in the generated out/ folder (gitignored): a fresh checkout has none.
   });
 });
 
