@@ -1,0 +1,7 @@
+{
+  "piece": "grade01",
+  "look": "clean",
+  "about": "The demo's grade: the clean look, letterboxed to 2.39, the street shot a third of a stop down and cooler.",
+  "letterbox": 2.39,
+  "trims": [{ "clip": 1, "exposure": -0.33, "temperature": -0.2, "note": "the street shot reads hot against the ramp" }]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "clean",
+  "about": "The bright look of simple daytime progress reels: a gentle S curve and a touch of warmth, colours kept (the old reel grade's clean LUT), no vignette.",
+  "lut": "clean.cube",
+  "grade": {},
+  "vignette": 0
+}

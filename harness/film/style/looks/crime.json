@@ -1,0 +1,7 @@
+{
+  "id": "crime",
+  "about": "The dark crime-thriller look of the poster, story and trailer pieces: crushed blacks, a gentle S curve, greens and blues pulled to olive and slate, shadows toward red brown, highlights toward cream (the old reel grade's crime LUT), with a strong vignette. Not for progress reels (REELS.md moods).",
+  "lut": "crime.cube",
+  "grade": {},
+  "vignette": 0.45
+}

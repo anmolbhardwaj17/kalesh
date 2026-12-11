@@ -1,7 +1,8 @@
 // Makes the demo project's media from ffmpeg test sources, so no clip or sound is committed:
 //   clips/   six 3 s clips with clear motion and distinct colours, three tall (540x960) and three wide (960x540)
 //   audio/   a click track at 96 BPM (accent every 4 beats), three cues (hit, whoosh, riser) and a steady bed
-//   stills/  four 1600x1200 cards, each its own colour with a grid of darker squares, for stills with a move
+//   stills/  four 1600x1200 cards, each its own colour with a grid of darker squares, for stills with a move, and a
+//            1920x1080 grey ramp (a smooth ramp over five flat patches of 40, 80, 120, 160 and 200) for the grade
 // Idempotent: a stamp (media.json) holds the recipe's hash; files are remade only when one is missing or the recipe
 // changed. Each file is written to a temp name and renamed, so two runs at once do no harm.
 // Run: node fixtures/demo/make.mjs   (or node bin/cutroom.mjs demo)
@@ -73,6 +74,10 @@ const STILL_SIZE = [1600, 1200];
 // An overlay card with alpha: a see-through field, a white bar at 85 percent and a solid dark stripe in it.
 export const OVERLAY_CARD = ['-f', 'lavfi', '-i', 'color=c=white:s=800x240:d=1,drawbox=x=60:y=100:w=680:h=40:color=0x202020:t=fill,format=rgba,geq=r=\'r(X,Y)\':g=\'g(X,Y)\':b=\'b(X,Y)\':a=\'if(between(X,20,779)*between(Y,20,219),if(between(X,60,739)*between(Y,100,139),255,217),0)\'', '-frames:v', '1'];
 
+// The grey ramp: the top half a smooth ramp 0 to 255 left to right, the bottom half five flat patches 384 px wide.
+export const RAMP_PATCHES = [40, 80, 120, 160, 200];
+export const GREY_RAMP = ['-f', 'lavfi', '-i', `color=c=black:s=1920x1080:d=1,format=gray,geq=lum='if(lt(Y\\,540)\\,X*255/1919\\,${RAMP_PATCHES[0]}+${RAMP_PATCHES[1] - RAMP_PATCHES[0]}*floor(X/384))',format=rgb24`, '-frames:v', '1'];
+
 /** ffmpeg args for a still: the colour field and a 8 x 6 grid of squares. */
 export function stillArgs([bg, sq]) {
   const [w, h] = STILL_SIZE;
@@ -93,7 +98,7 @@ export const SOUNDS = {
   bed_street: [`anoisesrc=d=8:c=pink:a=0.4:r=${SR}:seed=7,lowpass=f=1500`, 8],
 };
 
-const recipeHash = () => crypto.createHash('sha1').update(JSON.stringify({ CLIPS, SOUNDS, STILLS, OVERLAY_CARD, D, v: 4 })).digest('hex').slice(0, 12);
+const recipeHash = () => crypto.createHash('sha1').update(JSON.stringify({ CLIPS, SOUNDS, STILLS, OVERLAY_CARD, GREY_RAMP, D, v: 5 })).digest('hex').slice(0, 12);
 
 /** The files the demo needs: [{ kind, id, file, args }]. */
 export function plan(dir = DEMO_DIR) {
@@ -113,6 +118,7 @@ export function plan(dir = DEMO_DIR) {
     out.push({ kind: 'still', id, file: path.join(dir, 'stills', `${id}.png`), args: stillArgs(colours) });
   }
   out.push({ kind: 'still', id: 'title_card', file: path.join(dir, 'stills', 'title_card.png'), args: OVERLAY_CARD });
+  out.push({ kind: 'still', id: 'grey_ramp', file: path.join(dir, 'stills', 'grey_ramp.png'), args: GREY_RAMP });
   for (const [id, [src]] of Object.entries(SOUNDS)) {
     out.push({ kind: 'sound', id, file: path.join(dir, 'audio', `${id}.wav`), args: ['-f', 'lavfi', '-i', src, '-ac', '1', '-c:a', 'pcm_s16le'] });
   }

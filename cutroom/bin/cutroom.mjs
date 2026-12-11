@@ -3,7 +3,7 @@
 //   cutroom doctor [--config <file>]           check each part of the config: adapter, style, pieces, output, rules
 //   cutroom validate <kind> <file> [...file] [--config <file>]
 //                                              check files against a schema (kinds: brief, plan, edit, sound, look, delivery,
-//                                              format, track); a brief is also checked against its format row
+//                                              format, track, grade); a brief is also checked against its format row
 //   cutroom formats [--config <file>]          list the format rows (the package's and the project's) and check each
 //   cutroom new <id> --format <row> [--config <file>]
 //                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
@@ -51,6 +51,16 @@
 //                                              the mix into the assembled cut when it is there. Prints each cue's
 //                                              measured onset against its planned frame, the stem and duck levels by
 //                                              RMS, and the ebur128 loudness
+//   cutroom finish <piece> [--draft] [--grade <file>] [--edit <file>] [--config <file>]
+//                                              grade the conformed master with the look the piece's grade.json (or
+//                                              --grade) picks: there is no default look. The look's grade (exposure,
+//                                              contrast, saturation, temperature, tint, lift, gamma, gain), its own
+//                                              3D LUT and each clip's trim are baked into one LUT per clip grade, then
+//                                              the vignette, the grain (amount 0: no grain filter) and the letterbox
+//                                              bars (checked against the piece's format row). Reads <name>_mix.mp4,
+//                                              else <name>.mp4; writes <name>_graded.mp4, the report and the before and
+//                                              after sheet (6 frames split down the middle) in <output>/cuts/<piece>/.
+//                                              Prints each clip grade, the bars measured and the times
 //   cutroom demo                               make the demo project's media (clips, stills and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
@@ -70,6 +80,7 @@ import { listenTrack } from '../src/listen.mjs';
 import { editCutTimes, beatShare } from '../src/beat.mjs';
 import { assemble, Refusal } from '../src/assemble.mjs';
 import { mix } from '../src/mix.mjs';
+import { finish } from '../src/finish.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -91,6 +102,7 @@ const COMMANDS = {
   listen: { flags: ['out', 'fps', 'bpm', 'edit', 'start', 'expect-drop'], positional: 1 },
   assemble: { flags: ['config', 'draft', 'edit'], positional: 1 },
   mix: { flags: ['config', 'sound', 'edit'], positional: 1 },
+  finish: { flags: ['config', 'draft', 'grade', 'edit'], positional: 1 },
 };
 /** Flags that take no value. */
 const SWITCHES = new Set(['draft']);
@@ -541,6 +553,40 @@ async function mixCmd([piece], flags) {
   return r.ok ? 0 : 1;
 }
 
+const fmtGrade = (g) => {
+  const n = (k, v, d) => (v === d ? null : `${k} ${d === 1 ? `x${f2(v)}` : sgn(v, 2)}`);
+  const rgb = (k, v, d) => (v.every((x, i) => x === d[i]) ? null : `${k} ${v.join(' ')}`);
+  return [n('exp', g.exposure, 0), n('con', g.contrast, 1), n('sat', g.saturation, 1), n('temp', g.temperature, 0), n('tint', g.tint, 0),
+    rgb('lift', g.lift, [0, 0, 0]), rgb('gamma', g.gamma, [1, 1, 1]), rgb('gain', g.gain, [1, 1, 1])].filter(Boolean).join(', ') || 'neutral';
+};
+
+async function finishCmd([piece], flags) {
+  const cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+  const dirs = cfg.paths.formats ? [BUILTIN_FORMATS, cfg.paths.formats] : [BUILTIN_FORMATS];
+  let r;
+  try {
+    r = await finish({ cfg, piece, gradeFile: flags.grade, editFile: flags.edit, draft: !!flags.draft, rows: loadFormats(dirs).rows });
+  } catch (e) {
+    if (e instanceof Refusal) { console.error(`cutroom finish: refused, ${e.lines.length} problem${e.lines.length === 1 ? '' : 's'}`); for (const l of e.lines) console.error(`  ${l}`); return 1; }
+    console.error(`cutroom finish: ${e.message}`);
+    return 1;
+  }
+  console.log(`cutroom finish: ${r.piece} ${r.shape} at ${r.fps} fps, ${r.frames} frames, look ${r.look.id}${r.look.lut ? ` (LUT ${path.basename(r.look.lut)})` : ''}, ${r.segments.length} clip grade${r.segments.length === 1 ? '' : 's'} baked at ${r.lut_size} points`);
+  for (const s of r.segments) console.log(`  grade  g${s.k}  clips ${s.clips.join(', ')}  frames ${s.ranges.map(([a, b]) => `${a}..${b - 1}`).join(', ')}  ${s.trim ? 'trimmed: ' : ''}${fmtGrade(s.grade)}`);
+  console.log(`  grain  amount ${r.grain.amount}${r.grain.strength ? `: luma noise strength ${r.grain.strength}, seed ${r.grain.seed}` : ': none, no filter'}`);
+  console.log(`  vign   amount ${r.vignette.amount}${r.vignette.angle ? `: angle ${r.vignette.angle} rad` : ': none'}`);
+  const L = r.letterbox;
+  console.log(`  bars   ${L.ok ? 'ok  ' : 'FAIL'}  ${L.ratio ? `letterbox ${L.ratio}: ${L.bar} px top and bottom planned (active ${L.active} px)` : 'no letterbox'}, measured ${L.measured.top} top and ${L.measured.bottom} bottom`);
+  console.log(`  frames ${r.out.ok ? 'ok  ' : 'FAIL'}  ${r.out.frames} in the graded master, the edit ${r.frames}${r.out.audio ? ', sound copied' : ', no sound'}`);
+  for (const w of r.warnings) console.log(`  note   ${w}`);
+  for (const [k, f] of Object.entries(r.files)) if (f) console.log(`  ${k.padEnd(6)} ${short(f)}`);
+  if (r.sheet) console.log(`         the sheet is ${r.sheet.size.join('x')}, frames ${r.sheet.frames.join(', ')}`);
+  console.log(`  time   render ${f2(r.seconds.render, 1)} s, total ${f2(r.seconds.total, 1)} s; load ${r.load.join(' ')} on ${r.cpus} cpus; procs ${Object.entries(r.processes).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  console.log(r.ok ? 'cutroom finish: ok' : 'cutroom finish: a check fails');
+  return r.ok ? 0 : 1;
+}
+
 export async function main(argv) {
   const a = parseArgv(argv);
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
@@ -560,6 +606,7 @@ export async function main(argv) {
   if (a.cmd === 'listen') return listenCmd(a.rest, a.flags);
   if (a.cmd === 'assemble') return assembleCmd(a.rest, a.flags);
   if (a.cmd === 'mix') return mixCmd(a.rest, a.flags);
+  if (a.cmd === 'finish') return finishCmd(a.rest, a.flags);
   return 2;
 }
 
