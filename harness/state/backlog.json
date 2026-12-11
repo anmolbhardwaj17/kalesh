@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T14:50:14.278Z",
+  "updated": "2026-12-11T14:50:17.880Z",
   "phases": [
     {
       "id": "P0",
@@ -21828,14 +21828,12 @@
     {
       "id": "P2-507",
       "phase": "P2X",
-      "title": "Reels ledger, the weekly slate and three a week",
-      "desc": "Reel lane task (lane reel, .worktrees/reel). Replan RP-109. Replaces P2-181 (skipped 19 Nov). Pillar: 3 The city opens up. Audit R26, R27, D9; owner decisions 4 and 15 (three a week; he approves the first five). harness/reels/reels_log.json gets its writers: date, subject, place, format, mood, hook type, track, cover hash, posted, and after a post views, stayed past 3 s and shares (added by the owner or the orchestrator). harness/cine/slate.mjs writes a weekly slate of three one-line ideas from the ideas list, reel_ready.json and the ledger, put to the owner as a Needs-you notice for his tick (the defaults are used if he does not tick). A loop step for reels in REELS.md 'Cadence' (the orchestrator links it from the project rules), off until the owner approves one reel; three a week once on; daily only when five places are reel-ready and the city has people and traffic. After ten posted reels the slate ranks ideas by the posted numbers.",
+      "title": "Ledger with the weekly slate",
+      "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The workflow, from idea to your phone'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 3 The city opens up (the pieces show the real city rebuilt). Reel audit R26 and R27; owner decisions 4 and 15. cutroom/src/ledger.mjs and the Kalesh ledger harness/film/ledger.json: date, subject, place, format row, mood, hook type, track, cover hash, posted, and after a post views, stayed past 3 s and shares (added by the owner or the orchestrator). `cutroom slate`: the weekly slate of three one-line ideas across formats, from the subjects list, what merged since the last slate (the news() of the adapter: Kalesh reads the journal and the progress album) and the ledger; put to the owner as a Needs-you notice for his tick; the defaults are used if he does not tick. The variety rules of harness/design/REELS.md as data: never the same format twice in a row, before and after at most one in four, never a third dark piece in a row, no place from the last four place pieces. The cadence stays off until the owner approves one piece; then three a week; daily only when five places are ready and the city has people and traffic. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
-        "Ledger schema unit test; preflight sameness reads the ledger (fixture test)",
-        "slate.mjs writes 3 ideas, none with the last reel's format and none using a place of the last four place reels (unit test)",
-        "REELS.md 'Cadence' holds the loop step with the cadence off until the first approval is recorded (grep)",
-        "docs/ARCHITECTURE.md and the READ_MAP area say what was added, and a one-line gotcha is in harness/state/knowledge/<area>.md",
-        "The command has a --help line or a usage line in its header, and a wrong flag prints it and exits non-zero"
+        "Ledger schema test, and `cutroom release` appends the piece (test on a scratch project)",
+        "slate writes 3 ideas that break none of the 4 variety rules against a fixture ledger (unit test, 4 fixtures)",
+        "harness/design/REELS.md \"Cadence\" holds the loop step, off until the first approval is recorded (grep)"
       ],
       "deps": [
         "P2-501"
