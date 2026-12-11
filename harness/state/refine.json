@@ -1991,7 +1991,12 @@
       "where": "world prompt",
       "what": "the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground",
       "from": "P2-1118",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T02:43:40.250Z",
+        "by": "P2-1142",
+        "note": "contrast test over six grounds passes; sheets read"
+      }
     },
     {
       "id": "R-158",
