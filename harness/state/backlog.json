@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:25.704Z",
+  "updated": "2026-12-11T15:03:29.373Z",
   "phases": [
     {
       "id": "P0",
@@ -42472,7 +42472,7 @@
     },
     {
       "id": "P2X-012",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "House skills, finish side: sound pass, grade for game footage, titles",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Skills'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). Three short skills in cutroom/skills/<name>/SKILL.md, each under 6 KB, with a sources section and 3 eval cases. sound-pass: the cue vocabulary (hit, whoosh, riser, sub drop, bed, pass-by, the one silence), one riser into one impact per short piece, hits 3 to 6 dB over the bed, rotate two or three takes of a repeated cue, tie whooshes to camera speed, picture leads sound by 0 to 2 frames, the loudness target from the format row. Sources: the two Derek Lieu posts on trailer sound, hyperframes references/sound.md (Apache-2.0), sound-design-foley (MIT). grade-game-footage: one look per piece, match shots before styling, protect skin and sky, grain and letterbox as the finish, judge only on rendered frames. Source: color-grading-finishing (MIT). titles: text appears whole, holds 0.5 s plus 0.3 s a word, title height 4 to 9 percent of the frame height, checked on a phone-size sheet. Sources: hyperframes references/motion.md, title-kinetic-typography (MIT). Paraphrase and credit. Each skill says: where a house rule file of the project is stricter, the house rule wins. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
