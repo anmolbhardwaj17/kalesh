@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:07.558Z",
+  "updated": "2026-12-11T15:03:11.081Z",
   "phases": [
     {
       "id": "P0",
@@ -42363,7 +42363,7 @@
     },
     {
       "id": "P2X-008",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Overlay renderer: text events and logo cards as clips with alpha",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). cutroom/src/overlay.mjs renders the text events and image cards (a logo end card) of the edit list to clips with alpha, which the assembly composites over the plates. Every size, position, font and safe rectangle comes from the style pack (text styles per shape and platform; reveal whole or by a short fade). The HTML renderer sits behind one interface (frames with alpha out); the first backend is the Remotion composition trimmed to text and card layers (harness/motion/Reel.jsx and the textSystem of harness/bin/motion_lib.mjs are the source to port). The collage layer types (cutout, paper, tear, texture, flash) and keyed art are not ported: the owner rejected that look. Text that leaves its safe rectangle, crosses a cut or exceeds the style line limits is refused before the render. Writes a phone-size preview sheet (the frame at 390 px wide). Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
