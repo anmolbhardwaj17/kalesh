@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 315 (open 274, closed 41). Open by sev: car 33, 10m 63, 3m 42, perf 28, check 108.
+Rows: 315 (open 273, closed 42). Open by sev: car 33, 10m 62, 3m 42, perf 28, check 108.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 45 (10m 27, 3m 9, perf 1, check 8)
+- hud: 44 (10m 26, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
@@ -103,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (274)
+## Open rows (273)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -284,7 +284,6 @@ None: no system has 2 open rows of one class.
 | R-215 | 12-11 | self | traffic | - | check | CP ring | 5 bodies taken out as stuck in the CP run, not compared with main | P2-1154 |
 | R-216 | 12-11 | self | hud | - | 10m | day text over pale sky | soft edge still reads as a grey glow; the 4.5 bar needs about 67% dark within 3 px, lighter than GTA VI's shadow is blocked by dim text and dim star greys | P2-1142 |
 | R-217 | 12-11 | self | hud | - | 10m | Saved note | SAVED / MISSION DONE draws over the KM/H unit in M01_end, day and night | P2-1142 |
-| R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 |
 | R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
 | R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
 | R-221 | 12-11 | self | wall_railing | - | 3m | colour | rail reads pale grey-tan and matte, photo is darker brushed steel | P2-867 |
@@ -382,7 +381,7 @@ None: no system has 2 open rows of one class.
 | R-314 | 12-11 | self | hud | - | 10m | stolen car | no GPS route or ribbon to a moving car, only the blip, pin and compass mark | P2-1159 |
 | R-315 | 12-11 | self | missions | - | check | gp_passenger_ride PSG1 | fails at ride 0: the fare boards, the same on main's code | P2-1159 |
 
-## Closed rows (41)
+## Closed rows (42)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -426,6 +425,7 @@ None: no system has 2 open rows of one class.
 | R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 | 12-11 by P2-1152: Meera seated at the wheel with cap, epaulettes and badges; the car has a light bar and POLICE marks; a blind reader named her a woman police officer |
 | R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 | 12-11 by P2-1152: the jeep enters from side arm s476.1:1 at jn10248656815, about 399 m ahead, in both M02 routes |
+| R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 | 12-11 by P2-1159 |
 | R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 | 12-11 by P2-1159 |
 
 ## Notes

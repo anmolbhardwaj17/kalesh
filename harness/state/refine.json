@@ -2811,7 +2811,11 @@
       "where": "tracker entry",
       "what": "timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190)",
       "from": "P2-1142",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T16:59:15.076Z",
+        "by": "P2-1159"
+      }
     },
     {
       "id": "R-219",
