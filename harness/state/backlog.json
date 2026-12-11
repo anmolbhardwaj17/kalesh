@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T06:59:17.785Z",
+  "updated": "2026-12-11T07:12:18.084Z",
   "phases": [
     {
       "id": "P0",
@@ -40720,10 +40720,11 @@
       "agent": "builder",
       "priority": 1,
       "kind": "feature",
-      "status": "doing",
+      "status": "todo",
       "attempts": 2,
       "notes": [
-        "attempt 1 failed: Frame stand 30.2 s (bar 20), longest grant wait 47.5 s (bar 30); grants 18.3 vs 28.1 asks a minute, platoon 3.8. Blocker is not the follow: a car on f:s1842.4:0 refused C by a car on f:jf4963.0:0 on the shallow merge, and queued bodies skip the order because their own body stands in a bus's need (Junction.serve). With every approach saturated the lowest movement stays 4.0 a minute. CP 17.6 s, ITO 0 s, 0 overlaps, soak clean. Branch task/P2-1140-junction-platoons."
+        "attempt 1 failed: Frame stand 30.2 s (bar 20), longest grant wait 47.5 s (bar 30); grants 18.3 vs 28.1 asks a minute, platoon 3.8. Blocker is not the follow: a car on f:s1842.4:0 refused C by a car on f:jf4963.0:0 on the shallow merge, and queued bodies skip the order because their own body stands in a bus's need (Junction.serve). With every approach saturated the lowest movement stays 4.0 a minute. CP 17.6 s, ITO 0 s, 0 overlaps, soak clean. Branch task/P2-1140-junction-platoons.",
+        "attempt 2 failed: Attempt 2: the exit hold rule fixes the starved bus (49.5 s to 16.7 s) and CP 17.6 s and ITO 0 s pass with 0 overlaps, but the frame scenario stands 30.1 s (bar 20) and waits 47.5 s (bar 30). Every link in the worst chain is moving: the cluster gets 28.1 asks a minute and grants 18.3, so waits grow by demand. Runs .0 and .4 get only 4 grants a minute. Next lever: a bounded turn or signal-like phases per movement at the cluster, or lower spawn demand at the frame. Work is on branch task/P2-1140-junction-platoons commit after 2f894beb7."
       ],
       "created": "2026-12-11T00:51:51.211Z",
       "type": "system",
