@@ -3867,3 +3867,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 11:42 refine R-049 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame
 - 2026-12-11 11:42 refine R-128 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame
 - 2026-12-11 11:42 refine R-201 closed by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame
+- 2026-12-11 11:45 [P2-1144] start (attempt 1): Combat rules core as pure logic: the damage table, the combo, block, dodge, stagger, takedown and health regen
