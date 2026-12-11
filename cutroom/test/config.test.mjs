@@ -6,13 +6,15 @@ import { describe, it, expect } from 'vitest';
 import { readConfig, checkConfig, PARTS } from '../src/config.mjs';
 
 const FIX = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
+const DEMO = path.join(FIX, '..', '..', 'fixtures', 'demo');
 
 describe('project config', () => {
   it('resolves every part against the config folder and finds all ok on the demo', async () => {
-    const cfg = readConfig(path.join(FIX, 'demo', 'cutroom.config.json'));
+    const cfg = readConfig(path.join(DEMO, 'cutroom.config.json'));
     expect(cfg.errors).toEqual([]);
-    expect(cfg.paths.adapter).toBe(path.join(FIX, 'demo', 'adapter.mjs'));
-    expect(cfg.paths.rules).toEqual([path.join(FIX, 'demo', 'rules', 'house.md')]);
+    expect(cfg.builtin).toBe('footage');
+    expect(cfg.paths.adapter).toBe(path.resolve(FIX, '..', '..', 'adapters', 'footage', 'index.mjs'));
+    expect(cfg.paths.rules).toEqual([path.join(DEMO, 'rules', 'house.md')]);
     const rows = await checkConfig(cfg);
     expect(rows.map((r) => r.part)).toEqual(PARTS);
     expect(rows.filter((r) => !r.ok)).toEqual([]);

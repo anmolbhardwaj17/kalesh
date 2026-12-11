@@ -19,8 +19,8 @@ describe('adapter contract', () => {
     expect(validateAdapter(null)).toEqual(['adapter: the module exports nothing']);
   });
 
-  it('loads the demo adapter and refuses one without capture', async () => {
-    const a = await loadAdapter(path.join(FIX, 'demo', 'adapter.mjs'));
+  it('loads the stub adapter and refuses one without capture', async () => {
+    const a = await loadAdapter(path.join(FIX, 'stub', 'adapter.mjs'));
     expect(a.subjects().subjects.length).toBe(2);
     await expect(loadAdapter(path.join(FIX, 'bad', 'adapter_no_capture.mjs'))).rejects.toThrow(/missing method capture/);
   });
@@ -28,7 +28,7 @@ describe('adapter contract', () => {
   it('checks capture options: level previs or final, shape WxH', async () => {
     expect(checkCaptureOptions({ level: 'previs', shape: '1080x1920' })).toEqual([]);
     expect(checkCaptureOptions({ level: 'draft', shape: '1080' })).toEqual(['capture: level must be previs or final, got "draft"', 'capture: shape must be WxH, got "1080"']);
-    const a = await loadAdapter(path.join(FIX, 'demo', 'adapter.mjs'));
+    const a = await loadAdapter(path.join(FIX, 'stub', 'adapter.mjs'));
     const plan = { shots: [{ id: 's01' }] };
     const out = await capture(a, plan, { level: 'final', shape: '1920x1080' });
     expect(out[0]).toMatchObject({ shot: 's01', level: 'final', shape: '1920x1080' });

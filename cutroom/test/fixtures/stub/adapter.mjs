@@ -1,4 +1,4 @@
-// Demo adapter: a project with footage on disk. subjects lists the clips, scout and capture return their paths.
+// Stub adapter for the contract tests: subjects lists two clips, scout and capture return paths without making files.
 // It reads nothing outside this folder, so the tests need no engine.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

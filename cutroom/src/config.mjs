@@ -1,6 +1,8 @@
 // The project config, cutroom.config.json. Paths are relative to the config file.
 //   {
-//     "adapter": "./film/adapter.mjs",   the module that implements the adapter contract (src/adapter.mjs)
+//     "adapter": "./film/adapter.mjs",   the module that implements the adapter contract (src/adapter.mjs),
+//                                        or the name of a built-in adapter: "footage" (a folder of clips)
+//     "adapter_options": { ... },        optional, passed to a factory adapter's create(options, { dir, output })
 //     "style":   "./film/style",         the style pack: fonts, text styles, looks/*.json, sound map, music folder
 //     "pieces":  "./film/pieces",        one folder per piece: brief, plan, edit, sound, delivery
 //     "output":  "./out/film",           plates, cuts and masters (made on first use)
@@ -9,13 +11,12 @@
 // readConfig parses and resolves; checkConfig checks every part and returns one row per part for doctor.
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { validateAdapter } from './adapter.mjs';
+import { loadAdapter, isBuiltin, builtinPath } from './adapter.mjs';
 import { validateFile, formatErrors } from './schemas.mjs';
 
 export const CONFIG_NAME = 'cutroom.config.json';
 export const PARTS = ['adapter', 'style', 'pieces', 'output', 'rules'];
-const KNOWN = new Set([...PARTS, '$schema', 'about']);
+const KNOWN = new Set([...PARTS, 'adapter_options', '$schema', 'about']);
 
 /** Reads a config file: { file, dir, raw, paths: { adapter, style, pieces, output, rules[] }, errors }. */
 export function readConfig(file) {
@@ -37,12 +38,16 @@ export function readConfig(file) {
   for (const k of ['adapter', 'style', 'pieces', 'output']) {
     if (typeof raw[k] !== 'string' || !raw[k]) out.errors.push(`config: ${k} is required, a path`);
   }
+  if (raw.adapter_options !== undefined && (!raw.adapter_options || typeof raw.adapter_options !== 'object' || Array.isArray(raw.adapter_options))) {
+    out.errors.push('config: adapter_options must be an object');
+  }
   if (raw.rules !== undefined && (!Array.isArray(raw.rules) || raw.rules.some((r) => typeof r !== 'string' || !r))) {
     out.errors.push('config: rules must be a list of paths');
   }
   const at = (p) => (typeof p === 'string' && p ? path.resolve(out.dir, p) : null);
+  out.builtin = isBuiltin(raw.adapter) ? raw.adapter : null;
   out.paths = {
-    adapter: at(raw.adapter),
+    adapter: out.builtin ? builtinPath(out.builtin) : at(raw.adapter),
     style: at(raw.style),
     pieces: at(raw.pieces),
     output: at(raw.output),
@@ -54,24 +59,29 @@ export function readConfig(file) {
 const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch { return false; } };
 const isFile = (p) => { try { return fs.statSync(p).isFile(); } catch { return false; } };
 
+/** The project's adapter, made ready: a factory gets adapter_options and { dir, output }. */
+export function openAdapter(cfg) {
+  if (!cfg.paths || !cfg.paths.adapter) throw new Error('config: no adapter');
+  return loadAdapter(cfg.paths.adapter, (cfg.raw && cfg.raw.adapter_options) || {}, { dir: cfg.dir, output: cfg.paths.output });
+}
+
 /** One row per part: { part, ok, path, detail }. The adapter module is imported to check its contract. */
 export async function checkConfig(cfg) {
   const rows = [];
   const p = cfg.paths || {};
   const rel = (x) => (x ? path.relative(cfg.dir, x) || '.' : '(not set)');
 
-  // adapter
+  // adapter: a module path, or a built-in by name; a factory is made with adapter_options to check its contract
+  const shown = cfg.builtin ? `${cfg.builtin} (built-in)` : rel(p.adapter);
   if (!p.adapter) rows.push({ part: 'adapter', ok: false, path: '(not set)', detail: 'no path' });
-  else if (!isFile(p.adapter)) rows.push({ part: 'adapter', ok: false, path: rel(p.adapter), detail: 'no such file' });
+  else if (!isFile(p.adapter)) rows.push({ part: 'adapter', ok: false, path: shown, detail: cfg.builtin ? 'no built-in adapter of that name' : 'no such file' });
   else {
     try {
-      const mod = await import(pathToFileURL(p.adapter).href);
-      const errs = validateAdapter(mod);
-      rows.push(errs.length
-        ? { part: 'adapter', ok: false, path: rel(p.adapter), detail: errs.join('; ') }
-        : { part: 'adapter', ok: true, path: rel(p.adapter), detail: 'subjects, scout, capture' });
+      await openAdapter(cfg);
+      rows.push({ part: 'adapter', ok: true, path: shown, detail: 'subjects, scout, capture' });
     } catch (e) {
-      rows.push({ part: 'adapter', ok: false, path: rel(p.adapter), detail: `does not load: ${e.message.split('\n')[0]}` });
+      const msg = e.message.split('\n')[0];
+      rows.push({ part: 'adapter', ok: false, path: shown, detail: /^adapter: /.test(msg) ? msg : `does not load: ${msg}` });
     }
   }
 
