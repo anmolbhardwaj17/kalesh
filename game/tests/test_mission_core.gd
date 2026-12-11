@@ -298,3 +298,14 @@ func test_rolling_checkpoints() -> void:
 		return e.type == "mission:checkpoint" and e.data.get("rolling", false) and float(e.data.timer) < 120.0)
 	t.ok(c.state == "running" and c.timer_left < 120.0 and late.is_empty(),
 		"with under 2 periods left no rolling checkpoint is taken (%.1f s left, %s, late %s)" % [c.timer_left, c.checkpoint, late])
+
+
+## P2-1077: the flags the objectives set are kept in the save on the pass (M01's bag under the seat, which M02 reads).
+func test_objective_flags_go_to_the_save_on_the_pass() -> void:
+	var m := _make("mission_flags")
+	var c: Core = m[0]
+	var w: FakeWorld = m[1]
+	var s: Save = m[2]
+	c.data.objectives[0]["sets"] = {"bag_seen": true}
+	_clean_run(c, w, 30.0)
+	t.ok(c.state == "completed" and s.flag("bag_seen") == true, "the objective's flag is in the save after the pass (%s)" % [s.data.shared.flags])

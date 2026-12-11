@@ -103,6 +103,8 @@ goal_m02_escape,Get away from the men following you
 goal_m02_lose,Lose the dark car and the police jeep
 goal_m02_hide,Hide the bag
 goal_m02_look,Look in the bag
+goal_m02_jeep,Lose the police jeep
+goal_m02_hideout,Hide in the quiet lane by Agrasen ki Baoli
 route_m02_main,Main road to Barakhamba
 route_m02_service,Service lane behind the blocks
 fail_m02_caught,They got you

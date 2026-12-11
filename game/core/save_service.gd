@@ -60,6 +60,14 @@ func _notification(what: int) -> void:
 		autosave("quit")
 
 
+## The --save-fixture=<name> arg (P2-1077), "" when none.
+static func fixture_arg(args: PackedStringArray) -> String:
+	for a in args:
+		if a.begins_with("--save-fixture="):
+			return a.substr("--save-fixture=".length())
+	return ""
+
+
 ## The calls of the save core, for systems in the scene.
 func autosave(reason: String) -> bool:
 	if not started:
@@ -122,6 +130,10 @@ func _start() -> void:
 	started = true
 	if not save.load():
 		save.new_game()
+		# P2-1077: a harness run may start from a saved story point (save.gd apply_fixture), never the player's game
+		var fx := fixture_arg(OS.get_cmdline_user_args())
+		if harness and fx != "" and save.apply_fixture(fx):
+			save.save()
 	var ev := get_node_or_null("/root/GameEvents")
 	_ev_seq = ev.seq if ev != null else 0
 	_since_auto = 0.0

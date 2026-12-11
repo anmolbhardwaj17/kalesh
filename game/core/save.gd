@@ -108,6 +108,22 @@ static func fresh_lead(lead: String) -> Dictionary:
 	}
 
 
+## A harness save (P2-1077, SaveGame --save-fixture=<name>): the state a player has after the named story point, so a
+## play script can start the next mission from a saved game. "m01": M01 passed (a silver 9:40, fare Rs 450 in the
+## ledger, the flags m01_done, mission_paid_m01 and m01_bag). Empty for an unknown name.
+func apply_fixture(name: String) -> bool:
+	match name:
+		"m01":
+			new_game()
+			record_mission("M01", 580.0, "silver")
+			ledger("driver", 450, "mission_m01")
+			for f in ["mission_paid_m01", "m01_done", "m01_bag"]:
+				set_flag(f, true)
+			data.reason = "fixture_m01"
+			return true
+	return false
+
+
 ## The lead id for a lead or a look id ("bittu" is "driver"); "" when neither.
 static func lead_id(who: String) -> String:
 	if who in LEADS:
@@ -362,6 +378,7 @@ func to_progress() -> Dictionary:
 	return {
 		"version": VERSION, "profile": profile, "seq": int(data.seq), "lead": data.lead, "leads": leads,
 		"districts": sh.districts, "missions": sh.missions, "flags": (sh.flags as Dictionary).size(),
+		"flagsSet": (sh.flags as Dictionary).keys().filter(func(k: Variant) -> bool: return sh.flags[k] == true),
 		"checkpoint": sh.checkpoint, "playtimeS": snappedf(float(sh.playtimeS), 0.01),
 		"parts": parts.keys(), "lastSave": last_write if not last_write.is_empty() else null,
 		"lastLoad": last_load if not last_load.is_empty() else null, "warnings": warnings.size(), "refused": refused,

@@ -25,7 +25,8 @@
 ##
 ## Completion: the time from start() to the pass (retries included: the time to beat), the medal from the score rule,
 ## the best time and medal kept in the save (record_mission), the reward paid once ever through the ledger (the flag
-## mission_paid_<id> guards a replay), the reward flag and place, then one autosave "mission_<id>".
+## mission_paid_<id> guards a replay), the reward flag and place, the mission flags its objectives set (P2-1077: M01's
+## m01_bag, which M02 reads back), then one autosave "mission_<id>".
 ##
 ## The adapter (duck typed; world_adapter.gd in play, a fake in tests):
 ##   distance_to(place: Dictionary) -> float    metres from the player to {block, x, z}
@@ -38,6 +39,8 @@
 ##   snapshot() -> Dictionary, restore(snap)     the world part of a checkpoint
 ##   place_at(objective) (optional)              puts the player at an objective's start for a skip
 ##   safe_checkpoint() -> bool (optional)        true when a rolling checkpoint may be taken now
+##   begin_objective(objective) (optional)       P2-1077: an objective begins (before its checkpoint snapshot): the
+##                                               actors that join at it (actor `from`) spawn
 ##
 ## Events (to `sink`, a Callable(type, data), and kept in `events`): mission:start, mission:objective,
 ## mission:checkpoint, mission:fail, mission:retry, mission:skip, mission:done, mission:quit.
@@ -282,6 +285,8 @@ func _begin(i: int) -> void:
 	obj_t = 0.0
 	_roll = 0
 	timer_left = float(o.timer) if o.has("timer") else -1.0
+	if adapter.has_method("begin_objective"):
+		adapter.begin_objective(o)
 	var cp := _checkpoint_at(i)
 	if cp != "":
 		checkpoint = cp
@@ -320,6 +325,9 @@ func _complete() -> void:
 			best = save.record_mission(id, secs, medal)
 		if str(rw.get("flag", "")) != "":
 			save.set_flag(str(rw.flag), true)
+		# P2-1077: the flags the objectives set (M01's bag under the seat) are the story's state: the pass keeps them
+		for k: Variant in flags:
+			save.set_flag(str(k), flags[k])
 		if str(rw.get("place", "")) != "":
 			save.open_district(str(rw.place))
 		save.set_checkpoint(null)

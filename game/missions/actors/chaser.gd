@@ -60,7 +60,8 @@ func setup(actor_id: String, chaser_data: Dictionary, at: Vector3, heading: floa
 	add_to_group(OWNED)
 	add_to_group("mission_chasers")
 	mode = LaneRouter.mode_of_tune(str(data.get("vehicle", "car")))
-	model.setup(str(data.get("mode", "hunt")), float(data.get("top_kmh", 70.0)), float(data.get("cameo_s", 20.0)))
+	model.setup(str(data.get("mode", "hunt")), float(data.get("top_kmh", 70.0)), float(data.get("cameo_s", 20.0)),
+		float(data.get("pin_s", 0.0)))
 	_start = Transform3D(Basis(Vector3.UP, -heading), at)
 
 
@@ -337,7 +338,7 @@ func info() -> Dictionary:
 		"heading": snappedf(rad_to_deg(float(vehicle.get("heading"))), 0.1) if v else null,
 		"speed": snappedf(float(vehicle.get("speed")), 0.01) if v else 0.0,
 		"distM": snappedf(model.dist, 0.01) if is_finite(model.dist) else null, "los": model.los,
-		"closeS": snappedf(model.close_t, 0.01), "lostS": snappedf(model.lost_t, 0.01), "t": snappedf(model.t, 0.01),
+		"closeS": snappedf(model.close_t, 0.01), "pinS": snappedf(model.pin_t, 0.01), "lostS": snappedf(model.lost_t, 0.01), "t": snappedf(model.t, 0.01),
 		"small": model.small, "routes": model.routes, "routeFails": route_fails, "routeMs": snappedf(route_ms, 0.01),
 		"routeMsMax": snappedf(route_ms_max, 0.01), "pieces": pieces.size(), "badPieces": bad.size(), "bad": bad.slice(0, 10),
 		"stops": model.stops, "stopS": snappedf(model.stop_t, 0.01), "maxStopS": snappedf(model.max_stop_s, 0.01),

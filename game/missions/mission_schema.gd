@@ -23,7 +23,12 @@
 ##            name them in `actor`; the fail passenger_thrown holds once they were thrown out),
 ##            or {id, kind: chaser, vehicle, at, mode: hunt | cameo, cameo_s, top_kmh} (P2-1075: a car that hunts the
 ##            player; objectives lose and escape are done once it is lost or, a cameo, turned off; the fail
-##            chaser_caught holds once it caught the player),
+##            chaser_caught holds once it caught the player; P2-1077: pin_s on a cameo, the fail police_pin holds once
+##            the player stood within its PIN_M for that long, M02's 'The police stopped you'),
+##            P2-1077, any actor: at may be {rel: "player", back, side, h} (metres behind and to the right of the
+##            player and a heading relative to theirs, at the moment it spawns: M02's dark car starts behind the auto
+##            wherever the player took the mission), and from: <objective id> spawns it when that objective begins
+##            (the jeep joins from a side road), not at the start,
 ##    rewards: {money: {<lead>: rupees}, flag, place (district code)},
 ##    score: {kind: time, medals: {gold, silver, bronze} (seconds, gold the fastest)}}
 ##
@@ -97,6 +102,9 @@ static func check(m: Variant) -> Array[Dictionary]:
 	_check_fails(d.get("fails", []), "the mission", out)
 	_check_area(d, objs, out)
 	_check_actors(d.get("actors", []), out)
+	for x: Variant in (d.get("actors", []) if d.get("actors", []) is Array else []):
+		if x is Dictionary and x.get("from") is String and str(x.from) != "" and not ids.has(str(x.from)):
+			out.append(_r("actors", "actor %s: from '%s' is not an objective id" % [x.get("id", "?"), x.from]))
 	_check_checkpoints(d, ids, out)
 	_check_rewards(d.get("rewards"), out)
 	_check_score(d.get("score"), out)
@@ -282,8 +290,18 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 			out.append(_r("actors", "actor %s: a cameo chaser needs cameo_s above 0" % x.id))
 		if str(x.get("kind", "")) in ["vehicle", "chaser"] and not (str(x.get("vehicle", "")) in ACTOR_VEHICLES):
 			out.append(_r("actors", "actor %s: vehicle must be one of %s" % [x.id, ACTOR_VEHICLES]))
-		if not is_place(x.get("at"), false):
-			out.append(_r("actors", "actor %s needs a place at {block, x, z, h}" % x.id))
+		if not is_place(x.get("at"), false) and not is_rel(x.get("at")):
+			out.append(_r("actors", "actor %s needs a place at {block, x, z, h} or {rel: player, back, side}" % x.id))
+		if x.has("pin_s") and not (_num(x.pin_s) and float(x.pin_s) > 0.0 and str(x.get("mode", "")) == "cameo"):
+			out.append(_r("actors", "actor %s: pin_s is seconds above 0 on a cameo chaser" % x.id))
+		if x.has("from") and not (x.from is String and str(x.from) != ""):
+			out.append(_r("actors", "actor %s: from names the objective it joins at" % x.id))
+
+
+## True for a place relative to the player at spawn (P2-1077): {rel: "player", back, side (m, optional), h (deg)}.
+static func is_rel(p: Variant) -> bool:
+	return p is Dictionary and str((p as Dictionary).get("rel", "")) == "player" and _num(p.get("back", 0.0)) \
+		and _num(p.get("side", 0.0))
 
 
 ## True for a place {block, x, z} (with a radius r above 0 when `radius`).
