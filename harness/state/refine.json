@@ -3728,6 +3728,30 @@
       "what": "reader: the new edge on KM/H is a touch tighter and crisper than the old soft halo in magnified crops",
       "from": "P2-1188",
       "state": "open"
+    },
+    {
+      "id": "R-296",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world",
+      "class": "",
+      "sev": "perf",
+      "where": "perf_baseline boot view",
+      "what": "3D draw calls 996 sit 4 under the look fail line of 1000 with no HUD in them; any world addition at the boot view fails (P2-1190 targets 900)",
+      "from": "P2-1189",
+      "state": "open"
+    },
+    {
+      "id": "R-297",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "window.mjs",
+      "what": "the window tool named in the project rules does not exist; the window is run by hand and the two draw call counts show only in the verify perf table",
+      "from": "P2-1189",
+      "state": "open"
     }
   ],
   "notes": [

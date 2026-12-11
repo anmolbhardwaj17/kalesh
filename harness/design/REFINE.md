@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 295 (open 257, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 25, check 95.
+Rows: 297 (open 259, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 96.
 
 ## How to use it
 
@@ -22,7 +22,7 @@ None: no system has 2 open rows of one class.
 - hud: 44 (10m 26, 3m 9, perf 1, check 8)
 - traffic: 43 (car 7, 10m 2, 3m 1, perf 9, check 24)
 - missions: 13 (car 1, 10m 3, 3m 4, check 5)
-- harness: 9 (check 9)
+- harness: 10 (check 10)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
@@ -93,13 +93,14 @@ None: no system has 2 open rows of one class.
 - verify smoke: 1 (check 1)
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
+- world: 1 (perf 1)
 - world lanes: 1 (car 1)
 - world registry: 1 (check 1)
 - world/ai: 1 (check 1)
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (257)
+## Open rows (259)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -360,6 +361,8 @@ None: no system has 2 open rows of one class.
 | R-293 | 12-11 | self | harness | - | check | test:godot | a full Godot run now takes about 14 minutes (was 7) because both parts run every time | P2-1187 |
 | R-294 | 12-11 | self | hud | - | perf | HUD style at 1080p by day | a day line costs 13 calls (12 outline steps), so the boot view at 1920x1080 is 180 HUD calls: under the 250 fail, over the 150 warn; capping the day edge at 8 steps changes the 1 px fall-off | P2-1188 |
 | R-295 | 12-11 | self | hud | - | 3m | speed readout edge | reader: the new edge on KM/H is a touch tighter and crisper than the old soft halo in magnified crops | P2-1188 |
+| R-296 | 12-11 | self | world | - | perf | perf_baseline boot view | 3D draw calls 996 sit 4 under the look fail line of 1000 with no HUD in them; any world addition at the boot view fails (P2-1190 targets 900) | P2-1189 |
+| R-297 | 12-11 | self | harness | - | check | window.mjs | the window tool named in the project rules does not exist; the window is run by hand and the two draw call counts show only in the verify perf table | P2-1189 |
 
 ## Closed rows (38)
 
