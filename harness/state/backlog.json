@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:03:40.364Z",
+  "updated": "2026-12-11T15:03:44.069Z",
   "phases": [
     {
       "id": "P0",
@@ -21605,7 +21605,7 @@
     },
     {
       "id": "P2-498",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Preflight, text and sound: lint, safe areas, beat share, loudness",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'The bar, and the checks'. Replan RP-199 (this ticket was rewritten; its id is kept because rule rows of harness/data/rules.json or later tickets point at it). Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The same tool, `cutroom check <piece>`. Text lint from the house rules data (Kalesh: harness/design/REELS.md \"Text rules\" as harness/film/style/text_rules.json: one line, at most 42 characters, at most 3 text events, never across a cut, the one line 1 to 5 words, the banned words list, no shadow or box styles, no size under the style minimum, never \"AI agents\"). Safe areas from the style pack. Relevance against the allowed asset kinds of the brief (every clip and layer carries a kind). Sound: a placeholder or missing music track fails; under 80 percent of cuts within 1 frame of a beat fails unless one take; no bed fails; loudness over 1 LU off the format target fails. From the scout: blockout or world edge in a game shot fails outside map and build stories; a street-level game shot with 0 movers fails. Same rule: every check names its real case from harness/film/calibration/. Not built now because no case exists yet: the sticker edge check, cover likeness, and the variety checks on the ledger; each has a row in harness/design/DEFERRED.md that names what brings it back. Core rule: nothing under cutroom/ may name this project or its paths (the guard test), and every core test runs on the demo project with no game. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
