@@ -3175,7 +3175,11 @@
       "where": "fighter_brain",
       "what": "two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029)",
       "from": "P2-1146",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T23:40:39.843Z",
+        "by": "P2-1163"
+      }
     },
     {
       "id": "R-248",

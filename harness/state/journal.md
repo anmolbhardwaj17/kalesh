@@ -4254,3 +4254,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 05:10 refine R-339 added from P2-1163 [check] combat: 578 of 600 lines again after the suspect and attack gap; split before the next addition
 - 2026-12-12 05:10 refine R-340 added from P2-1163 [check] combat: fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest
 - 2026-12-12 05:10 refine R-246 closed by P2-1163
+- 2026-12-12 05:10 refine R-247 closed by P2-1163
