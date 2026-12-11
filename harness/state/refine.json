@@ -615,7 +615,12 @@
       "where": "golden street",
       "what": "at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads",
       "from": "P2-1066",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:45.041Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-050",
