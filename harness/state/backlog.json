@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:04:36.164Z",
+  "updated": "2026-12-11T15:04:41.081Z",
   "phases": [
     {
       "id": "P0",
@@ -42722,7 +42722,7 @@
     },
     {
       "id": "P2X-021",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Play capture: film a play script with a cine camera or the play camera",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'Verdict on what exists'. Replan RP-199. Pillar: 1 Three lives, one city; 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The Kalesh adapter capture gains the shot kind play: a play script (the milestone scripts in harness/verify/milestones drive the game with real inputs only) runs under the plate renderer's fixed step and is filmed either by a cine camera (follow mode, HUD hidden) or by the game's own play camera with the HUD on (for the gameplay_showcase and feature_spotlight formats). The script waits read sim time, never wall time, so a 240 fps render plays the same run as real time. Hardest case first: 10 s of the M02 police jeep chase. The film lane never edits game/missions, game/ui/hud or the M01 and M02 play scripts: it wraps them, and a hook it lacks is a ticket for the gameplay lane. If the chase cannot be made to repeat, record the inputs of one real-time run and replay them under the fixed step. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
