@@ -1,0 +1,43 @@
+{
+ "asset": "k4_window_bay__stack_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "K4-02/K4-03 series, 2023-11-30, Sourabh.biswas003, CC BY-SA 4.0",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "k4_window_bay__stack_used"
+ ],
+ "bar": "common",
+ "minutes": 8,
+ "rows": [
+  {
+   "differs": "Stack shape: the 3x3 block is a tall narrow slab with a strong taper in the 3/4 views. It reads as a tall tenement, not the two-wing Lodhi block with a link and arched gap in the photo. No arch, no parapet railing, no tank.",
+   "notice": 10
+  },
+  {
+   "differs": "Repetition: all nine bays are identical with the same window, same chhajja and same stain, in a rigid grid. Reads copy-pasted from 10 m and from the air. Photo bays vary in paint and wear.",
+   "notice": 10
+  },
+  {
+   "differs": "Colour: warm buff-tan, a little more saturated than the faded cream of the photo base. Matches the family board range. The back face is a darker brown in sun.",
+   "notice": 3
+  },
+  {
+   "differs": "Chhajja: thin and low contrast at 10 m. The board says it should be the strongest line, but in the stack it is a faint dark dash above each window and the windows read small and dark.",
+   "notice": 10
+  },
+  {
+   "differs": "Wear: damp streaks and base staining from the board are weak or absent in the stack. Walls read evenly aged. Bake close shots show mottling only.",
+   "notice": 3
+  },
+  {
+   "differs": "Grille: single bay close shot shows a dark timber-framed grille and a small white ventilator, as the photo. Ground bay swap is not distinguished in the stack.",
+   "notice": 3
+  },
+  {
+   "differs": "Far 31 m: the block reads as a small tan box with a window grid. Fine as a distant colony block. No speckle, dither or moire seen at any distance.",
+   "notice": 0
+  }
+ ]
+}

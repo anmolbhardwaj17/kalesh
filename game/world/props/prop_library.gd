@@ -163,9 +163,6 @@ static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> Sh
 	var key := "%s|%s" % [kind_id, id]
 	if _own_cache.has(key):
 		return _own_cache[key]
-	var m := ShaderMaterial.new()
-	m.shader = OWN_SHADER
-	m.resource_name = "prop_own_%s" % id
 	var albedo: Array[Texture2D] = []
 	var rough: Array[Texture2D] = []
 	for st: String in WEAR_STATES:
@@ -175,10 +172,22 @@ static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> Sh
 		albedo.append(load(pa) as Texture2D)
 		var pr := Kinds.wear_path(kind_id, "roughness", st)
 		rough.append(load(pr) as Texture2D if ResourceLoader.exists(pr) else null)
+	var m := own_material_from(kind_id, id, src, albedo, rough)
+	_own_cache[key] = m
+	return m
+
+
+## (P2-968) prop_baked.gdshader for a slot from the given wear states' maps (WEAR_STATES order; none: the model's own
+## albedo is the one state), with the kind's VARY for the slot. own_material passes the library's maps; the look-dev
+## stack (lookdev_stack.gd) passes a bake's, so the stack draws the game's material and its variation.
+static func own_material_from(kind_id: String, id: String, src: BaseMaterial3D, albedo: Array[Texture2D], rough: Array[Texture2D]) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = OWN_SHADER
+	m.resource_name = "prop_own_%s" % id
 	if albedo.is_empty():
 		albedo.append(src.albedo_texture)
 		rough.append(null)
-	var has_rough := not rough.has(null)
+	var has_rough := rough.size() == albedo.size() and not rough.has(null)
 	for i in WEAR_STATES.size():
 		var j := mini(i, albedo.size() - 1)
 		m.set_shader_parameter("albedo_%s" % WEAR_STATES[i], albedo[j])
@@ -194,9 +203,93 @@ static func own_material(kind_id: String, id: String, src: BaseMaterial3D) -> Sh
 	m.set_shader_parameter("has_ao", src.ao_enabled and src.ao_texture != null)
 	if src.ao_texture != null:
 		m.set_shader_parameter("ao_tex", src.ao_texture)
+	var vary: Dictionary = Kinds.info(kind_id).get("vary", {})
+	if not vary.is_empty():
+		# the kind's "all" row (its add-ons) on every slot, then the slot's own
+		_vary(m, (vary.get("all", {}) as Dictionary).merged(vary.get(id, {}), true))
 	Lib.tag(m, id)
-	_own_cache[key] = m
 	return m
+
+
+## (P2-968) A slot's per instance variation from its kind's VARY row (prop_baked.gdshader): wear (shift the wear state
+## by the code), tint (0..1, the plaster tints' strength), patch ([[x0, x1, y0, y1], [..]]: the repaint patches on the
+## face, model space), grime (0..1, the grime levels' strength), curtain (the curtains' authored colour, hex: the slot's
+## light texels take the instance's curtain colour), open {rect: [x0, x1, y0, y1], z: behind this model z}, paint (the
+## joinery's authored colour, hex: the slot takes a door and window paint per instance), addons ([[min x, y, z, max x,
+## y, z], ..] in the model's space: the add-on pick's two, then the item pick's two).
+static func _vary(m: ShaderMaterial, v: Dictionary) -> void:
+	if v.is_empty():
+		return
+	m.set_shader_parameter("vary_wear", bool(v.get("wear", false)))
+	m.set_shader_parameter("vary_tint", float(v.get("tint", 0.0)))
+	m.set_shader_parameter("vary_grime", float(v.get("grime", 0.0)))
+	var pa: Array = v.get("patch", [])
+	if pa.size() == 2:
+		m.set_shader_parameter("vary_patch", true)
+		m.set_shader_parameter("patch_a", _v4(pa[0]))
+		m.set_shader_parameter("patch_b", _v4(pa[1]))
+	if v.has("curtain"):
+		m.set_shader_parameter("vary_curtain", true)
+		var c := Color(str(v["curtain"])).srgb_to_linear()
+		m.set_shader_parameter("curtain_ref", Vector3(c.r, c.g, c.b))
+	var op: Dictionary = v.get("open", {})
+	if not op.is_empty():
+		m.set_shader_parameter("open_rect", _v4(op["rect"]))
+		m.set_shader_parameter("open_z", float(op.get("z", 0.0)))
+	if v.has("paint"):
+		m.set_shader_parameter("vary_paint", true)
+		var pc := Color(str(v["paint"])).srgb_to_linear()
+		m.set_shader_parameter("paint_ref", Vector3(pc.r, pc.g, pc.b))
+	var ad: Array = v.get("addons", [])
+	for i in mini(ad.size(), 4):
+		var b: Array = ad[i]
+		var n := "addon_" + "abcd"[i]
+		m.set_shader_parameter(n + "_min", Vector3(float(b[0]), float(b[1]), float(b[2])))
+		m.set_shader_parameter(n + "_max", Vector3(float(b[3]), float(b[4]), float(b[5])))
+
+
+static func _v4(r: Array) -> Vector4:
+	return Vector4(float(r[0]), float(r[1]), float(r[2]), float(r[3]))
+
+
+## (P2-968) The picks of a piece's variation, each by its own weights: [tint (5), patch (none, a, b), grime (3
+## levels), curtain (7), open (shut, open), add-on (none, a, b), wear shift (none, older, newer), paint (the joinery's
+## own, green, grey blue, cream), item (none, c, d)]. The tint is the block's (a real block is painted whole): picked by
+## `block` (one value per mass) when given, else by the place; every other pick by the piece's place (a reload or
+## another tile order gives the same).
+const VARY_WEIGHTS := [[0.2, 0.2, 0.2, 0.2, 0.2], [0.5, 0.25, 0.25], [0.3, 0.4, 0.3], [1.0 / 7, 1.0 / 7, 1.0 / 7, 1.0 / 7, 1.0 / 7, 1.0 / 7, 1.0 / 7],
+	[0.7, 0.3], [0.5, 0.25, 0.25], [0.4, 0.3, 0.3], [0.4, 0.2, 0.2, 0.2], [0.5, 0.25, 0.25]]
+
+
+static func vary_picks(at: Vector3, block := -1) -> Array[int]:
+	var out: Array[int] = []
+	for k in VARY_WEIGHTS.size():
+		var h := hash([roundi(at.x * 10.0), roundi(at.y * 10.0), roundi(at.z * 10.0), 9681 + k * 131])
+		if k == 0 and block >= 0:
+			h = hash([block, 9681])
+		var u := float(absi(h) % 10007) / 10007.0
+		var w: Array = VARY_WEIGHTS[k]
+		var acc := 0.0
+		var pick := w.size() - 1
+		for i in w.size():
+			acc += float(w[i])
+			if u < acc:
+				pick = i
+				break
+		out.append(pick)
+	return out
+
+
+## (P2-968) The MultiMesh custom data of a piece: its wear state (red, wear_custom) and its variation code (green: tint
+## + 5 patch + 15 grime; blue: curtain + 7 open + 14 add-on; alpha: wear shift + 3 paint + 12 item), read by
+## prop_baked.gdshader only on the slots its kind's VARY turns on. `block`: one value per mass (its tint).
+static func vary_custom(state: int, at: Vector3, block := -1) -> Color:
+	var p := vary_picks(at, block)
+	var c := wear_custom(state)
+	c.g = float(p[0] + 5 * p[1] + 15 * p[2])
+	c.b = float(p[3] + 7 * p[4] + 14 * p[5])
+	c.a = float(p[6] + 3 * p[7] + 12 * p[8])
+	return c
 
 
 ## (P2-1056) The kalesh_tiling record of a baked slot (tools/assets/blender_bake.mjs stampTiling: {set, tile_m, px_per_m,

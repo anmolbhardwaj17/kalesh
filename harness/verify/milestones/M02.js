@@ -12,6 +12,10 @@
 //  4 hideout  the stop in the quiet Hailey lane by Agrasen ki Baoli, the radio news of the dead man (M02_hideout)
 //  5 bag      look in the bag: the diary, three pages torn out (M02_bag); F: out of the auto to hide the bag
 //  6 pass     the pass card: time, best, the fare money and the hook (the dead man and the jeep) (M02_pass)
+// P2-1149: M02_goal at the chase camera with the marker's pin and the nearest two chevrons on screen and not behind the
+// auto (the every frame scan of a ride is the lockstep scenario gp_mission_frame; reads inside this 2.5x drive cost it
+// its line); the M02_chase rear shot with the dark car in sight within 45 m is required (R-201: it starts
+// 50 m behind now).
 // The drive runs the sim at 2.5x (a time hook, as a player's own clock would; inputs still go once a frame) so the whole
 // run fits budgetMs on a loaded machine.
 const S = window.__sim;
@@ -80,6 +84,22 @@ async function cabShot(name, c, m = 6) {
   await camShot(name, pos, cab);
   return +Math.hypot(pos[0] - cab[0], pos[1] - cab[1], pos[2] - cab[2]).toFixed(2);
 }
+// P2-1149: the framing read (game/debug/mission_frame.gd)
+const fscan = { samples: 0, chevBehindPlayer: 0, markerBehindPlayer: 0, bothOnScreen: 0, pinShown: 0, actorCovers: 0, coveredBy: {}, examples: [] };
+function frameTake(f, where) {
+  if (!f || !f.ok || !f.player || f.player.kind !== 'vehicle') return;
+  fscan.samples++;
+  const ch = f.chevrons || [];
+  if (ch.length >= 2 && ch[0].onScreen && ch[1].onScreen) fscan.bothOnScreen++;
+  if (f.pin && f.pin.shown) fscan.pinShown++;
+  let bad = false;
+  for (const c of ch) {
+    if (c.behindPlayer) { fscan.chevBehindPlayer++; bad = true; }
+    if (c.behind.length) { fscan.actorCovers++; for (const id of c.behind) fscan.coveredBy[id] = (fscan.coveredBy[id] || 0) + 1; }
+  }
+  if (f.marker && f.marker.behindPlayer) { fscan.markerBehindPlayer++; bad = true; }
+  if (bad && fscan.examples.length < 4) fscan.examples.push({ where, t: +D.clock().t.toFixed(1), player: f.player, chevrons: ch, marker: f.marker, view: f.view });
+}
 let trace = [];
 const failCheck = () => {
   if (ms() && ms().state === 'failed') {
@@ -116,7 +136,23 @@ const goal = { goal: ms().goal, goalAtS, markerAtS: +(D.clock().t - tStart).toFi
 if (goal.goal !== 'goal_m02_escape') problems.push(`the first goal is ${goal.goal}`);
 if (!goal.onScreen) problems.push(`no objective marker on the compass or the minimap within 5 s of the start (${JSON.stringify(h.elements.compass.value).slice(0, 300)})`);
 await S.until(() => chaser('dark_car') && chaser('dark_car').pos, { sim: 5, label: 'the dark car is spawned' });
-await beat(1.5, 'the goal', { ...goal, darkCar: { distM: chaser('dark_car').distM, pos: chaser('dark_car').pos }, hints: ms().routeHints }, 'M02_goal');
+await S.until(() => ms().route && ms().route.on, { sim: 3, label: 'the GPS route is set' });
+// the GPS from the CP stand reaches the hide-out only as an interim stub (the lane walk ends after 39 pieces, a world
+// lane graph fault): no ribbon to check then, printed as routeInterim; with a full route the ribbon must show
+const gpsGoal = (await D.gps('info')).route || {};
+const routeInterim = !!gpsGoal.interim;
+if (!routeInterim) await S.until(() => ms().route.chevrons > 0, { sim: 3, label: 'the ribbon is drawn' });
+// P2-1149: at the chase camera (the sim held for the read and the shot): the pin, the nearest two chevrons
+const fGoal = await still(() => D.mission('frame', 2));
+frameTake(fGoal, 'goal');
+const chG = fGoal.chevrons || [];
+if (!(fGoal.player && fGoal.player.kind === 'vehicle')) problems.push(`M02_goal: not in the auto (${JSON.stringify(fGoal.player)})`);
+if (!routeInterim && !(chG.length >= 2 && chG[0].onScreen && chG[1].onScreen)) problems.push(`M02_goal: the nearest two chevrons not both on screen: ${JSON.stringify(chG)}`);
+if (chG.some((c) => c.behindPlayer)) problems.push(`M02_goal: a near chevron behind the auto: ${JSON.stringify(chG)}`);
+if (!(fGoal.pin && fGoal.pin.shown)) problems.push(`M02_goal: the marker's world pin is not shown: ${JSON.stringify(fGoal.pin)}`);
+if (fGoal.marker && fGoal.marker.behindPlayer) problems.push(`M02_goal: the marker behind the auto: ${JSON.stringify(fGoal.marker)}`);
+const goalFrame = { routeInterim, routeM: gpsGoal.lengthM, view: fGoal.view, chevrons: chG.map((c) => ({ onScreen: c.onScreen, behindPlayer: c.behindPlayer, fromPlayerM: c.fromPlayerM, rect: c.rect })), pin: fGoal.pin, marker: fGoal.marker && { inView: fGoal.marker.inView, behindPlayer: fGoal.marker.behindPlayer }, ribbon: fGoal.ribbon, player: fGoal.player && fGoal.player.rect };
+await beat(1.5, 'the goal', { ...goal, darkCar: { distM: chaser('dark_car').distM, pos: chaser('dark_car').pos }, hints: ms().routeHints, frame: goalFrame }, 'M02_goal');
 
 // ---- 2 to 4. the chase, the jeep, the hide-out: one drive along the main line.
 D.timeScale(FAST);
@@ -132,7 +168,7 @@ const onFrame = async (f) => {
   if (s > traceAt || (ms().objective >= 1 && (D.clock().t * 2) % 1 < 0.05)) { traceAt = s + 10; trace.push([Math.round(s), Math.round(f.speed * 3.6), ms().objective, (chaser('dark_car') || {}).state, (chaser('dark_car') || {}).distM, (chaser('jeep') || {}).state, (chaser('jeep') || {}).distM]); }
   failCheck();
   const dc = chaser('dark_car');
-  if (!shotChase && dc && dc.los && dc.distM < 45 && s > 30) { shotChase = true; await rearShot('M02_chase', dc); await beat(2, 'the dark car behind', { distM: dc.distM, s: Math.round(s) }); }
+  if (!shotChase && dc && dc.los && dc.distM < 45 && s > 30) { shotChase = true; await rearShot('M02_chase', dc); await beat(2, 'the dark car behind', { distM: dc.distM, los: dc.los, s: Math.round(s) }); }
   if (!shotLost && dc && dc.state === 'lost') { shotLost = true; await beat(2.5, 'the dark car lost the auto', { s: Math.round(s), distM: dc.distM, objective: ms().objective }, 'M02_lost'); }
   const jp = chaser('jeep');
   if (jp && jp.pos && jp.distM != null && (jeepClose === null || jp.distM < jeepClose)) jeepClose = jp.distM;
@@ -170,6 +206,11 @@ try {
 failCheck();
 D.timeScale(scale0);
 if (!shotLost) problems.push('the dark car never lost the auto on the drive');
+// P2-1149 (R-201): the rear shot of the chase is required
+if (!shotChase) problems.push(`no M02_chase rear shot: the dark car never came within 45 m in sight after 30 m (trace ${JSON.stringify(trace.slice(0, 6))})`);
+S.log('frame_scan', fscan);
+if (fscan.chevBehindPlayer) problems.push(`a near chevron behind the auto in ${fscan.chevBehindPlayer} of ${fscan.samples} reads: ${JSON.stringify(fscan.examples.slice(0, 2))}`);
+if (fscan.markerBehindPlayer) problems.push(`the marker behind the auto in ${fscan.markerBehindPlayer} of ${fscan.samples} reads: ${JSON.stringify(fscan.examples.slice(0, 2))}`);
 if (!shotJeep) problems.push(`no jeep shot (closest ${jeepClose} m)`);
 if (!(jeepCabM !== null && jeepCabM <= 10)) problems.push(`the jeep cab shot from ${jeepCabM} m (want 10 or nearer)`);
 const news = evs('dialogue:line').filter((e) => ['m02_070', 'm02_080'].includes(e.data.id)).map((e) => e.data.id);
@@ -199,6 +240,9 @@ if (!(after.m02 && after.m02.passes >= 1)) problems.push(`no M02 pass in the sav
 const fails = evs('mission:fail');
 if (fails.length) problems.push(`the mission failed on the way: ${JSON.stringify(fails.map((e) => e.data.reason))}`);
 const lines = evs('dialogue:line').filter((e) => String(e.data.id).startsWith('m02_')).map((e) => e.data.id);
-const summary = { beats: beats.map((b) => `${b.n} ${b.name} @${b.t}`), simS: +D.clock().t.toFixed(1), fails: fails.length, lines: lines.length, after, jeepCabM, hour: st().time };
+const chaseBeat = beats.find((b) => b.n === 2);
+const summary = { beats: beats.map((b) => `${b.n} ${b.name} @${b.t}`), simS: +D.clock().t.toFixed(1), fails: fails.length, lines: lines.length, after, jeepCabM, hour: st().time,
+  chase: chaseBeat ? { distM: chaseBeat.distM, s: chaseBeat.s } : null, goalFrame,
+  frame: { samples: fscan.samples, chevBehindPlayer: fscan.chevBehindPlayer, markerBehindPlayer: fscan.markerBehindPlayer, bothOnScreen: fscan.bothOnScreen, pinShown: fscan.pinShown, actorCovers: fscan.actorCovers, coveredBy: fscan.coveredBy } };
 S.log('M02', summary);
 return problems.length ? S.failed(problems.join('; '), summary) : S.ok(summary);

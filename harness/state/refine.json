@@ -586,7 +586,12 @@
       "where": "mission_runner.gd marker",
       "what": "grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0",
       "from": "P2-1065",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:41.987Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-048",
@@ -610,7 +615,12 @@
       "where": "golden street",
       "what": "at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads",
       "from": "P2-1066",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:45.041Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-050",
@@ -1633,7 +1643,12 @@
       "where": "CHS0 at CP",
       "what": "dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap",
       "from": "P2-1075",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:48.213Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-129",
@@ -1818,7 +1833,12 @@
       "where": "Pahadi drop",
       "what": "drop point on Janpath lane centre, the nervous man gets out mid-road",
       "from": "P2-1076",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:38.902Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-144",
@@ -2559,7 +2579,12 @@
       "where": "M02.js",
       "what": "the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven)",
       "from": "P2-1077",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T06:12:51.403Z",
+        "by": "P2-1149",
+        "note": "fixed and shown in M01/M02 milestones and gp_mission_frame"
+      }
     },
     {
       "id": "R-202",
@@ -2943,6 +2968,198 @@
       "where": "traffic_ring_frame_space shot b",
       "what": "the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction",
       "from": "P2-1155",
+      "state": "open"
+    },
+    {
+      "id": "R-234",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "gps",
+      "class": "",
+      "sev": "10m",
+      "where": "chase camera",
+      "what": "the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way",
+      "from": "P2-1149",
+      "state": "open"
+    },
+    {
+      "id": "R-235",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world/lanes",
+      "class": "",
+      "sev": "check",
+      "where": "cp_auto_stand",
+      "what": "GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal)",
+      "from": "P2-1149",
+      "state": "open"
+    },
+    {
+      "id": "R-236",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "PSG0 seated",
+      "what": "the goal line still says Pick up one beat after boarding",
+      "from": "P2-1149",
+      "state": "open"
+    },
+    {
+      "id": "R-237",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "10m",
+      "where": "K4 window stack",
+      "what": "repaint patches on the cream block are faint at 10 m",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-238",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "check",
+      "where": "K4 balcony texel",
+      "what": "238 px/m against a 230 pass line, any further item pushes it under",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-239",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "10m",
+      "where": "K4 balcony stack",
+      "what": "two neighbours can pick the same green paint",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-240",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "props",
+      "class": "",
+      "sev": "3m",
+      "where": "single bay __bake_ rows",
+      "what": "look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-241",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "K4 kit",
+      "class": "",
+      "sev": "check",
+      "where": "pieces",
+      "what": "ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor",
+      "from": "P2-968",
+      "state": "open"
+    },
+    {
+      "id": "R-242",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "combat.json",
+      "what": "numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check",
+      "from": "P2-1144",
+      "state": "open"
+    },
+    {
+      "id": "R-243",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world registry",
+      "class": "",
+      "sev": "check",
+      "where": "pilot",
+      "what": "Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-244",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "Raj Ghat zone",
+      "what": "the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-245",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "content",
+      "class": "",
+      "sev": "check",
+      "where": "cue lead:wrong:civilian_hurt",
+      "what": "no line rows or voice ids exist for the cue yet",
+      "from": "P2-1145",
+      "state": "open"
+    },
+    {
+      "id": "R-246",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain.gd",
+      "what": "581 of 600 lines; P3-029 should split out the event reactions before adding more",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-247",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain",
+      "what": "two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029)",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-248",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "fighter_brain",
+      "what": "nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031",
+      "from": "P2-1146",
+      "state": "open"
+    },
+    {
+      "id": "R-249",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "wanted.json stations, hospitals",
+      "what": "wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031)",
+      "from": "P2-1147",
       "state": "open"
     }
   ],

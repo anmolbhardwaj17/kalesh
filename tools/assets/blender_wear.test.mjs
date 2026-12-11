@@ -315,6 +315,41 @@ describe('a facade bay hangs on its building (P2-966)', () => {
   });
 });
 
+describe('the K4 government flat bays hang on their building (P2-968)', () => {
+  it('no foot dust; their layers open on the ladder; every slot of the model has a table', () => {
+    for (const kind of ['k4_window_bay', 'k4_balcony_bay']) {
+      const st = kindStates(kind);
+      for (const s of WEAR_ORDER) {
+        expect(st[s].foot, kind).toBe(0);
+        expect(st[s].foot_strength, kind).toBe(0);
+      }
+      expect(st.new.layer_k).toBeLessThan(st.old.layer_k);
+      expect(WEAR_CURV_M[kind]).toBeGreaterThan(0);
+    }
+    expect(Object.keys(WEAR_KINDS.k4_window_bay).sort()).toEqual(['kit_glass', 'kit_masonry', 'kit_paint', 'kit_satin', 'kit_structure']);
+    expect(Object.keys(WEAR_KINDS.k4_balcony_bay).sort()).toEqual(
+      ['kit_glass', 'kit_masonry', 'kit_paint', 'kit_satin', 'kit_structure', 'metal_painted']);
+  });
+
+  it('wall patches join bay to bay and storey to storey, and no region draws a stripe at a bay end', () => {
+    for (const kind of ['k4_window_bay', 'k4_balcony_bay']) {
+      const k = WEAR_KINDS[kind];
+      for (const p of k.kit_masonry.patches) {
+        expect(Math.abs(3.0 / p.tile[0] - Math.round(3.0 / p.tile[0]))).toBeLessThan(1e-9);
+        expect(Math.abs(3.2 / p.tile[1] - Math.round(3.2 / p.tile[1]))).toBeLessThan(1e-9);
+      }
+      for (const m of Object.values(k)) {
+        for (const r of m.regions || []) {
+          const span = r.mirror ? [-r.x[1], r.x[1]] : r.x;
+          const through = r.x[0] < -1.5 && r.x[1] > 1.5;
+          expect(through || (span[0] - (r.soft || 0) >= -1.45 && span[1] + (r.soft || 0) <= 1.45), `${kind} ${JSON.stringify(r)}`).toBe(true);
+          for (const s of r.states || []) expect(WEAR_ORDER).toContain(s);
+        }
+      }
+    }
+  });
+});
+
 describe('the K3 office bay hangs on its building (P2-967)', () => {
   it('k3_window_band has no foot dust and its own layers open on the ladder', () => {
     const st = kindStates('k3_window_band');

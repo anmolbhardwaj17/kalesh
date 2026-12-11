@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { unsafeEntries } from './surface_sets_lib.mjs';
 import { gainTo, hexToLin } from './wear_photo.mjs';
+import { WEAR_K4, WEAR_K4_HUNG, WEAR_K4_CURV_M } from './wear_k4.mjs';
 
 export const WEAR_ORDER = ['new', 'used', 'old'];
 
@@ -169,7 +170,9 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
   k3_window_band: { ao_gain: 1.0 },
   // (P2-862) the old city bay and the shutter box hang the same way (the box over a shop opening 2.5 m up): their dirt is
   // placed by cause in WEAR_KINDS
-  facade_window_bay: { ao_gain: 1.0 }, facade_shutter_box: { ao_gain: 1.0 } };
+  facade_window_bay: { ao_gain: 1.0 }, facade_shutter_box: { ao_gain: 1.0 },
+  // (P2-968) the K4 government flat bays hang the same way (tools/assets/wear_k4.mjs)
+  ...WEAR_K4_HUNG };
 /**
  * (P2-852) Kinds whose face is printed from a photo of the real sheeting (road_sign, sign_post: the code kinds' face
  * images, prop_faces.mjs, already carry the sun's fade and the road's film): no fade on the ladder, which lifts a paint
@@ -696,12 +699,15 @@ WEAR_KINDS.k2_window_bay_ac = {
     patches: [{ scan: 'edge', tile: [0.3, 0.3], lo: 0.16, hi: 0.3, col: '#a39c8c', cover: 0.5, rough: 0.9 }] },
 };
 
+// (P2-968) the K4 family pieces' tables live in tools/assets/wear_k4.mjs
+Object.assign(WEAR_KINDS, WEAR_K4);
+
 /**
  * How far the curvature bake looks (metres, bake_blender.py curv_m; default 0.004) per kind. The edge mask reaches as
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { wall_railing: 0.005, cc_median_fence: 0.005, road_bollard: 0.006, traffic_cone: 0.008, plot_barricade: 0.006, dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01 };
+export const WEAR_CURV_M = { wall_railing: 0.005, cc_median_fence: 0.005, road_bollard: 0.006, traffic_cone: 0.008, plot_barricade: 0.006, dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01, ...WEAR_K4_CURV_M };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

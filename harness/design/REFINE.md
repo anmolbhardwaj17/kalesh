@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 233 (open 203, closed 30). Open by sev: car 29, 10m 55, 3m 28, perf 20, check 71.
+Rows: 249 (open 214, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 81.
 
 ## How to use it
 
@@ -19,20 +19,22 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 40 (10m 25, 3m 7, check 8)
+- hud: 41 (10m 26, 3m 7, check 8)
 - traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
-- missions: 15 (car 2, 10m 6, 3m 1, check 6)
+- missions: 10 (car 1, 10m 3, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
+- combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
+- gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
+- props: 4 (10m 2, 3m 1, check 1)
 - save: 4 (car 1, check 3)
 - verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
-- gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
 - bake: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
@@ -42,8 +44,10 @@ None: no system has 2 open rows of one class.
 - road_bollard: 2 (10m 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
 - vehicles: 2 (car 1, check 1)
+- world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
+- content: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
@@ -54,6 +58,7 @@ None: no system has 2 open rows of one class.
 - harness task tool: 1 (check 1)
 - input: 1 (check 1)
 - intake spec (Blender): 1 (check 1)
+- K4 kit: 1 (check 1)
 - kit recipe: 1 (car 1)
 - lamps (Blender): 1 (3m 1)
 - lanes: 1 (perf 1)
@@ -64,6 +69,7 @@ None: no system has 2 open rows of one class.
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
 - placement: 1 (check 1)
+- police: 1 (check 1)
 - proof props (Blender): 1 (3m 1)
 - rail infra: 1 (car 1)
 - render: 1 (check 1)
@@ -77,12 +83,12 @@ None: no system has 2 open rows of one class.
 - wanted HUD: 1 (10m 1)
 - wires (Blender): 1 (10m 1)
 - world lanes: 1 (car 1)
+- world registry: 1 (check 1)
 - world/ai: 1 (check 1)
-- world/lanes: 1 (car 1)
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (203)
+## Open rows (214)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -127,9 +133,7 @@ None: no system has 2 open rows of one class.
 | R-042 | 12-09 | self | route guidance | missing | car | HUD | Turn card: HUD.md route guidance turn card, not in the gameplay track | GAMEPLAY_TRACK 9.5 |
 | R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
 | R-046 | 12-08 | self | debug | - | check | game/debug/debug_server.gd | 613 lines, over the 600 module size tripwire; split the probe table out | P2-1065 |
-| R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 |
 | R-048 | 12-08 | self | harness | - | check | mergecheck | a replay whose sha equals HEAD overwrites the normal run's <sha>.json report | P2-1080 |
-| R-049 | 12-08 | self | missions | - | 10m | golden street | at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads | P2-1066 |
 | R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 |
 | R-051 | 12-08 | self | missions | - | check | DRV0 parked_car | actor restore not shown in play (never moved or destroyed) | P2-1066 |
 | R-053 | 12-09 | self | hud | - | 3m | prompt | in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt) | P2-1067 |
@@ -193,7 +197,6 @@ None: no system has 2 open rows of one class.
 | R-125 | 12-10 | self | traffic | - | check | traffic_waits.gd stuck take out | behind a foreign body cars go one at a time as the queue moves up and their 20 s restarts; check against the soak once wired | P2-1109 |
 | R-126 | 12-10 | self | traffic | - | perf | traffic_spawn.gd attempt | a refused attempt costs about 45 us, mostly making the agent to learn its size; test the window with a cheap smallest-body bound first | P2-1110 |
 | R-127 | 12-10 | self | traffic | - | check | test_traffic_spawn standing cars | only 3 long car_any bodies over 400 attempts; the long body line passes on a small count | P2-1110 |
-| R-128 | 12-10 | self | missions | - | 10m | CHS0 at CP | dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap | P2-1075 |
 | R-129 | 12-10 | self | missions | - | 10m | gp_chaser_escape | the car reads small at 120 m | P2-1075 |
 | R-130 | 12-10 | self | missions | - | 10m | gp_chaser_mirror | jeep reads small at 26 m; patrol_car stand-in is a white saloon | P2-1075 |
 | R-131 | 12-10 | self | world/ai | - | check | lanes round CP | no service lanes behind the CP blocks | P2-1075 |
@@ -207,7 +210,6 @@ None: no system has 2 open rows of one class.
 | R-140 | 12-10 | self | hud | - | 10m | next-goal banner | translucent banner over the compass is hard to read against buildings (M01_station) | P2-1076 |
 | R-141 | 12-10 | self | hud | - | 10m | M01_goal | start card overlaps the subtitle box at bottom centre | P2-1076 |
 | R-142 | 12-10 | self | world lanes | - | car | slip road at (1268, -4748) | kerb lane crosses the island nose, an auto hits it at 30 km/h; baked links allow no lane changes | P2-1076 |
-| R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 |
 | R-144 | 12-10 | self | traffic | - | check | mission verify runs | traffic off, so near misses and horn reaction are not exercised | P2-1076 |
 | R-145 | 12-10 | self | passengers | - | 3m | thrown passengers | crouch in the climb pose on the road | P2-1076 |
 | R-146 | 12-10 | self | audio requests | - | check | harness/requests/assets.json | 88 voice requests (vo_m01_*, vo_m02_*, vo_giv_elder_*, 5 shared barks) still carry the old text; switch them to the hinglish field once the owner decides on the held assets.json card | P2-1115 |
@@ -256,7 +258,6 @@ None: no system has 2 open rows of one class.
 | R-197 | 12-10 | self | traffic | - | check | space ring go() | a refused move reads speed 0 but its wait stays 0 when want is over 0.05, so the wait graph would not list it (refusals are 0 today) | P2-1137 |
 | R-198 | 12-10 | self | traffic | - | check | game/tests/test_traffic_junction.gd | file is 659 lines, over the 600 line module size warning | P2-1137 |
 | R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 |
-| R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 |
 | R-203 | 12-11 | self | save | - | check | relaunch Continue | Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30) | P2-1141 |
 | R-204 | 12-11 | self | harness | - | check | saves_harness | 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them | P2-1141 |
@@ -289,8 +290,24 @@ None: no system has 2 open rows of one class.
 | R-231 | 12-11 | self | missions/chaser | - | perf | flee | route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost | P2-1143 |
 | R-232 | 12-11 | self | traffic | - | check | space ring a.hold_u and hold_at (traffic_space_ring.gd) | route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test | P2-1155 |
 | R-233 | 12-11 | self | verify | - | check | traffic_ring_frame_space shot b | the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction | P2-1155 |
+| R-234 | 12-11 | self | gps | - | 10m | chase camera | the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way | P2-1149 |
+| R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
+| R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
+| R-237 | 12-11 | self | props | - | 10m | K4 window stack | repaint patches on the cream block are faint at 10 m | P2-968 |
+| R-238 | 12-11 | self | props | - | check | K4 balcony texel | 238 px/m against a 230 pass line, any further item pushes it under | P2-968 |
+| R-239 | 12-11 | self | props | - | 10m | K4 balcony stack | two neighbours can pick the same green paint | P2-968 |
+| R-240 | 12-11 | self | props | - | 3m | single bay __bake_ rows | look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once | P2-968 |
+| R-241 | 12-11 | self | K4 kit | - | check | pieces | ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor | P2-968 |
+| R-242 | 12-11 | self | combat | - | check | combat.json | numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check | P2-1144 |
+| R-243 | 12-11 | self | world registry | - | check | pilot | Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones | P2-1145 |
+| R-244 | 12-11 | self | combat | - | check | Raj Ghat zone | the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road | P2-1145 |
+| R-245 | 12-11 | self | content | - | check | cue lead:wrong:civilian_hurt | no line rows or voice ids exist for the cue yet | P2-1145 |
+| R-246 | 12-11 | self | combat | - | check | fighter_brain.gd | 581 of 600 lines; P3-029 should split out the event reactions before adding more | P2-1146 |
+| R-247 | 12-11 | self | combat | - | check | fighter_brain | two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029) | P2-1146 |
+| R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 |
+| R-249 | 12-11 | self | police | - | check | wanted.json stations, hospitals | wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031) | P2-1147 |
 
-## Closed rows (30)
+## Closed rows (35)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -299,6 +316,8 @@ None: no system has 2 open rows of one class.
 | R-040 | 12-09 | self | HUD look pass | shape | 10m | minimap | Minimap shape: rounded rectangle against HUD.md's rounded square; settle in the look pass (P3-002) | GAMEPLAY_TRACK 5.5 | 12-10 by P2-1119: gp_minimap_look shots: rounded rectangle about 1.7 to 1, 18 px corners, bottom left |
 | R-043 | 12-09 | self | HUD look pass | look | 10m | HUD | HUD look to Q1 B: the louder, filmi look the owner chose on 2026-11-11 (P3-002) | decisions_archive "HUD answers (P1-003)" | 12-10 by P2-1124: replaced by the owner's 2026-12-10 GTA VI direction |
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
+| R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
+| R-049 | 12-08 | self | missions | - | 10m | golden street | at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads | P2-1066 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 | 12-10 by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof |
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 | 12-10 by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back |
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 | 12-10 by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass |
@@ -314,7 +333,9 @@ None: no system has 2 open rows of one class.
 | R-102 | 12-10 | self | hud | - | 10m | gp_compass_banner | start card and a subtitle stack tight together bottom centre while driving | P2-1101 | 12-10 by P2-1117: gp_captions shots: no Devanagari row, 0 px over the shins, 0 px overlap with the start card |
 | R-103 | 12-10 | self | hud | - | 10m | compass | grey strip and default font; Teko, Mukta and marigold accents are look-pass work | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
 | R-104 | 12-10 | self | hud | - | check | gp_compass | giver marker on the strip is not bearing-checked: no giver was in range while DRV0 ran | P2-1101 | 12-10 by P2-1121: gp_compass shots: no strip, kit look; giver bearing within 0.001 degrees |
+| R-128 | 12-10 | self | missions | - | 10m | CHS0 at CP | dark car capped at 35 km/h, margin small (57.6 of 60 s); M02 should tune the cap | P2-1075 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-135 | 12-10 | self | traffic | - | check | CP opposite-way side pairs s2468.2/.3, jn249782331 | still whole-stretch; 2 loops in one mid-task soak, none in the final | P2-1111 | 12-10 by P2-1129: Quick soak, space on, 3 seeds x 60 s: CP, ITO and frame 0 overlaps, 0 loops standing, 0 dead locks, 0 no-blocker (ticks 2.80 / 4.54 / 6.36 ms at load 3.0 to 3.7) |
+| R-143 | 12-10 | self | missions | - | car | Pahadi drop | drop point on Janpath lane centre, the nervous man gets out mid-road | P2-1076 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-151 | 12-10 | self | hud | - | 10m | wanted corner | dim stars faint over bright foliage by day | P2-1116 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-157 | 12-10 | self | hud | - | 10m | world prompt | the halo contrast of the words over a pale yellow roof is 2.6, below the 6.5 over dark ground | P2-1118 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
@@ -324,6 +345,7 @@ None: no system has 2 open rows of one class.
 | R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-199 | 12-11 | self | missions | - | check | gp_slice_m01_m02 | the slice scenario (new game, M01, quit, continue, M02) is not built: the harness has no quit and continue path; M02 starts from save fixture m01 | P2-1077 | 12-11 by P2-1141: relaunch step and gp_slice_m01_m02 built and passing |
+| R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 
 ## Notes
 

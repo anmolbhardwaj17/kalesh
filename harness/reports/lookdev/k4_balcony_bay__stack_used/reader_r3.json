@@ -1,0 +1,43 @@
+{
+ "asset": "k4_balcony_bay__stack_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "photo 2023-11-30, Sourabh.biswas003, CC BY-SA 4.0",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "k4_balcony_bay__stack_used"
+ ],
+ "bar": "common",
+ "minutes": 8,
+ "rows": [
+  {
+   "differs": "Copy-paste: every bay has the same brown double door, same railing and same grilled window. The columns line up perfectly, so the 3 x 3 front looks stamped. A few AC boxes at the top break it slightly. The photo block has colour, plants, laundry and clutter on its balconies.",
+   "notice": 10
+  },
+  {
+   "differs": "Form: balcony slab, railing and door per bay read clearly at 10 m and from a car as a flats block. The railing is dark and thin, which matches typical Delhi grilles. Strong silhouette, better than the window bay.",
+   "notice": 0
+  },
+  {
+   "differs": "Colour and wear: yellow buff plaster with warm patches that change per bay, mild and fairly natural. The doors are a saturated brown that stands out as the only strong colour. No streaks from the balcony slabs or railings.",
+   "notice": 3
+  },
+  {
+   "differs": "Single bay: the box on the balcony floor (cooler or tank) is a blue-grey block with little detail and it blocks the railing at 3 m. The roof slab above projects a lot. Both are only seen close.",
+   "notice": 3
+  },
+  {
+   "differs": "Floors: the stack reads as four rows from the front. The ground bay shows the same balcony as the upper ones. Real ground floors usually have a plain wall or gate. Players probably accept it.",
+   "notice": 10
+  },
+  {
+   "differs": "Side and back: plain flat plaster at 3/4 east and west and a blank back, by design. The bright flat side strip at dusk on the west view looks unweathered.",
+   "notice": 0
+  },
+  {
+   "differs": "At 31 m it reads as a small flats block with banded balconies. Good. At night the red doors glow slightly, fine. No speckle, dither, moire or floating parts seen.",
+   "notice": 0
+  }
+ ]
+}
