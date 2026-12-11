@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 253 (open 217, closed 36). Open by sev: car 29, 10m 56, 3m 30, perf 21, check 81.
+Rows: 262 (open 226, closed 36). Open by sev: car 29, 10m 57, 3m 35, perf 23, check 82.
 
 ## How to use it
 
@@ -23,19 +23,21 @@ None: no system has 2 open rows of one class.
 - traffic: 42 (car 6, 10m 2, 3m 1, perf 9, check 24)
 - missions: 10 (car 1, 10m 3, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
+- props: 8 (10m 2, 3m 4, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
-- props: 4 (10m 2, 3m 1, check 1)
 - save: 4 (car 1, check 3)
+- vehicles: 4 (car 1, 10m 1, 3m 1, check 1)
 - verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - people ring: 3 (10m 2, perf 1)
+- ai/car_riders: 2 (perf 2)
 - bake: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
 - frame landmarks: 2 (car 2)
@@ -43,10 +45,10 @@ None: no system has 2 open rows of one class.
 - golden traffic: 2 (perf 1, check 1)
 - road_bollard: 2 (10m 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
-- vehicles: 2 (car 1, check 1)
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
+- characters: 1 (3m 1)
 - content: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
@@ -88,7 +90,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (217)
+## Open rows (226)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -309,6 +311,15 @@ None: no system has 2 open rows of one class.
 | R-251 | 12-11 | self | hud | - | 3m | pause menu HUD page | grey page with no Paused header; the final look is refine work | P2-1148 |
 | R-252 | 12-11 | self | hud | - | check | gp_hud_settings | the reduced motion strip samples only 6 frames in 1 s because each shot takes wall time (test_reduced_has_no_slide covers every frame) | P2-1148 |
 | R-253 | 12-11 | self | traffic | - | car | frame Ring Road by the ISBT, junction cluster f:jf4962/63 (traffic_ring_frame_space) | frame bars not met: longest stand 30.1 s (bar 20) and longest grant wait 47.5 s (bar 30), 18.3 grants against 28.1 asks a minute on main (P2-1140). Scenarios and the soak judge the frame with standS 40 as a lock ceiling until this row closes. Levers in order: re-measure after the split lane plan P2-1157 frees the f:jf4853 exits; then the parked phase module (branch task/P2-1156-junction-phases 9b20b59bd); then ring density (32f6f6d36). DEFERRED.md rows. | P2-1156 |
+| R-254 | 12-11 | self | props | - | 3m | parked_moto | thin white shards under the rear mudguard; mirror stalks thin and spiky on LOD1 | P2-850 |
+| R-255 | 12-11 | self | props | - | 3m | parked_moto, parked_scooter | the white helmet visor reads as black and white blocks | P2-850 |
+| R-256 | 12-11 | self | props | - | 3m | parked two-wheelers | bikes without helmets may keep a faint baked shadow at the grips | P2-850 |
+| R-257 | 12-11 | self | props | - | check | parked_moto | the RE Classic 350 stands in for the Splendor-class commuter until a Splendor source exists | P2-850 |
+| R-258 | 12-11 | self | vehicles | - | 10m | dark car windscreen at 10 m | the tint and grazing glare make the two crowd men dim from the front quarter | P2-1150 |
+| R-259 | 12-11 | self | characters | - | 3m | lead in a cabin | Meera's rig reads darker than the crowd bodies inside the car | P2-1150 |
+| R-260 | 12-11 | self | ai/car_riders | - | perf | crowd seats | one crowd per row costs about 23 draw calls a body; share one crowd across rows | P2-1150 |
+| R-261 | 12-11 | self | ai/car_riders | - | perf | first seat of a row | the row file loads synchronously when first seated, a possible hitch | P2-1150 |
+| R-262 | 12-11 | self | vehicles | - | 3m | Innova model | black jagged triangles on the roof rack and front wing | P2-1150 |
 
 ## Closed rows (36)
 

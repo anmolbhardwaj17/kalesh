@@ -112,3 +112,45 @@ func test_no_two_neighbouring_bays_read_alike() -> void:
 		if _far(at) == _far(at + Vector3(3.0, 0.0, 0.0)):
 			same += 1
 	t.ok(float(same) / float(n) < 0.01, "neighbours alike at 10 m: %d of %d" % [same, n])
+
+
+## (P2-850) The parked two-wheelers: the tank and panels take one of the kind's own paints (paint_1 to paint_3 set from
+## VARY "paints", linear), every slot carries both helmet boxes, and a kerb row of bikes 0.9 m apart never repeats the
+## same look on two neighbours (wear shift, paint, helmet) more than rarely; the joinery kinds keep the shader's
+## default paints (no "paints": no paint_n set).
+const TWO_WHEELERS := ["parked_moto", "parked_scooter"]
+
+
+func _bike(at: Vector3) -> Array:
+	var p := PropLib.vary_picks(at)
+	return [p[5], p[6], p[7]]
+
+
+func test_two_wheelers_paint_helmets_and_rows() -> void:
+	for kind: String in TWO_WHEELERS:
+		var c := Kinds.script_of(kind).get_script_constant_map()
+		var paints: Array = c["PAINTS"]
+		var tank := _own(kind, "metal_painted")
+		t.ok(bool(tank.get_shader_parameter("vary_paint")), "%s: the tank and panels take a paint per instance" % kind)
+		for i in 3:
+			var want := Color(str(paints[i])).srgb_to_linear()
+			var got: Variant = tank.get_shader_parameter("paint_%d" % (i + 1))
+			t.ok(got is Vector3 and (got as Vector3).is_equal_approx(Vector3(want.r, want.g, want.b)), "%s paint_%d is %s (%s)" % [kind, i + 1, paints[i], got])
+		var ref: Vector3 = tank.get_shader_parameter("paint_ref")
+		var base := Color(str(c["PAINT"])).srgb_to_linear()
+		t.ok(ref.is_equal_approx(Vector3(base.r, base.g, base.b)), "%s: the baked paint is the reference (%s)" % [kind, ref])
+		for id: String in ["metal_painted", "metal_painted_dark", "metal_galvanised", "plastic_moulded", "print_sign"]:
+			var m := _own(kind, id)
+			t.ok(bool(m.get_shader_parameter("vary_wear")), "%s %s: the wear state shifts per instance" % [kind, id])
+			var amax: Variant = m.get_shader_parameter("addon_a_max")
+			var bmin: Variant = m.get_shader_parameter("addon_b_min")
+			t.ok(amax is Vector3 and bmin is Vector3 and (amax as Vector3).x < 0.0 and (bmin as Vector3).x > 0.0, "%s %s: the left and the right helmet boxes" % [kind, id])
+		var same := 0
+		var n := 400
+		for i in n:
+			var at := Vector3(200.0 + float(i) * 0.9, 0.0, -80.0)
+			if _bike(at) == _bike(at + Vector3(0.9, 0.0, 0.0)):
+				same += 1
+		t.ok(float(same) / float(n) < 0.08, "%s: neighbours alike in a kerb row: %d of %d" % [kind, same, n])
+	var satin := _own("k4_window_bay", "kit_satin")
+	t.ok(satin.get_shader_parameter("paint_1") == null, "the joinery keeps the shader's default paints")

@@ -181,6 +181,14 @@ export const WEAR_HUNG = { cp_colonnade_lamp: { ao_gain: 0.5 }, kit_cables: { ao
  */
 // (P2-846) the shelter's faces are the code kind's printed atlas too (white lettering at 240): the ladder's fade pushed
 // the old state's 99th percentile to 240.5; the green paint's sun chalking is its own patch layer (WEAR_KINDS.bus_stop)
+/**
+ * (P2-850) Kinds whose whole body is cavities: a bike's engine, frame, forks and tyre tread are occluded nearly
+ * everywhere, and at the full cavity gain the dirt mask laid the tan grime over the black tank, the fork top and the
+ * tyres (a brown bike, tan tyres, in the new state too). The cavity gain is cut (as for the PVC cables) and the grime
+ * is the dust darkened to a quarter, the oily road grime of a machine, not a pale coat. Every state; the foot dust
+ * band stays.
+ */
+export const WEAR_CAVITY = { parked_moto: { ao_gain: 0.6, grime: 0.25 }, parked_scooter: { ao_gain: 0.6, grime: 0.25 } };
 export const WEAR_PRINTED = { road_sign: { fade: 0 }, sign_post: { fade: 0 }, bus_stop: { fade: 0 } };
 /**
  * (P2-846) Kinds whose foot band is cut by cause, not by a photo sample: the shelter's platform is where people stand,
@@ -231,6 +239,7 @@ export function kindStates(kind) {
     if (WEAR_FOOT[kind]) for (const [k, v] of Object.entries(WEAR_FOOT[kind])) s[k] = lad(v, k);
     if (WEAR_HUNG[kind]) Object.assign(s, { foot: 0, foot_strength: 0 }, WEAR_HUNG[kind]);
     if (WEAR_PRINTED[kind]) Object.assign(s, WEAR_PRINTED[kind]);
+    if (WEAR_CAVITY[kind]) Object.assign(s, WEAR_CAVITY[kind]);
     // (P2-966) a hung kind's own band opens on the ladder too (old the full cover)
     if (WEAR_HUNG[kind]?.band) s.band = { ...WEAR_HUNG[kind].band, cover: lad(WEAR_HUNG[kind].band.cover) };
     out[st] = s;
@@ -299,6 +308,26 @@ export const WEAR_KINDS = {
   // (P2-836) a chipped flag shows the paler broken stone; a polished band dulls where it wears
   cp_walk_strip: {
     kit_stone: { bare: '#a8a291', rough: 0.72, bare_rough: 0.88 },
+  },
+  // (P2-850) the parked two-wheelers: enamel on the tank and panels chips at its arrises (the tank's knee edges, the
+  // panel corners, the mudguards' rims) to the grey primer and steel under it, a glossy coat that dulls in the dust;
+  // the black frame and engine paint wears to dark steel; chrome and alloy dull and spot with rust brown at the
+  // knocked edges (the exhaust's and the rims' undersides); moulded plastic and rubber (tyres, seat, grips, lenses,
+  // the helmets) take scuffs of their own colour only, a third of the chip strength; the plate's white goes grey at
+  // its edges where it is knocked
+  parked_moto: {
+    metal_painted: { bare: '#6b6862', rough: 0.35, bare_rough: 0.62 },
+    metal_painted_dark: { bare: '#57534d', rough: 0.5, bare_rough: 0.66 },
+    metal_galvanised: { bare: '#6b5848', rough: 0.4, bare_rough: 0.75 },
+    plastic_moulded: { bare: '#4a4744', rough: 0.72, bare_rough: 0.8, edge_k: 0.35 },
+    print_sign: { bare: '#9e9a92', rough: 0.55, bare_rough: 0.8, edge_k: 0.5 },
+  },
+  parked_scooter: {
+    metal_painted: { bare: '#8c8985', rough: 0.35, bare_rough: 0.62 },
+    metal_painted_dark: { bare: '#57534d', rough: 0.5, bare_rough: 0.66 },
+    metal_galvanised: { bare: '#6b5848', rough: 0.4, bare_rough: 0.75 },
+    plastic_moulded: { bare: '#4a4744', rough: 0.72, bare_rough: 0.8, edge_k: 0.35 },
+    print_sign: { bare: '#9e9a92', rough: 0.55, bare_rough: 0.8, edge_k: 0.5 },
   },
   barricade_water_red: {
     // (P2-1000) a scuff on through-coloured plastic is the photo's own sun-dulled red (Street View 03 tank, #c35a4d), not pink
@@ -707,7 +736,7 @@ Object.assign(WEAR_KINDS, WEAR_K4);
  * far as the curvature does: a 4 mm reach on a handcart's 4 mm arris is a 1 px line at 3 m, while a thela's green
  * paint is chipped back a centimetre or two along every arris (Street View 04 of Netaji Subhash Marg, 2025-10).
  */
-export const WEAR_CURV_M = { wall_railing: 0.005, cc_median_fence: 0.005, road_bollard: 0.006, traffic_cone: 0.008, plot_barricade: 0.006, dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01, ...WEAR_K4_CURV_M };
+export const WEAR_CURV_M = { wall_railing: 0.005, cc_median_fence: 0.005, road_bollard: 0.006, traffic_cone: 0.008, plot_barricade: 0.006, dustbin_street: 0.01, police_booth: 0.012, road_sign: 0.008, sign_post: 0.008, traffic_signal: 0.006, electric_box: 0.02, electric_pole: 0.01, handcart: 0.015, barricade_water_red: 0.012, lamp_street_pole: 0.01, cc_lamp_heritage: 0.008, cp_column: 0.012, cp_colonnade_bay: 0.012, cp_walk_strip: 0.006, cp_colonnade_lamp: 0.004, k2_window_bay: 0.01, k2_window_bay_ac: 0.01, k3_window_band: 0.01, facade_window_bay: 0.01, facade_shutter_box: 0.008, bus_stop: 0.01, parked_moto: 0.006, parked_scooter: 0.008, ...WEAR_K4_CURV_M };
 
 /** The material table of a kind for the Blender job: every material of the glb gets an entry. */
 export function wearMaterials(kind, materialNames) {

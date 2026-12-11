@@ -39,6 +39,8 @@ static func place(parent: Node3D, items: Array, name := "Props", prefix := "prop
 		var lods: Array = k.lods
 		var ends: Array = k.lod_m
 		var shadow: Array = k.shadow
+		# (P2-850) a kind with VARY (prop_library.gd _vary) takes its variation code from each instance's place too
+		var varied := not (PropLib.Kinds.info(id).get("vary", {}) as Dictionary).is_empty()
 		for lod in lods.size():
 			var mm := MultiMesh.new()
 			mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -48,7 +50,8 @@ static func place(parent: Node3D, items: Array, name := "Props", prefix := "prop
 			for i in xfs.size():
 				mm.set_instance_transform(i, xfs[i])
 				if mm.use_custom_data:
-					mm.set_instance_custom_data(i, PropLib.wear_custom(int(wear_of[key][i])))
+					var st := int(wear_of[key][i])
+					mm.set_instance_custom_data(i, PropLib.vary_custom(st, (xfs[i] as Transform3D).origin) if varied else PropLib.wear_custom(st))
 			var mmi := MultiMeshInstance3D.new()
 			mmi.name = "%s_%s_lod%d" % [prefix, id, lod]
 			mmi.multimesh = mm

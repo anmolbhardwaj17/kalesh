@@ -79,7 +79,9 @@ export const ISLAND_MAX_M = { wall_railing: 0.7, plot_barricade: 0.6, bus_stop: 
  * 441 px a metre; 4 px apart with a 2 px margin from each side still fills the gap, keeps bilinear reads and the first
  * mip on the island (the lines are one dark cable colour, so a mip past that blends like with like).
  */
-export const GAP_PX = { bus_stop: [4, 2], police_booth: [4, 2], road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2] };
+export const GAP_PX = { bus_stop: [4, 2], police_booth: [4, 2], road_sign: [4, 2], sign_post: [4, 2], electric_pole: [4, 2], kit_cables: [4, 2], wire_bundle: [4, 2], wire_clamps: [4, 2], wire_coil: [4, 2],
+  // (P2-850) a bike's hundreds of small islands (levers, bolts on the low, cable runs): at 6 px the scooter packed to 457
+  parked_moto: [4, 2], parked_scooter: [4, 2] };
 /**
  * (P2-1034) A kind's bake cage and ray reach in metres (bake_blender.py, default 0.02 and 0.04): the colonnade lamp's
  * cage bars stand 14 mm off its glass dome, and a 20 mm cage cast the bars' inner faces from inside the dome, so they
@@ -91,7 +93,12 @@ export const CAGE_M = { cp_colonnade_lamp: [0.008, 0.016],
   wall_railing: [0.008, 0.016], cc_median_fence: [0.006, 0.012],
   // (P2-835) the barricade's printed sheet is 6 mm thick between rails 40 mm round: a 20 mm cage on one face starts
   // behind the other
-  plot_barricade: [0.01, 0.02] };
+  plot_barricade: [0.01, 0.02],
+  // (P2-850) the parked two-wheelers: 2 mm spokes a few centimetres apart at the hub, the 6 mm plates on their frames,
+  // the levers by the grips; the low is the high cut by meshoptimizer, within 2 to 3 cm of it at LOD0
+  // (P2-850) the moto's LOD0 is cut at 1.2 percent of its 2.15 m (2.6 cm): an 8 mm cage started inside the tank's
+  // curve where the flat low sinks under it, and those rays missed it (black blots on the tank and mudguards)
+  parked_moto: [0.022, 0.05], parked_scooter: [0.008, 0.03] };
 /**
  * (P2-1011) Printed plates baked into a kind's albedo (bake_blender.py add_print): the slot's faces turned to `normal`
  * on the plate's plane draw the image, its top left at `origin`, `u` across and `v` down (metres, Blender space of the
