@@ -4214,3 +4214,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 02:27 mentor message mmxjgtzp9 handled (triage answer): Good to hear the game plays fine. The window check is finishing on main now, then the world, gameplay and video builders start again.
 - 2026-12-12 03:13 mentor message mmxjiim6z handled (triage answer): Nothing was running for a while: the window check finished at 02:50 and I had not restarted the builders. It passed. Restarting world, gameplay and video builders now.
 - 2026-12-12 03:13 [P2-1134] start (attempt 1): The quick traffic soak sees stands over 20 s in sight and fails on one
+- 2026-12-12 03:13 [P2-1161] start (attempt 1): Pursuit planner as pure logic in game/police: the barricade junction ahead, intercept routes, box-in slots
