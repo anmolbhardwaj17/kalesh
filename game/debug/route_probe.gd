@@ -69,7 +69,9 @@ func hook(method: String, a: Array) -> Dictionary:
 							"front": snappedf(float((ls.space as RefCounted).bodies.get(by, {}).get("front", 0.0)), 0.1)}
 						# (P2-1137) the ask time and the grant time apart (heldAt printed the ask and was read as the grant, P2-1136)
 						(e["byInfo"] as Dictionary).merge(JxOrder.times(ls.jn, by))
-				return {"ok": true, "result": {"on": true, "now": ls.jn.now, "capS": ls.jn.cap_s, "approaches": aps}}
+				# (P2-1156) per signal phase of the clusters ring.json junction.phases lists: green used, grants per green, cycle
+				var phs: Array = ls.jn.phases.summary() if ls.jn.phases != null else []
+				return {"ok": true, "result": {"on": true, "now": ls.jn.now, "capS": ls.jn.cap_s, "approaches": aps, "phases": phs}}
 			"life":
 				return {"ok": true, "result": LifeProbe.parked(city, str(o.get("zone", "pd01")), str(o.get("kind", "")))}
 			"view":

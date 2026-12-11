@@ -228,7 +228,8 @@ static func line_cap(J: RefCounted, o: Variant, b: Dictionary) -> float:
 ## (by L or C) by a body of its platoon or another granted body of the junction (it could not go now either way), and
 ## waiting under PASS_S. So a platoon goes before a crossing request only for PASS_S, never past a held follower's need,
 ## and stops at a request that is held by order or refused by a body standing at its line (that one goes first).
-static func grant_of(J: RefCounted, o: Variant, b: Dictionary, k: int, j: int, end_u: float, gap: float, need: Array, own: Array, waiting: Array, left: Array) -> Dictionary:
+## (P2-1156) `pass_s` the bound (INF inside a signal phase's green); a request held by its phase is passed.
+static func grant_of(J: RefCounted, o: Variant, b: Dictionary, k: int, j: int, end_u: float, gap: float, need: Array, own: Array, waiting: Array, left: Array, pass_s := PASS_S) -> Dictionary:
 	var pl := find(J, o, b, k, j, end_u, gap)
 	if pl.is_empty():
 		return {}
@@ -236,9 +237,9 @@ static func grant_of(J: RefCounted, o: Variant, b: Dictionary, k: int, j: int, e
 		if J._clash(need, w[1], w[2], o, w[0]) and not J._clash(own, w[1], false, o, w[0]) and not J.reqs.has(w[0]):
 			return {}
 	for w: Array in left:
-		if Space.same(w[1], o) or not J.reqs.has(w[1]) or not J._clash(need, w[2], false, o, w[1]) or J._clash(own, w[2], false, o, w[1]):
+		if Space.same(w[1], o) or not J.reqs.has(w[1]) or str(J.reqs[w[1]].why) == "phase" or not J._clash(need, w[2], false, o, w[1]) or J._clash(own, w[2], false, o, w[1]):
 			continue
 		var q: Dictionary = J.reqs[w[1]]
-		if float(J.now) - float(q.t) >= PASS_S or not (str(q.why) in ["L", "C"]) or not ((pl.chain as Array).has(q.by) or J.held.has(q.by)):
+		if float(J.now) - float(q.t) >= pass_s or not (str(q.why) in ["L", "C"]) or not ((pl.chain as Array).has(q.by) or J.held.has(q.by)):
 			return {}
 	return pl

@@ -118,6 +118,9 @@ func blocker(o: Variant) -> Array:
 			match str(q.why):
 				"gate":
 					return ["gate", q.by, "gate"]
+				# (P2-1156) a signal phase not green for its movement: a red light, as a closed gate
+				"phase":
+					return ["gate", q.by, "phase"]
 				"order":
 					return ["queue", q.by, "order"]
 				"foreign":

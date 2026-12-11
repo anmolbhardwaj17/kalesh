@@ -81,6 +81,9 @@ static func begin(t: Node, ls: Dictionary, focus: Vector3, now_build: bool) -> v
 	var jc: Dictionary = Live.cfg().get("junction", {})
 	jn.cap_s = float(jc.get("cap_s", Junction.CAP_S))
 	jn.rank_by = jc.get("rank", {})
+	# (P2-1156) signal phases at the clusters junction.phases lists
+	if not (jc.get("phases", {}) as Dictionary).is_empty():
+		jn.phases = Junction.Phase.new(jc.phases)
 	var wt := Waits.new(sp, jn)
 	var ag := {}
 	wt.may_use = func(o: Variant, P: Dictionary) -> bool: return ag.has(o) and P.has("cfb") and LaneRouter.usable(P, str(ag[o].mode))

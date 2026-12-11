@@ -30,6 +30,8 @@
 // queue, order, ...) and printed beside the stand; a stand failure names it.
 // (P2-1137) On the space ledger also invariant A: audit.space.stall (bodies whose speed read over 0.3 m/s for 3 s while
 // they advanced under 0.05 m) must be 0; the junction order's byInfo prints askedAt and grantedAt apart.
+// (P2-1156) the signal phases of the clusters ring.json junction.phases lists, one line each (green used, grants a
+// green, cycle); a chain ending at a body held by its phase is a queue (a red light).
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -65,6 +67,8 @@ const chainEnd = (ch) => {
   if (e.next !== null && e.next !== undefined) return { ...end, verdict: 'depth reached' };
   if (e.held || (e.speed || 0) >= 0.3) return { ...end, verdict: 'queue (ends at a granted or moving body)' };
   if (e.kind === 'foreign') return { ...end, verdict: 'queue (ends at a body the ring does not own)' };
+  // (P2-1156) a body held by its signal phase (a red light, bounded by the cycle)
+  if (e.req && e.req.why === 'phase') return { ...end, verdict: 'queue (ends at a red signal phase)' };
   return { ...end, verdict: 'lock (ends at a standing body with no grant)' };
 };
 const chainLine = (ch) => ch.chain.map((e) => `${e.id} ${e.kind} on ${e.piece}${e.rear && e.rear !== e.piece ? ` (rear ${e.rear})` : ''} v ${e.speed} ofs ${e.ofs}${e.req ? ` req ${e.req.why}/${e.req.by} asked ${e.req.askedAt} granted ${e.req.grantedAt}` : ''} room ${e.room ? `${e.room.why}/${e.room.by}` : '-'}${e.held && e.held.path ? ` held ${e.held.path}${e.held.follow ? ' follow' : ''}${e.held.clear ? ' clear' : ''}${e.held.lead ? ` lead ${e.held.lead}` : ''} at ${e.held.grantedAt}` : ''}${e.claim !== undefined ? ` claim +${e.claim}` : ''} [${e.rule || ''}]`).join(' -> ') + (ch.loop ? ' (loop)' : '');
@@ -144,6 +148,8 @@ if (info.space && P.jxOf) {
     for (const k of ['asksPerMin', 'grantsPerMin', 'platoonPerMin', 'maxWaitS']) pr[k] = Math.round(pr[k] * 10) / 10;
     S.log('junction pair', pr);
   }
+  // (P2-1156) one line per signal phase of the clusters ring.json junction.phases lists
+  if ((jx.phases || []).length) S.log('junction phases', jx.phases.map((p) => `${p.plan} ${p.name}: ${p.greens} greens, green used ${p.greenUsedS} s (max ${p.greenMaxS} of ${p.maxS}), ${p.grantsPerGreen} grants a green (${p.grants}), cycle mean ${p.cycleMeanS} s max ${p.cycleMaxS} s (raw ${p.cycleRawMaxS}, cap ${p.cycleCapS}), clearance max ${p.clearMaxS} s, now ${p.state}`));
   if (P.mainStand !== undefined || P.mainGrants !== undefined) S.log('beside main', { standS: standMax.s, mainStandS: P.mainStand, grantsPerMin: jxSum.grantsPerMin, mainGrantsPerMin: P.mainGrants, asksPerMin: jxSum.asksPerMin, maxWaitS: jxSum.maxWaitS });
   S.log('junction order', { capS: jx.capS, now: jx.now, approaches: (jx.approaches || []).map((a) => ({ approach: a.approach, cluster: a.cluster, rank: a.rank, cls: a.cls, asks: a.asks, grants: a.grants, asksPerMin: a.asksPerMin, grantsPerMin: a.grantsPerMin, maxWaitS: a.maxWait, waiting: a.waiting, longestNowS: a.longestNow, oldestWhy: a.oldestWhy, oldestBy: a.oldestBy, byInfo: a.byInfo })) });
 }

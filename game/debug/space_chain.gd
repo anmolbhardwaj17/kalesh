@@ -58,6 +58,10 @@ static func link(traffic: Node, sp: RefCounted, jn: RefCounted, o: Variant) -> D
 		(e.req as Dictionary).merge(JxOrder.times(jn, o))
 		next = q.get("by")
 		e["rule"] = _req_rule(sp, jn, b, q)
+		# (P2-1156) held by its signal phase: the chain ends at the red light (by names the plan and the green phase)
+		if str(q.get("why", "")) == "phase":
+			next = null
+			e["rule"] = "phase (%s)" % str(q.get("by", ""))
 	elif (jn.held as Dictionary).has(o):
 		e["held"] = JxOrder.times(jn, o)
 		var h: Dictionary = jn.held[o]

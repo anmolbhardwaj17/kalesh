@@ -24,6 +24,9 @@
 ## the reservation, the order between requests and the safe line alike.
 ## (P2-1140) A request whose leader is granted on its path or run with the same exit, drives ahead of it and is moving,
 ## follows it as a platoon (traffic_platoon.gd): the platoon's head claims the follower's room past its reservation.
+## (P2-1156) At a cluster ring.json junction.phases lists, signal phases (traffic_jx_phase.gd) narrow which requests may
+## be granted: only the green phase's (a request of another movement waits, why 'phase'), and inside a green the
+## platoon follow runs with no pass bound. A phase never grants what the ledger refuses.
 ## Played by the ring on the ledger (traffic_space_ring.gd).
 extends RefCounted
 
@@ -32,6 +35,7 @@ const Conf := preload("res://ai/traffic_conflicts.gd")
 const Follow := preload("res://ai/traffic_follow.gd")
 const Order := preload("res://ai/traffic_jx_order.gd")
 const Platoon := preload("res://ai/traffic_platoon.gd")
+const Phase := preload("res://ai/traffic_jx_phase.gd")
 
 ## Room a body keeps behind the one ahead on its exit lane (traffic_geo.gd GAP_M), metres.
 const GAP_M := 1.6
@@ -91,6 +95,8 @@ var _rk := {}
 var _top := {}
 var _eff := {}
 var ap := {}
+## (P2-1156) The signal phases of the clusters ring.json junction.phases lists (traffic_jx_phase.gd); null: none.
+var phases: RefCounted = null
 
 
 func _init(space: RefCounted) -> void:
@@ -336,11 +342,16 @@ func serve(at := -1.0) -> Array:
 		(by_cl[c] as Array).append(o)
 	var out := []
 	Platoon.speeds(self)
+	# (P2-1156) the phase plans step first: cluster -> plan in force
+	var ph_of: Dictionary = phases.step(self, now, by_cl) if phases != null else {}
 	_wn.clear()
 	_top.clear()
 	_eff.clear()
 	for c: String in by_cl:
 		var list: Array = by_cl[c]
+		var plan: Dictionary = ph_of.get(c, {})
+		# (P2-1156) inside a green the platoon follow has no pass bound
+		var pass_s := INF if not plan.is_empty() else Platoon.PASS_S
 		# (P2-1135) the top rank waiting, then each request's place: its rank, the top once it has waited cap_s
 		var top := -1
 		for o: Variant in list:
@@ -386,6 +397,11 @@ func serve(at := -1.0) -> Array:
 			var need: Array = sp.route_spans(b, float(b.front), end_u)
 			var own: Array = sp.route_spans(b, float(b.rear), float(b.front))
 			left.append([float(q.t), o, need, int(_eff[o])])
+			# (P2-1156) a request of a movement whose phase is not green waits for it and holds nothing by order
+			if not plan.is_empty() and not Phase.allows(self, plan, c, q):
+				q.by = Phase.label(plan)
+				q.why = "phase"
+				continue
 			var first: Variant = null
 			for w: Array in waiting:
 				# an earlier request whose need this body stands in cannot go before it: not held behind it by order (the
@@ -395,7 +411,7 @@ func serve(at := -1.0) -> Array:
 					break
 			# (P2-1140) a follower behind a moving leader goes before earlier requests refused only by its platoon while
 			# they have waited under Platoon.PASS_S (only as a platoon follower)
-			var pl := Platoon.grant_of(self, o, b, k, j, end_u, GAP_M, need, own, waiting, left) if first != null else {}
+			var pl := Platoon.grant_of(self, o, b, k, j, end_u, GAP_M, need, own, waiting, left, pass_s) if first != null else {}
 			if first != null and pl.is_empty():
 				q.by = first
 				q.why = "order"
@@ -420,7 +436,7 @@ func serve(at := -1.0) -> Array:
 				clr = fol
 			# (P2-1140) or behind a moving leader on its own paths and exit, the platoon's head claiming its room
 			if not bool(r.ok) and not fol:
-				pl = Platoon.grant_of(self, o, b, k, j, end_u, GAP_M, need, own, waiting, left) if pl.is_empty() else pl
+				pl = Platoon.grant_of(self, o, b, k, j, end_u, GAP_M, need, own, waiting, left, pass_s) if pl.is_empty() else pl
 				if not pl.is_empty() and Platoon.take(self, pl):
 					fol = true
 					clr = true
@@ -463,6 +479,8 @@ func serve(at := -1.0) -> Array:
 			if fol:
 				waiting.append([o, _rest(o), ONE_PIECE if clr else true])
 			Order.count(self, q, "grants")
+			if not plan.is_empty():
+				Phase.granted(plan, o, str(q.path))
 			reqs.erase(o)
 			out.append(o)
 			stats.grants += 1

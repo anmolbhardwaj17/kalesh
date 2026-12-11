@@ -14,6 +14,7 @@ const LaneRouter := preload("res://ai/lane_router.gd")
 const TG := preload("res://ai/traffic_geo.gd")
 const Bodies := preload("res://ai/traffic_bodies.gd")
 const Zone := preload("res://ai/traffic_zone.gd")
+const JxPhase := preload("res://ai/traffic_jx_phase.gd")
 const Buildings := preload("res://world/systems/buildings.gd")
 
 const DATA := "res://data/traffic/ring.json"
@@ -66,6 +67,9 @@ static func problems(c: Dictionary, kinds: Dictionary) -> Array[String]:
 	var jc: Variant = c.get("junction", {})
 	if not (jc is Dictionary) or not (jc.get("cap_s", 0.0) is float or jc.get("cap_s", 0.0) is int) or float(jc.get("cap_s", 0.0)) < 0.0:
 		out.append("junction.cap_s is not a number 0 or more")
+	# (P2-1156) the signal phases of saturated clusters (traffic_jx_phase.gd problems)
+	if jc is Dictionary and jc.has("phases"):
+		out.append_array(JxPhase.problems(jc.phases))
 	var per: Dictionary = c.get("per_km", {})
 	if not per.has("default"):
 		out.append("per_km has no default")

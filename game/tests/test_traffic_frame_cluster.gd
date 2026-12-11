@@ -15,6 +15,7 @@ const Conf := preload("res://ai/traffic_conflicts.gd")
 const Follow := preload("res://ai/traffic_follow.gd")
 const JTest := preload("res://tests/test_traffic_junction.gd")
 const Platoon := preload("res://ai/traffic_platoon.gd")
+const Phase := preload("res://ai/traffic_jx_phase.gd")
 
 var t
 var tree: SceneTree
@@ -135,13 +136,15 @@ func _frame_pair(lanes: RefCounted, ra: Array, rb: Array, ka: String, kb: String
 ## whenever there is room, kinds by the seed), the driver of this file. {grants, through, together (grants made while
 ## another movement held a reservation), waitMax, w and lc (ticks checked with a break, every third), loop, first, per
 ## (grants per movement), stand (bodies standing at the end and what holds them)}. (P2-1140) `only` saturates those
-## movements alone; platoon and perPl count the grants behind a moving leader (Junction held `lead`).
-func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = [], kind_of := {}) -> Dictionary:
+## movements alone; platoon and perPl count the grants behind a moving leader (Junction held `lead`). (P2-1156) `ph`
+## the signal phases (traffic_jx_phase.gd) the junction serves by (none: today's order); out.phases their summary.
+func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = [], kind_of := {}, ph: RefCounted = null) -> Dictionary:
 	var SL: GDScript = load("res://tests/test_traffic_safe_line.gd")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed
 	var sp: RefCounted = Space.new(lanes)
 	var J: RefCounted = Junction.new(sp)
+	J.phases = ph
 	var kinds := ["car", "auto", "two_wheeler", "car_any", "bus", "car", "two_wheeler"]
 	var due := {}
 	for m: String in FRAME_MOVES:
@@ -213,6 +216,7 @@ func _frame_sat(lanes: RefCounted, seed: int, secs: float, only: Array = [], kin
 			var rm: Dictionary = sp.room(a.id)
 			stand.append("%d %s %s u %.1f %s" % [a.id, a.kind, move_of[a.id], float(sp.bodies[a.id].u), ("req %s/%s" % [w.why, w.by]) if not w.is_empty() else ("room %s %s %s" % [rm.get("why", ""), rm.get("by"), rm.get("piece", "")])])
 	out["stand"] = stand
+	out["phases"] = ph.summary() if ph != null else []
 	return out
 
 
@@ -503,3 +507,59 @@ func test_a_bus_beside_a_queue_is_not_starved() -> void:
 		inv += 1 if int(r.w) == 0 and int(r.lc) == 0 and str(r.loop) == "" else 0
 	t.ok(ok == 2, "no request of the bus run or the movements crossing it waits %.0f s or more, the bus run is granted (%d of 2 seeds)" % [STARVE_S, ok])
 	t.ok(inv == 2, "W, L and C hold and no loop forms (%d of 2 seeds)" % inv)
+
+
+# ---- (P2-1156) signal phases at the saturated cluster -----------------------------------------------------------------
+
+## (P2-1156) The bars with every approach saturated: the cluster's grants a minute, the lowest movement's, the longest
+## wait for a grant and the longest cycle, s.
+const PH_CEIL := 28.0
+const PH_MOVE := 6.0
+const PH_WAIT_S := 30.0
+const PH_CYCLE_S := 30.0
+
+
+## The bars of one saturated run r: [ceiling a minute, lowest movement a minute, longest wait, longest cycle].
+static func _ph_numbers(r: Dictionary) -> Array:
+	var mins := []
+	for m: String in FRAME_MOVES:
+		mins.append(float((r.per as Dictionary).get(m, 0)) / (FRAME_SAT_S / 60.0))
+	var cyc := 0.0
+	for row: Dictionary in r.phases:
+		cyc = maxf(cyc, float(row.cycleMaxS))
+	return [float(r.grants) / (FRAME_SAT_S / 60.0), mins.min(), float(r.waitMax), cyc]
+
+
+## (P2-1156) Acceptance 1: the made frame site with every approach saturated (two seeds), served by the phase plan of
+## ring.json junction.phases: the cluster grants at least PH_CEIL a minute, every movement at least PH_MOVE (4.0 with
+## phases off), no request waits PH_WAIT_S and the longest cycle is under PH_CYCLE_S; W, L and C every third tick and no
+## loop of waits. The same seeds with phases off miss the lowest movement or the wait bar. Printed: both, per phase its
+## green used, grants per green and cycle.
+func test_phases_serve_the_saturated_cluster() -> void:
+	var lanes := frame_site()
+	var ring: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/traffic/ring.json"))
+	var cfg: Dictionary = (ring.junction as Dictionary).phases
+	var t0 := Time.get_ticks_msec()
+	var ok_on := 0
+	var ok_inv := 0
+	var off_miss := 0
+	for seed in 2:
+		var on := _frame_sat(lanes, seed, FRAME_SAT_S, [], {}, Phase.new(cfg))
+		var off := _frame_sat(lanes, seed, FRAME_SAT_S)
+		var a := _ph_numbers(on)
+		var z := _ph_numbers(off)
+		print("    seed %d phases on:  %.1f grants a minute, lowest movement %.1f a minute, longest wait %.1f s, longest cycle %.1f s, per movement %s, platoon %s; W broken %d ticks, L or C %d (%s), loop %s" % [
+			seed, a[0], a[1], a[2], a[3], on.per, on.perPl, int(on.w), int(on.lc), on.first, on.loop])
+		for row: Dictionary in on.phases:
+			print("      phase %s: %d greens, green used %.1f s (max %.1f of %.1f), %.1f grants a green (%d), cycle mean %.1f s max %.1f s (cap %.1f), clearance max %.1f s" % [
+				row.name, int(row.greens), float(row.greenUsedS), float(row.greenMaxS), float(row.maxS), float(row.grantsPerGreen), int(row.grants), float(row.cycleMeanS), float(row.cycleMaxS), float(row.cycleCapS), float(row.clearMaxS)])
+		print("      standing at the end: %s" % [on.stand])
+		print("    seed %d phases off: %.1f grants a minute, lowest movement %.1f a minute, longest wait %.1f s, per movement %s; W broken %d ticks, L or C %d" % [
+			seed, z[0], z[1], z[2], off.per, int(off.w), int(off.lc)])
+		ok_on += 1 if float(a[0]) >= PH_CEIL and float(a[1]) >= PH_MOVE and float(a[2]) < PH_WAIT_S and float(a[3]) < PH_CYCLE_S and float(a[3]) > 0.0 else 0
+		ok_inv += 1 if int(on.w) == 0 and int(on.lc) == 0 and str(on.loop) == "" else 0
+		off_miss += 1 if float(z[1]) < PH_MOVE or float(z[2]) >= PH_WAIT_S else 0
+	print("    four saturated runs in %.1f s (load %s)" % [(Time.get_ticks_msec() - t0) / 1000.0, ConfTest._load()])
+	t.ok(ok_on == 2, "phases on: at least %.0f a minute, every movement %.0f, waits under %.0f s, cycle under %.0f s (%d of 2 seeds)" % [PH_CEIL, PH_MOVE, PH_WAIT_S, PH_CYCLE_S, ok_on])
+	t.ok(ok_inv == 2, "phases on: W, L and C hold every third tick and no loop of waits forms (%d of 2 seeds)" % ok_inv)
+	t.ok(off_miss == 2, "phases off: the lowest movement or the wait bar is missed (%d of 2 seeds)" % off_miss)
