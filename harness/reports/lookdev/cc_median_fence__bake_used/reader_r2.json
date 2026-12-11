@@ -1,0 +1,39 @@
+{
+ "asset": "cc_median_fence__bake_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "photo 2026-11-14, the owner, owner reference CC 03, local only",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "cc_median_fence__bake_used"
+ ],
+ "bar": "common",
+ "minutes": 6,
+ "rows": [
+  {
+   "differs": "Form: green welded mesh panel with one bright green post reads as chain-link, matching the photo type. The photo mesh is draped and slumped in a planter; the new one is a rigid flat panel with a single end post.",
+   "notice": 3
+  },
+  {
+   "differs": "Colour: mesh is a clean mid green, close to the photo. A little cooler and more even than the photo, which has a darker green with plant shadow behind it.",
+   "notice": 3
+  },
+  {
+   "differs": "Grounding: panel floats as a pane on the paving with no foot, base rail or second post. Looks like a screen standing alone.",
+   "notice": 10
+  },
+  {
+   "differs": "Wear: no rust, bent wire, dirt or leaf litter. Mesh looks uniform and clean.",
+   "notice": 3
+  },
+  {
+   "differs": "Open-shade and dusk 10 m: panel is a faint green patch, easy to miss but still readable as a fence from a car.",
+   "notice": 10
+  },
+  {
+   "differs": "Mesh pattern at 3 m shows a fine diamond weave in some angles that looks slightly like a see-through film. No moire or checker flicker seen on the sheet.",
+   "notice": 3
+  }
+ ]
+}

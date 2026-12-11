@@ -6,7 +6,7 @@
 ##   a lib_surface entry      material_library.gd surface(id, the kind's OPTS[id])
 ##   emit_lamp_head           the street lamp lens shader (dull by day, set_night() lights it)
 ##   emit_glow                prop_glow.gdshader: a lens or digit lit by its vertex colour, always on (P2-156)
-##   plot_fence               the plot fence shader (OPTS: kind, panel_h)
+##   plot_fence               the plot fence shader (OPTS: kind, panel_h; with cover_keep and wire_w the see-through screen of fence_screen.gdshader)
 ##   print_sign               lib_print.gdshader with the slot's own image (the lettering of a board or plate)
 ##   foliage_scan, bark_scan  the scanned leaf and bark shader with the slot's own images (CC0 plants)
 ## Static and main thread only (materials are made at setup).
@@ -16,6 +16,7 @@ const Kinds := preload("res://world/props/prop_kinds.gd")
 const Lib := preload("res://render/materials/material_library.gd")
 const HEAD_SHADER := preload("res://render/shaders/lamp_head.gdshader")
 const FENCE_SHADER := preload("res://world/plots/fence.gdshader")
+const SCREEN_SHADER := preload("res://world/plots/fence_screen.gdshader")
 const PRINT_SHADER := preload("res://render/materials/lib_print.gdshader")
 const SCAN_SHADER := preload("res://world/props/foliage_scan.gdshader")
 const GLOW_SHADER := preload("res://world/props/prop_glow.gdshader")
@@ -130,7 +131,7 @@ static func wear_custom(state: int) -> Color:
 
 ## (P2-1004) Gives every surface of a Blender-made model's level its own baked material: the slot's albedo, normal and
 ## occlusion as imported, the wear states' albedo and roughness from beside the model. A slot with no baked albedo (an
-## emitter) keeps the library's material for its id.
+## emitter, a kept library slot) keeps the library's material for its id, with the kind's OPTS.
 static func _dress_own(mesh: Mesh, kind_id: String) -> void:
 	for k in mesh.get_surface_count():
 		var src := mesh.surface_get_material(k)
@@ -148,7 +149,9 @@ static func _dress_own(mesh: Mesh, kind_id: String) -> void:
 		elif src is BaseMaterial3D and (src as BaseMaterial3D).albedo_texture != null and not id.begins_with("emit_"):
 			m = own_material(kind_id, id, src as BaseMaterial3D)
 		else:
-			m = material(id, {}, src)
+			# (P2-867) a slot with no baked albedo (an emitter, a kept library slot such as the fence net: blender_bake.mjs
+			# KEEP_SLOTS) draws the library's material with the kind's OPTS for it, as the code model does
+			m = material(id, (Kinds.info(kind_id).get("opts", {}) as Dictionary).get(id, {}), src)
 		if m != null:
 			mesh.surface_set_material(k, m)
 
@@ -424,10 +427,17 @@ static func material(id: String, opts: Dictionary, src: Material = null) -> Mate
 			m.shader = GLOW_SHADER
 			m.set_shader_parameter("energy", float(opts.get("energy", 3.0)))
 		"plot_fence":
-			m.shader = FENCE_SHADER
+			# (P2-867) a kind that names a far cover (the median fence) draws its mesh as a see-through screen whose far
+			# panel keeps that share by alpha (fence_screen.gdshader); every other fence keeps the plot fence shader
+			var screen := float(opts.get("cover_keep", 0.0)) > 0.0
+			m.shader = SCREEN_SHADER if screen else FENCE_SHADER
 			m.set_shader_parameter("noise_tex", load(NOISE))
-			m.set_shader_parameter("kind", int(opts.get("kind", 3)))
 			m.set_shader_parameter("panel_h", float(opts.get("panel_h", 1.0)))
+			if screen:
+				m.set_shader_parameter("wire_w", float(opts.get("wire_w", 0.06)))
+				m.set_shader_parameter("cover_keep", float(opts.get("cover_keep", 0.0)))
+			else:
+				m.set_shader_parameter("kind", int(opts.get("kind", 3)))
 		"print_sign":
 			m.shader = PRINT_SHADER
 			m.set_shader_parameter("lib_noise", load(NOISE))

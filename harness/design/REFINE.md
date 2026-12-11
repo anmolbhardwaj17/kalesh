@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 220 (open 190, closed 30). Open by sev: car 27, 10m 52, 3m 24, perf 19, check 68.
+Rows: 227 (open 197, closed 30). Open by sev: car 27, 10m 54, 3m 28, perf 19, check 69.
 
 ## How to use it
 
@@ -28,12 +28,14 @@ None: no system has 2 open rows of one class.
 - passengers: 5 (10m 2, 3m 2, check 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
+- wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
 - verify: 3 (perf 1, check 2)
 - bake: 2 (check 2)
+- cc_median_fence: 2 (10m 1, 3m 1)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
@@ -60,6 +62,7 @@ None: no system has 2 open rows of one class.
 - old city fronts (Blender): 1 (3m 1)
 - people: hair: 1 (3m 1)
 - people: kurta: 1 (3m 1)
+- placement: 1 (check 1)
 - proof props (Blender): 1 (3m 1)
 - rail infra: 1 (car 1)
 - render: 1 (check 1)
@@ -76,7 +79,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (190)
+## Open rows (197)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -270,6 +273,13 @@ None: no system has 2 open rows of one class.
 | R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 |
 | R-219 | 12-11 | self | hud | - | 3m | ammo numerals | slightly chunkier and brighter than the reference stencil numbers | P2-1142 |
 | R-220 | 12-11 | self | hud | - | 3m | minimap night | a bit darker and less violet than the reference | P2-1142 |
+| R-221 | 12-11 | self | wall_railing | - | 3m | colour | rail reads pale grey-tan and matte, photo is darker brushed steel | P2-867 |
+| R-222 | 12-11 | self | wall_railing | - | 3m | plinth | plinth plain and light; photo plinth darker with a yellow tactile strip; light lines at the 0.6 m run cuts | P2-867 |
+| R-223 | 12-11 | self | wall_railing | - | 3m | form | pickets thinner than the photo and no tall angled end post | P2-867 |
+| R-224 | 12-11 | self | wall_railing | - | 10m | bars | 22 mm bars still break up a little at dusk; faint in shade and at 22:00 | P2-867 |
+| R-225 | 12-11 | self | placement | - | check | wall_railing | 0.35 m taller with its plinth: road set placement must not lay a code kerb plinth under it; plot edge railings share the id and need splitting before the baked swap | P2-867 |
+| R-226 | 12-11 | self | cc_median_fence | - | 3m | net | blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt | P2-867 |
+| R-227 | 12-11 | self | cc_median_fence | - | 10m | old row | old code fence now also draws with the screen shader at 0.55 cover | P2-867 |
 
 ## Closed rows (30)
 

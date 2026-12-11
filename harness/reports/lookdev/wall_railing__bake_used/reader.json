@@ -1,0 +1,39 @@
+{
+ "asset": "wall_railing__bake_used",
+ "sheet": "2026-12-11.jpg",
+ "photo": "photo add_05, 2014-05-13, Mathura Road, Biswarup Ganguly, CC BY 3.0",
+ "maker": "Blender lane builder",
+ "reader": "look-dev reader",
+ "model": "sonnet",
+ "batch": [
+  "wall_railing__bake_used"
+ ],
+ "bar": "common",
+ "minutes": 6,
+ "rows": [
+  {
+   "differs": "Colour: new rail is a pale grey-tan steel, matte and a bit washed out. The photo rail is a darker grey brushed steel. It reads light against the paving at 10 m but still shows as a rail.",
+   "notice": 3
+  },
+  {
+   "differs": "Grounding: the concrete kerb plinth is now present and sits on the paving. It is a plain light block with little wear. The photo plinth is raised and darker, with a yellow tactile strip beside it (missing).",
+   "notice": 3
+  },
+  {
+   "differs": "Form: top rail, mid rail and fine pickets read as the photo type. Pickets are thinner and more evenly spaced than the photo, and the tall angled end post is missing.",
+   "notice": 3
+  },
+  {
+   "differs": "Wear: clean, no rust, dirt or scuffs; the plinth is uniform. The photo is dusty and stained.",
+   "notice": 3
+  },
+  {
+   "differs": "Visibility at 10 m: in open shade and at 22:00 the rail is faint and thin but the plinth still gives a readable low shape. Weaker than the old red kind, which is arguably too loud.",
+   "notice": 3
+  },
+  {
+   "differs": "No speckle, dither, checker or moire in any light at 3 m or 10 m.",
+   "notice": 0
+  }
+ ]
+}

@@ -8,6 +8,7 @@ extends RefCounted
 
 const PropLib := preload("res://world/props/prop_library.gd")
 const Kinds := preload("res://world/props/prop_kinds.gd")
+const Lib := preload("res://render/materials/material_library.gd")
 const SUFFIX := "__bake"
 const STATES := ["new", "used", "old"]
 
@@ -82,7 +83,8 @@ static func _tiling(root: Node, dir: String, kind: String, state: String) -> voi
 
 
 ## (P2-842) The lens slots (emit_*) draw the library's lens material, as prop_library.gd gives a baked kind in the
-## game (lit at night by set_night), with the kind's OPTS for the slot (a globe's milky body), never the baked atlas.
+## game (lit at night by set_night), with the kind's OPTS for the slot (a globe's milky body), never the baked atlas;
+## so does a kept library slot with no baked albedo (P2-867, the fence net).
 static func _lenses(root: Node, kind: String) -> void:
 	var sc := Kinds.script_of(kind)
 	var opts_all: Dictionary = sc.get_script_constant_map().get("OPTS", {}) if sc != null else {}
@@ -91,7 +93,10 @@ static func _lenses(root: Node, kind: String) -> void:
 		for k in mi.mesh.get_surface_count():
 			var src := mi.mesh.surface_get_material(k)
 			var id := src.resource_name if src != null else ""
-			if not id.begins_with("emit_"):
+			# (P2-867) a kept library slot (blender_bake.mjs KEEP_SLOTS: the fence net) has no baked albedo and draws the
+			# library's shader with the kind's OPTS, as in the game (prop_library.gd _dress_own)
+			var kept := src is BaseMaterial3D and (src as BaseMaterial3D).albedo_texture == null and PropLib.tiling_of(src).is_empty() and Lib.entry(id).size() > 0
+			if not id.begins_with("emit_") and not kept:
 				continue
 			var m := PropLib.material(id, opts_all.get(id, {}), src)
 			if m != null:

@@ -3825,3 +3825,17 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 08:13 refine R-189 closed by P2-1142: contrast test over six grounds passes; sheets read
 - 2026-12-11 08:13 refine R-196 closed by P2-1142: contrast test over six grounds passes; sheets read
 - 2026-12-11 08:13 refine R-194 closed by P2-1142: contrast test over six grounds passes; sheets read
+- 2026-12-11 08:14 [P2-1143] start (attempt 1): A stolen car that flees: the chaser's flee mode and the cop's pursuit drill COP1 from Connaught Place toward ITO
+- 2026-12-11 08:35 [P2-867] failed attempt 1: Reader round 2 blocked both at 10 m: kerb rail still pale and nearly gone in shade and dusk, no concrete kerb plinth as in photo add_05; median fence has one post and no foot or base rail, faint in shade and dusk. Work kept on branch task/P2-867-railings-fences.
+- 2026-12-11 08:35 [P2-867] start (attempt 2): Railings and fences (B8): wall_railing and cc_median_fence through the Blender path
+- 2026-12-11 08:47 [P2-1155] failed attempt 1: Frame scenario: a body stood 30.4 s in view (bar 25): body 35 on f:s1842.1:0 asked at 67.6 and never granted, refused by car 78 on the shallow pair f:jf4963.7/f:jf4962.0 (not the apart or exit rule); grants 16.5 a minute vs 24.8 asks. One stop with no blocker (body 17, exit, t 39.4), cause not found. CP 11.6 s, ITO 0 s, tests and check:merge green. Work on branch task/P2-1155-apart-rule.
+- 2026-12-11 08:47 [P2-1155] start (attempt 2): Side by side lanes run together where the bodies' offsets leave room: the apart rule on the offset bound
+- 2026-12-11 08:55 [P2-867] done: wall_railing rebuilt as the steel kerb guard rail on a 0.35 m precast plinth and cc_median_fence as teal welded mesh with posts every 0.75 m and a foot rail, both through the Blender path with baked wear; median mesh draws as coverage alpha (fence_screen.gdshader), no dither. Reader round 3: both LOCK OK at the common bar. Intake PASS; railings_model 8/8, props tests green; check:merge OK 8d5a0dca3.
+- 2026-12-11 08:55 refine R-221 added from P2-867 [3m] wall_railing: rail reads pale grey-tan and matte, photo is darker brushed steel
+- 2026-12-11 08:55 refine R-222 added from P2-867 [3m] wall_railing: plinth plain and light; photo plinth darker with a yellow tactile strip; light lines at the 0.6 m run cuts
+- 2026-12-11 08:55 refine R-223 added from P2-867 [3m] wall_railing: pickets thinner than the photo and no tall angled end post
+- 2026-12-11 08:55 refine R-224 added from P2-867 [10m] wall_railing: 22 mm bars still break up a little at dusk; faint in shade and at 22:00
+- 2026-12-11 08:55 refine R-225 added from P2-867 [check] placement: 0.35 m taller with its plinth: road set placement must not lay a code kerb plinth under it; plot edge railings share the id and need splitting before the baked swap
+- 2026-12-11 08:55 refine R-226 added from P2-867 [3m] cc_median_fence: blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt
+- 2026-12-11 08:55 refine R-227 added from P2-867 [10m] cc_median_fence: old code fence now also draws with the screen shader at 0.55 cover
+- 2026-12-11 08:55 [P2-968] start (attempt 1): Family kit K4 government flats, pieces 1: flat window and balcony bay (the most repeated piece)
