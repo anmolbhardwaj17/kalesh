@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 315 (open 272, closed 43). Open by sev: car 33, 10m 61, 3m 42, perf 28, check 108.
+Rows: 318 (open 275, closed 43). Open by sev: car 33, 10m 61, 3m 42, perf 28, check 111.
 
 ## How to use it
 
@@ -41,6 +41,7 @@ None: no system has 2 open rows of one class.
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
 - boot: 3 (perf 2, check 1)
+- cutroom assembly: 3 (check 3)
 - film board: 3 (check 3)
 - film music: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
@@ -103,7 +104,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (272)
+## Open rows (275)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -379,6 +380,9 @@ None: no system has 2 open rows of one class.
 | R-313 | 12-11 | self | hud | - | 10m | tracker on a new goal | the tracker fades out showing the new goal, then the banner shows the same goal: it reads twice | P2-1159 |
 | R-314 | 12-11 | self | hud | - | 10m | stolen car | no GPS route or ribbon to a moving car, only the blip, pin and compass mark | P2-1159 |
 | R-315 | 12-11 | self | missions | - | check | gp_passenger_ride PSG1 | fails at ride 0: the fare boards, the same on main's code | P2-1159 |
+| R-316 | 12-11 | self | cutroom assembly | - | check | still moves | scale and crop take whole pixels, so a slow move may step by up to 1 px | P2X-006 |
+| R-317 | 12-11 | self | cutroom assembly | - | check | measure | cuts under a full-frame overlay and repeats in near-still clips are not measured | P2X-006 |
+| R-318 | 12-11 | self | cutroom assembly | - | check | master | the master is picture only: plate sound is not carried until the sound mix (P2-494); text events are not burned until P2X-008 | P2X-006 |
 
 ## Closed rows (43)
 

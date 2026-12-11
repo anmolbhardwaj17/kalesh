@@ -3988,6 +3988,42 @@
       "what": "fails at ride 0: the fare boards, the same on main's code",
       "from": "P2-1159",
       "state": "open"
+    },
+    {
+      "id": "R-316",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cutroom assembly",
+      "class": "",
+      "sev": "check",
+      "where": "still moves",
+      "what": "scale and crop take whole pixels, so a slow move may step by up to 1 px",
+      "from": "P2X-006",
+      "state": "open"
+    },
+    {
+      "id": "R-317",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cutroom assembly",
+      "class": "",
+      "sev": "check",
+      "where": "measure",
+      "what": "cuts under a full-frame overlay and repeats in near-still clips are not measured",
+      "from": "P2X-006",
+      "state": "open"
+    },
+    {
+      "id": "R-318",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "cutroom assembly",
+      "class": "",
+      "sev": "check",
+      "where": "master",
+      "what": "the master is picture only: plate sound is not carried until the sound mix (P2-494); text events are not burned until P2X-008",
+      "from": "P2X-006",
+      "state": "open"
     }
   ],
   "notes": [

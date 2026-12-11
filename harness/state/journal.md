@@ -4207,3 +4207,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 22:29 refine R-141 closed by P2-1159
 - 2026-12-11 22:29 refine R-218 closed by P2-1159
 - 2026-12-11 22:29 refine R-230 closed by P2-1159
+- 2026-12-11 22:30 [P2X-006] done: cutroom assemble <piece> [--draft]: edit.json to trimmed mezzanine clips joined frame for frame (hard, dissolve, dip, flash; still moves; one overlay track), DRAFT stamp, lossless master plus review proxy, frame strip sheet; rate under 1 refused unless the style pack allows it; ffmpeg only. conform10: 9 of 9 cuts on their planned frame, 0 off (the measure catches a 1 frame shift and a doubled frame); 0 repeats; 321 = 321 frames; stamp on 10/10. 20 s 1080x1920: 8.0 s render at load 22, no browser. 163 cutroom tests pass. check:merge OK 1bae89e85.
+- 2026-12-11 22:30 refine R-316 added from P2X-006 [check] cutroom assembly: scale and crop take whole pixels, so a slow move may step by up to 1 px
+- 2026-12-11 22:30 refine R-317 added from P2X-006 [check] cutroom assembly: cuts under a full-frame overlay and repeats in near-still clips are not measured
+- 2026-12-11 22:30 refine R-318 added from P2X-006 [check] cutroom assembly: the master is picture only: plate sound is not carried until the sound mix (P2-494); text events are not burned until P2X-008
