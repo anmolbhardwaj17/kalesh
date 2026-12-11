@@ -1,0 +1,124 @@
+
+> dilli-darshan@0.0.1 test:godot
+> node harness/bin/heavylock.mjs -- node harness/bin/godot.mjs test
+
+godot import: ok
+godot test: suite limit 420 s (load 3.8 on 12 cores, quiet)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+style: stylised_b, light clock 15.00
+game: boot debug=false verify=false lockstep=false quality=medium
+    check on: 10000 ops in 2398 ms, 0 after which a violation stood (), 0 body spans outside what they own; by op { "enter": { "ok": 1156, "no": 1198 }, "move": { "ok": 1360, "no": 1575 }, "claim": { "ok": 1552, "no": 1109 }, "leave": { "ok": 439, "no": 0 }, "release": { "ok": 1208, "no": 0 }, "span": { "ok": 192, "no": 211 } }; refused by L 1975, by C 543
+    check off: 9561 ops after which a violation stood (first: op 58 enter of 21: C C A 13 21)
+PASS test_traffic_space test_property_invariants_hold (5 checks)
+    one way on P-P22: overlap { "by": 1, "piece": "P22", "s": 5.0, "why": "C", "q": "P", "ok": false }, 0.05 m ahead { "ok": true }, the one behind claims on { "by": 2, "piece": "P", "s": 10.0, "why": "C", "q": "P22", "ok": false }; violations []
+    abreast within a pad { "ok": true }, overlapping 0.5 m { "by": 5, "piece": "P22", "s": 59.8993988037109, "why": "C", "q": "P", "ok": false }
+PASS test_traffic_space test_follow_is_one_way (8 checks)
+    corridors: straight 1.75 m, bend 3.14 m (overhang 1.39)
+      car 4.40 x 2.01: yaw room 0.214 straight, 0.214 bend; lat room 0.72 straight; worst 0.020 m
+      car_any 3.99 x 1.95: yaw room 0.249 straight, 0.249 bend; lat room 0.76 straight; worst 0.020 m
+      auto 2.63 x 1.37: yaw room 0.584 straight, 0.584 bend; lat room 1.05 straight; worst 0.020 m
+      two_wheeler 2.14 x 0.65: yaw room 0.644 straight, 0.644 bend; lat room 1.40 straight; worst 0.020 m
+      erick 2.85 x 1.15: yaw room 0.580 straight, 0.580 bend; lat room 1.15 straight; worst 0.020 m
+      cycle_rick 2.32 x 1.03: yaw room 0.644 straight, 0.644 bend; lat room 1.22 straight; worst 0.020 m
+      bus 12.96 x 3.03: yaw room 0.021 straight, 0.021 bend; lat room 0.22 straight; worst 0.020 m
+    24350 poses: worst margin of a drawn corner inside its spans' corridors 0.020 m (car on T1 at 2.5 m, lat -0.89 (keep left 0.89), yaw -0.214)
+PASS test_traffic_space test_pose_bound (1 checks)
+    W30: parked span 48.28 to 51.72 m, side 0.32 to 2.08 m; car 3.99 x 1.83 behind: claim { "by": "parked", "piece": "W30", "s": 48.27734375, "why": "foreign", "ok": false }, room { "m": 16.2803938388824, "by": "parked", "piece": "W30", "s": 48.27734375, "why": "foreign" }
+    W45: parked span 48.28 to 51.72 m, side 0.32 to 2.08 m; car 3.99 x 1.83 behind: claim { "pass": { "W45": -0.89133441448212 }, "ok": true }, room { "m": 68.0030500888824, "by": <null> }
+    cost: one claim 11.9 us (4000 enter and reach pairs, 2767 granted), one room 21.8 us, among 23 bodies (load 3.68 5.87 7.42)
+PASS test_traffic_space test_foreign_body (8 checks)
+    A asked at 0.08 s, refused C/3, stood at its line 0.97 s, granted at 4.60 s; then ["0.5 s after: F1 u 36.85 speed 1.14 front 73.19 moved 30 of 30 ticks", "1.0 s after: F1 u 37.68 speed 2.14 front 73.19 moved 60 of 60 ticks", "1.5 s after: F1 u 39.01 speed 3.14 front 73.19 moved 90 of 90 ticks", "2.0 s after: P1 u 40.84 speed 4.14 front 73.19 moved 120 of 120 ticks", "2.5 s after: P1 u 3.17 speed 5.14 front 33.19 moved 150 of 150 ticks", "3.0 s after: P1 u 6.00 speed 6.14 front 33.19 moved 180 of 180 ticks"]
+    refused move: speed 0.00, moved 0.0000 m
+    stall check on an injected body (reads 5 m/s, moves 0 m): stall 1, audit.space.stall 1, list [{ "id": 4, "kind": "car_any", "piece": "P1", "u": 6.0, "speed": 5.0, "front": 33.19, "rear": 3.5, "moved": 0.0, "s": 3.0, "t": 11.2 }]
+PASS test_traffic_space test_ring_wait_then_grant_moves (8 checks)
+    slid 1.75 m toward the other past the ledger: violations ["B 1 -1.750 -0.980 0.980", "C ON OS 1 2", "C OS ON 2 1"]
+    the ledger's slide of 1.75 m toward the other: offset -0.980 m, bound [-0.980, 0.980] m, clamps 1, largest offset 0.980 m, largest bound 0.980 m
+    the widest body beside the car slid to its bound { "by": 1, "piece": "OS", "s": 40.0, "why": "C", "q": "ON", "ok": false }, beside it centred { "ok": true }
+PASS test_traffic_space test_offset_widens_the_width_check (8 checks)
+    head-on seed 0: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 1: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 2: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 3: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 4: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 5: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 6: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 7: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 8: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 9: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 10: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+    head-on seed 11: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 2 of 2
+PASS test_traffic_safe_line test_head_on_at_a_junction_of_two_way_roads (5 checks)
+    stub merge seed 0: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 1: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 2: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 3: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 4: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 5: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 6: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 7: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 8: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 9: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 10: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+    stub merge seed 11: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 4 of 4
+PASS test_traffic_safe_line test_stub_lane_beside_a_bent_merge_path (5 checks)
+    crossings seed 0: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 1: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 2: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 3: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 4: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 5: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 6: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 7: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 8: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 9: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 10: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+    crossings seed 11: W broken 0 ticks (first ), loops 0, oldest 0.0 s, 0 ticks L or C broken, passed 3 of 3
+PASS test_traffic_safe_line test_three_crossing_paths (5 checks)
+    car [1.99694991111755, 0.91360002756119], bus [6.48000001907349, 1.51499998569489]; car abreast { "ok": true }, bus abreast { "by": 1, "piece": "AO", "s": 43.2199999809265, "why": "C", "q": "AI", "ok": false }
+PASS test_traffic_safe_line test_two_way_road_is_not_single_file (8 checks)
+    stub run seed 0 (car first): put true, W broken 0 ticks (first ), 0 ticks L or C broken, passed 2 of 2
+    stub run seed 1 (auto first): put true, W broken 0 ticks (first ), 0 ticks L or C broken, passed 2 of 2
+    stub run seed 2 (two_wheeler first): put true, W broken 0 ticks (first ), 0 ticks L or C broken, passed 2 of 2
+    stub run seed 3 (bus first): put true, W broken 0 ticks (first ), 0 ticks L or C broken, passed 2 of 2
+    stub run seed 4 (car first): put true, W broken 0 ticks (first ), 0 ticks L or C broken, passed 2 of 2
+    stub run seed 5 (auto first): put true, W broken 0 ticks (first ), 0 ticks L or C broken, passed 2 of 2
+PASS test_traffic_safe_line test_a_run_through_stub_lanes_inside_a_junction_keeps_w (3 checks)
+PASS test_traffic_safe_line test_the_route_reaches_past_stub_lanes_to_the_next_path (6 checks)
+    run queue seed 0 ["car", "car", "car"]: put true, grants { 1: 0.01666666666667, 2: 3.99999999999999, 4: 7.94999999999998, 3: 12.7666666666669 } (follows 2), leader's rear -15.93 m past E1's start at the second grant, W broken 0 ticks, 0 ticks L or C broken, passed 4 of 4 by 26.4 s
+    run queue seed 1 ["auto", "two_wheeler", "car"]: put true, grants { 1: 0.01666666666667, 2: 3.93333333333332, 4: 7.38333333333331, 3: 12.2000000000002 } (follows 2), leader's rear -15.09 m past E1's start at the second grant, W broken 0 ticks, 0 ticks L or C broken, passed 4 of 4 by 25.8 s
+    run queue seed 2 ["two_wheeler", "car", "auto"]: put true, grants { 1: 0.01666666666667, 2: 3.43333333333333, 4: 7.23333333333331, 3: 11.9166666666668 } (follows 2), leader's rear -14.50 m past E1's start at the second grant, W broken 0 ticks, 0 ticks L or C broken, passed 4 of 4 by 25.5 s
+    run queue seed 3 ["car", "auto", "two_wheeler"]: put true, grants { 1: 0.01666666666667, 2: 3.93333333333332, 4: 7.78333333333331, 3: 11.8500000000002 } (follows 2), leader's rear -16.46 m past E1's start at the second grant, W broken 0 ticks, 0 ticks L or C broken, passed 4 of 4 by 25.5 s
+PASS test_traffic_safe_line test_a_run_follows_its_leader_while_the_leader_clears (3 checks)
+godot tests: 13 passed, 0 failed
+WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.
+     at: materials_append (servers/rendering/instance_uniforms.cpp:63)
+     GDScript backtrace (most recent call first):
+         [0] test_pose_bound (res://tests/test_traffic_space.gd:321)
+         [1] _run_all (res://tests/run_tests.gd:203)
+WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.
+     at: materials_append (servers/rendering/instance_uniforms.cpp:63)
+     GDScript backtrace (most recent call first):
+         [0] test_pose_bound (res://tests/test_traffic_space.gd:321)
+         [1] _run_all (res://tests/run_tests.gd:203)
+WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.
+     at: materials_append (servers/rendering/instance_uniforms.cpp:63)
+     GDScript backtrace (most recent call first):
+         [0] test_pose_bound (res://tests/test_traffic_space.gd:321)
+         [1] _run_all (res://tests/run_tests.gd:203)
+WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.
+     at: materials_append (servers/rendering/instance_uniforms.cpp:63)
+     GDScript backtrace (most recent call first):
+         [0] test_pose_bound (res://tests/test_traffic_space.gd:321)
+         [1] _run_all (res://tests/run_tests.gd:203)
+WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.
+     at: materials_append (servers/rendering/instance_uniforms.cpp:63)
+     GDScript backtrace (most recent call first):
+         [0] test_ring_wait_then_grant_moves (res://tests/test_traffic_space.gd:508)
+         [1] _run_all (res://tests/run_tests.gd:203)
+WARNING: More than one material in instance export the same instance shader uniform 'dent_shift', but they do it with different indices. Only the first one (in order) will display correctly.
+     at: materials_append (servers/rendering/instance_uniforms.cpp:63)
+     GDScript backtrace (most recent call first):
+         [0] test_ring_wait_then_grant_moves (res://tests/test_traffic_space.gd:508)
+         [1] _run_all (res://tests/run_tests.gd:203)
+godot test: ok
