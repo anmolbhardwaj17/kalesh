@@ -1,0 +1,141 @@
+{
+  "$id": "cutroom/textstyles",
+  "title": "Text styles",
+  "description": "The style pack's text and card styles (<style>/text.json), read by the overlay renderer. Every font, size, position and safe rectangle a title uses is here, never in code. Sizes and positions are pixels on the shape's design frame and scale with the frame.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["colour", "fonts", "shapes", "styles"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "about": { "type": "string" },
+    "colour": { "$ref": "#/$defs/colour", "description": "The text colour of every style that does not set its own." },
+    "fonts": {
+      "type": "object",
+      "description": "Font faces by id: an own or OFL font file in the style pack, the family name the page uses and its weight.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "family", "weight"],
+        "properties": {
+          "file": { "type": "string", "pattern": "\\.(woff2|woff|ttf|otf)$", "description": "Relative to the style pack folder." },
+          "family": { "type": "string", "minLength": 1 },
+          "weight": { "type": "integer", "minimum": 100, "maximum": 900 },
+          "italic": { "type": "boolean" },
+          "licence": { "type": "string", "description": "OFL-1.1, or own." }
+        }
+      }
+    },
+    "shapes": {
+      "type": "object",
+      "description": "Per shape: an exact size (1080x1920) or an orientation (vertical, wide, square). The design frame the pixels are on, and the safe rectangle per platform.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["design", "safe"],
+        "properties": {
+          "design": { "type": "array", "items": { "type": "integer", "minimum": 16 }, "minItems": 2, "maxItems": 2 },
+          "safe": {
+            "type": "object",
+            "required": ["default"],
+            "description": "Per platform (default when a piece names none): the rectangle text must stay in, and keep-out rectangles inside it (a platform's buttons). Several platforms: the rectangles intersect and the keep-outs add up.",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["rect"],
+              "properties": {
+                "rect": { "$ref": "#/$defs/rect" },
+                "avoid": { "type": "array", "items": { "$ref": "#/$defs/rect" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "description": "Text styles by id; a text event of the edit list names one.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lines", "max_lines", "max_chars", "line_height", "reveal", "place"],
+        "properties": {
+          "lines": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The look of line 1, 2, 3: font id and size; the last entry holds for any further line.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["font", "size"],
+              "properties": {
+                "font": { "type": "string", "minLength": 1 },
+                "size": { "type": "number", "exclusiveMinimum": 0 },
+                "tracking": { "type": "number", "minimum": -0.2, "maximum": 1, "description": "Letter spacing in em (default 0)." },
+                "colour": { "$ref": "#/$defs/colour" }
+              }
+            }
+          },
+          "max_lines": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "max_chars": { "type": "integer", "minimum": 1, "maximum": 120, "description": "Characters per line." },
+          "line_height": { "type": "number", "minimum": 0.8, "maximum": 3, "description": "Line box height as a share of the line's size." },
+          "gap": { "type": "number", "minimum": 0, "description": "Pixels between lines (default 0)." },
+          "align": { "enum": ["left", "center", "right"], "description": "Default: the anchor's side." },
+          "colour": { "$ref": "#/$defs/colour" },
+          "box": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["colour", "pad"],
+            "description": "A plain box behind the text (a subtitle), square corners.",
+            "properties": {
+              "colour": { "$ref": "#/$defs/colour" },
+              "pad": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2, "description": "[x, y] pixels." }
+            }
+          },
+          "reveal": { "enum": ["whole", "fade"], "description": "whole: on and off on its frames; fade: in and out over fade_frames." },
+          "fade_frames": { "type": "integer", "minimum": 1, "maximum": 24 },
+          "place": { "$ref": "#/$defs/place" }
+        }
+      }
+    },
+    "cards": {
+      "type": "object",
+      "description": "Image cards by id (a logo end card); a card event of the edit list names one.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["image", "width", "reveal", "place"],
+        "properties": {
+          "image": { "type": "string", "pattern": "\\.(png|webp|svg)$", "description": "Relative to the style pack folder; its alpha is kept." },
+          "width": { "type": "object", "description": "Width in pixels per shape key; the height follows the image.", "additionalProperties": { "type": "number", "exclusiveMinimum": 0 } },
+          "reveal": { "enum": ["whole", "fade"] },
+          "fade_frames": { "type": "integer", "minimum": 1, "maximum": 24 },
+          "place": { "$ref": "#/$defs/place" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "colour": { "type": "string", "pattern": "^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{8}|rgba?\\([0-9., ]+\\))$" },
+    "rect": {
+      "type": "array",
+      "description": "[x0, y0, x1, y1] pixels on the design frame.",
+      "items": { "type": "number", "minimum": 0 },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "place": {
+      "type": "object",
+      "description": "Per shape key: the anchor point of the block in design pixels and which point of the block sits on it.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["anchor", "x", "y"],
+        "properties": {
+          "anchor": { "enum": ["top-left", "top", "top-right", "left", "center", "right", "bottom-left", "bottom", "bottom-right"] },
+          "x": { "type": "number" },
+          "y": { "type": "number" }
+        }
+      }
+    }
+  }
+}

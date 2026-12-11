@@ -3,11 +3,14 @@
 //                                                       id, a clip file or a still, probed
 //   mezzArgs(clip, plan) / joinGraph(plan, ...)        the ffmpeg arguments (pure, tested without media)
 //   assemble({ cfg, piece, draft, editFile })          trims each clip to a lossless mezzanine (cached by content),
-//                                                       joins them with the transitions, lays the overlay track and
+//                                                       joins them with the transitions, lays the overlay track,
+//                                                       the titles (the overlay renderer's clips with alpha) and
 //                                                       the DRAFT stamp, writes the master and the review proxy,
-//                                                       then measures the master and draws the frame strip
+//                                                       then measures the master and draws the frame strip; with
+//                                                       titles it also checks the composite and draws the phone sheet
 // Outputs in <output>/cuts/<piece>/: <piece>_<shape>[_draft].mp4 (H.264 crf 12, visually lossless), _proxy.mp4
-// (half size), .strip.png (the frame strip), .conform.json (the plan, the measures, the times, the processes).
+// (half size), .strip.png (the frame strip), .titles.png (the phone sheet, with titles), .conform.json (the plan, the
+// measures, the times, the processes).
 // Mezzanines in <output>/cuts/mezz/ (H.264 lossless, qp 0), named by a hash of their source and recipe.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -18,6 +21,8 @@ import { probe, run, runAsync, started } from './media.mjs';
 import { planConform, isStill, selectExpr, moveExprs, maskExpr, passColour, NEEDS_TAIL } from './conform.mjs';
 import { Raster } from './raster.mjs';
 import { measureMaster, stripSheet } from './conform_check.mjs';
+import { readTitles } from './textstyle.mjs';
+import { tapFrames, tapFilter, compositeCheck, phoneSheet } from './overlay_sheet.mjs';
 
 const VIDEO_FILE = /\.(mp4|mov|m4v|mkv|webm|avi|mxf)$/i;
 const RECIPE = 1; // bump when a mezzanine recipe changes, so cached ones are remade
@@ -113,9 +118,11 @@ export function draftStamp(W) {
 /**
  * The join: one filter graph over the mezzanines (inputs 0..n-1), the overlay files and the stamp. Each clip's body
  * and its transition in are segments, concatenated in order; the overlay track and the stamp go on top; the result
- * splits to the master [vm] and the half size proxy [vp]. Returns { inputs, filter }.
+ * splits to the master [vm] and the half size proxy [vp]. An overlay with `title` sits at its own x, y (the others
+ * centred); with `taps` (timeline frames) the picture just before the first title and just after the last one is
+ * split off to [tb] and [ta] at those frames. Returns { inputs, filter }.
  */
-export function joinGraph(plan, { mezz, overlays = [], stamp = null }) {
+export function joinGraph(plan, { mezz, overlays = [], stamp = null, taps = null }) {
   const { W, H, fps } = plan;
   const inputs = mezz.flatMap((f) => ['-i', f]);
   const g = [];
@@ -165,15 +172,20 @@ export function joinGraph(plan, { mezz, overlays = [], stamp = null }) {
   g.push(`${seg.map((s) => `[${s}]`).join('')}concat=n=${seg.length}:v=1:a=0,${norm}[cat]`);
   let cur = 'cat';
   let k = mezz.length;
+  const tap = (name) => { g.push(`[${cur}]split[${cur}${name}][${name}0]`, `[${name}0]${tapFilter(taps)}[${name}]`); cur = `${cur}${name}`; };
+  let tapped = false;
   overlays.forEach((o, j) => {
+    if (o.title && taps && !tapped) { tap('tb'); tapped = true; }
     const len = o.out - o.at;
     if (o.kind === 'image') inputs.push('-framerate', String(fps), '-loop', '1', '-i', o.file);
     else inputs.push('-i', o.file);
     const start = o.kind === 'image' ? 0 : o.in || 0;
     g.push(`[${k++}:v]trim=start_frame=${start}:end_frame=${start + len},settb=1/${fps},setpts=N+${o.at},format=yuva420p[o${j}]`);
-    g.push(`[${cur}][o${j}]overlay=x=(W-w)/2:y=(H-h)/2:eof_action=pass,format=yuv420p[v${j}]`);
+    const at = o.title ? `x=${o.x}:y=${o.y}` : 'x=(W-w)/2:y=(H-h)/2';
+    g.push(`[${cur}][o${j}]overlay=${at}:eof_action=pass,format=yuv420p[v${j}]`);
     cur = `v${j}`;
   });
+  if (tapped) tap('ta');
   if (stamp) {
     inputs.push('-i', stamp.file);
     g.push(`[${cur}][${k++}:v]overlay=x=${stamp.x}:y=${stamp.y}:eof_action=repeat,format=yuv420p[vs]`);
@@ -223,6 +235,13 @@ export async function assemble({ cfg, piece, draft = false, editFile = null, job
     const pr = probe(f);
     return { ...o, file: f, kind: isStill(o.source) ? 'image' : 'video', w: pr.width, h: pr.height, x: Math.round((plan.W - pr.width) / 2), y: Math.round((plan.H - pr.height) / 2) };
   });
+  // the titles: the overlay renderer's clips, laid last; stale ones are refused, missing ones noted
+  const titles = readTitles({ output: cfg.paths.output, styleDir: cfg.paths.style, piece, edit });
+  if (titles.status === 'stale') throw new Refusal([`titles: ${titles.file} is stale (${titles.why}): run cutroom overlay ${piece}${editFile ? ` --edit ${editFile}` : ''}`]);
+  const titleLayers = titles.status === 'ok'
+    ? titles.manifest.events.map((e) => ({ title: e.id, at: e.at, out: e.out, in: 0, file: e.clip.file, kind: e.clip.kind, w: e.clip.w, h: e.clip.h, x: e.clip.x, y: e.clip.y }))
+    : [];
+  const taps = titleLayers.length ? tapFrames(titleLayers) : null;
 
   const outDir = path.join(cfg.paths.output, 'cuts', piece);
   const mezzDir = path.join(cfg.paths.output, 'cuts', 'mezz');
@@ -257,19 +276,32 @@ export async function assemble({ cfg, piece, draft = false, editFile = null, job
     stamp = { file: out('.stamp.png'), x: s.x, y: s.y, w: s.w, h: s.h, raster: s.raster };
     fs.writeFileSync(stamp.file, s.raster.png());
   }
-  const { inputs, filter } = joinGraph(plan, { mezz, overlays, stamp });
+  const { inputs, filter } = joinGraph(plan, { mezz, overlays: [...overlays, ...titleLayers], stamp, taps });
   const master = out('.mp4'), proxy = out('_proxy.mp4');
+  const tapB = out('.tap_before.yuv'), tapA = out('.tap_after.yuv');
+  const tapOut = taps ? ['-map', '[tb]', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-fps_mode', 'passthrough', '-frames:v', String(taps.length), tapB,
+    '-map', '[ta]', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-fps_mode', 'passthrough', '-frames:v', String(taps.length), tapA] : [];
   const enc = (crf, preset) => ['-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-pix_fmt', 'yuv420p', '-g', String(plan.fps * 2), '-fps_mode', 'passthrough', '-movflags', '+faststart'];
   fs.writeFileSync(out('.graph.txt'), `${filter.split(';').join(';\n')}\n`);
   await runAsync('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...inputs, '-filter_complex', filter,
     '-map', '[vm]', ...enc(12, 'fast'), '-frames:v', String(plan.length), master,
-    '-map', '[vp]', ...enc(26, 'veryfast'), '-frames:v', String(plan.length), proxy]);
+    '-map', '[vp]', ...enc(26, 'veryfast'), '-frames:v', String(plan.length), proxy, ...tapOut]);
   const joinS = (Date.now() - tj) / 1000;
   const renderS = (Date.now() - t0) / 1000;
 
   // 3. measure the master, draw the strip
   const tc = Date.now();
-  const check = measureMaster(master, plan, { mezz, stamp, overlays });
+  const check = measureMaster(master, plan, { mezz, stamp, overlays: [...overlays, ...titleLayers] });
+  let titleReport = { status: titles.status, file: titles.file || null, events: titleLayers.length };
+  if (taps) {
+    const before = fs.readFileSync(tapB), after = fs.readFileSync(tapA);
+    const composite = compositeCheck({ before, after, frames: taps, W: plan.W, H: plan.H, layers: titleLayers });
+    const sheet = phoneSheet({ after, frames: taps, W: plan.W, H: plan.H, events: titles.manifest.events, safe: titles.manifest.safe, title: `${name} TITLES` });
+    fs.writeFileSync(out('.titles.png'), sheet.png);
+    fs.rmSync(tapB, { force: true });
+    fs.rmSync(tapA, { force: true });
+    titleReport = { ...titleReport, taps, composite, sheet: { file: out('.titles.png'), size: [sheet.w, sheet.h], frames: sheet.frames } };
+  }
   const strip = stripSheet(master, plan, { title: `${name}  ${plan.length} F  ${plan.cuts.filter((c) => c.at > 0).length} CUTS` });
   fs.writeFileSync(out('.strip.png'), strip.png);
   const checkS = (Date.now() - tc) / 1000;
@@ -281,10 +313,10 @@ export async function assemble({ cfg, piece, draft = false, editFile = null, job
     length: plan.length, length_s: Math.round((plan.length / plan.fps) * 1000) / 1000,
     clips: plan.clips.map((c) => ({ index: c.index, kind: c.kind, label: c.label, in: c.in, out: c.out, rate: c.rate, speed: c.speed ?? null, T: c.T, L: c.L, cut: c.cut, n: c.n, tail: c.tail, fit: c.geometry ? c.geometry.mode : 'move' })),
     cuts: plan.cuts, plan, check,
-    files: { master, proxy, strip: out('.strip.png'), graph: out('.graph.txt'), stamp: stamp && stamp.file },
+    files: { master, proxy, strip: out('.strip.png'), graph: out('.graph.txt'), stamp: stamp && stamp.file, titles: titleReport.sheet ? titleReport.sheet.file : null },
     mezzanines: { count: mezz.length, made, reused: mezz.length - made, files: mezz },
     stamp_box: stamp && { x: stamp.x, y: stamp.y, w: stamp.w, h: stamp.h }, overlay_boxes: overlays.map((o) => ({ x: o.x, y: o.y, w: o.w, h: o.h })),
-    text_events: (edit.text || []).length, overlays: overlays.length, slow_playback_allowed: style.slowOk,
+    text_events: (edit.text || []).length, cards: (edit.cards || []).length, titles: titleReport, overlays: overlays.length, slow_playback_allowed: style.slowOk,
     seconds: { mezzanines: mezzS, join: joinS, render: renderS, check: checkS, total: (Date.now() - t0) / 1000 },
     load: os.loadavg().map((x) => Math.round(x * 100) / 100), cpus: os.cpus().length,
     processes: { ...processes, browser: 0 },
