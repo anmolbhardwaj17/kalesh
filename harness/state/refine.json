@@ -2295,7 +2295,12 @@
       "where": "hud.gd",
       "what": "the file is at exactly the 600 line limit; split it before the next HUD addition",
       "from": "P2-1123",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-11T08:01:19.879Z",
+        "by": "P2-1148",
+        "note": "hud.gd split to 516 lines (hud_settings.gd, hud_usables.gd); every HUD file under 600"
+      }
     },
     {
       "id": "R-180",

@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 250 (open 215, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 21, check 81.
+Rows: 250 (open 214, closed 36). Open by sev: car 28, 10m 56, 3m 29, perf 21, check 80.
 
 ## How to use it
 
@@ -19,8 +19,8 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 41 (10m 26, 3m 7, check 8)
 - traffic: 41 (car 5, 10m 2, 3m 1, perf 9, check 24)
+- hud: 40 (10m 26, 3m 7, check 7)
 - missions: 10 (car 1, 10m 3, 3m 1, check 5)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
@@ -88,7 +88,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (215)
+## Open rows (214)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -240,7 +240,6 @@ None: no system has 2 open rows of one class.
 | R-176 | 12-10 | self | hud | - | 10m | wanted | star gap a little tighter than the reference | P2-1122 |
 | R-177 | 12-10 | self | hud | - | 10m | weapon card | the numerals' outline is thinner than the reference halo | P2-1123 |
 | R-178 | 12-10 | self | hud | - | 10m | weapon card | the pistol's dark edges fade into a dark night background; only its top highlight separates it | P2-1123 |
-| R-179 | 12-10 | self | hud | - | check | hud.gd | the file is at exactly the 600 line limit; split it before the next HUD addition | P2-1123 |
 | R-180 | 12-10 | self | hud | - | 10m | money corner | the +120 earn line is not set apart from the balance (GTA VI shows it smaller and lighter) | P2-1124 |
 | R-181 | 12-10 | self | hud | - | 3m | button hints | hint words are not in the condensed face like the prompt words | P2-1124 |
 | R-182 | 12-10 | self | hud | - | 3m | speed | the KM/H unit is too small beside the number | P2-1124 |
@@ -308,7 +307,7 @@ None: no system has 2 open rows of one class.
 | R-249 | 12-11 | self | police | - | check | wanted.json stations, hospitals | wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031) | P2-1147 |
 | R-250 | 12-11 | self | traffic | - | perf | frame f:jf4962/63 | runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars) | P2-1140 |
 
-## Closed rows (35)
+## Closed rows (36)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -342,6 +341,7 @@ None: no system has 2 open rows of one class.
 | R-162 | 12-10 | self | minimap | - | car | giver square | the giver's marigold square can sit under the arrow disc | P2-1119 | 12-10 by P2-1120: gp_minimap_marks_giver: the giver disc moves sideways off the arrow disc, 0 px overlap |
 | R-173 | 12-10 | self | hud | - | car | top right | the money still draws on the old grey panel beside the panel-free stars | P2-1122 | 12-10 by P2-1124: fixed in the text group rework |
 | R-174 | 12-10 | self | hud | - | 10m | top right | large gap between the chips and the money (the empty reserved weapon slot) | P2-1122 | 12-10 by P2-1123: each top right group takes room only as far as it shows; money ends at 203 px with no weapon |
+| R-179 | 12-10 | self | hud | - | check | hud.gd | the file is at exactly the 600 line limit; split it before the next HUD addition | P2-1123 | 12-11 by P2-1148: hud.gd split to 516 lines (hud_settings.gd, hud_usables.gd); every HUD file under 600 |
 | R-189 | 12-10 | self | hud | - | 10m | M01 station caption | the caption caught mid fade still reads light over sunlit asphalt even with the day halo | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-194 | 12-10 | self | hud | - | 10m | compass | letters barely legible at 10 m | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
 | R-196 | 12-10 | self | hud | - | 10m | saved note | SAVED / MISSION DONE tiny and low contrast by day | P2-1125 | 12-11 by P2-1142: contrast test over six grounds passes; sheets read |
