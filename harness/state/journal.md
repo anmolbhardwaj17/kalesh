@@ -3844,3 +3844,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 09:29 refine R-229 added from P2-1143 [car] world/props: trees stand in the carriageway and stop every car
 - 2026-12-11 09:29 refine R-230 added from P2-1143 [10m] hud: no marker on the stolen car; at 112 m it is hard to pick out
 - 2026-12-11 09:29 refine R-231 added from P2-1143 [perf] missions/chaser: route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost
+- 2026-12-11 09:32 [P2-1155] failed attempt 2: Attempt 2: stop with no blocker fixed (way_on_built, test fails on old code); CP 19.4 s, 0 overlaps. Frame stand 34.2 s over 25: queue on the shallow merge f:jf4963.4/f:jf4963.0 into f:s1887.4, 17.6 grants vs 23.7 asks a minute; ignoring offsets gives 23.3 s but is unsafe (0.82 m overlaps at CP). Needs the platoon follow of P2-1140. Branch task/P2-1155-apart-rule.
