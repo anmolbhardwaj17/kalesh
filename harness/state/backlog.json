@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:04:50.724Z",
+  "updated": "2026-12-11T15:04:55.217Z",
   "phases": [
     {
       "id": "P0",
@@ -42778,7 +42778,7 @@
     },
     {
       "id": "P2X-023",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Rulebook split: craft to the package skills, house rules stay in REELS.md",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). After piece 1 is released. harness/design/REELS.md keeps only the Kalesh house rules, for every format: the owner's never list, the voice, the text styles and words, the music moods, the moods and variety rules, the wordmark, the places. The project-agnostic craft in it (the shot vocabulary, the lens table, the cut list, the generic shot and edit rules) moves to the cutroom skills, and every moved line is listed with where it lives now. The sections Roles, The ten steps, The shot file and Module boundary are rewritten to what the lane built (the crew, the board stages, the schemas, cutroom plus harness/film). Every reel row of harness/data/rules.json is re-pointed or re-anchored (node harness/bin/rules.mjs relink, validate), and the rl_* lines of harness/data/brief_digest.json follow. A changed owner rule quotes the owner words it follows.",
       "accept": [
