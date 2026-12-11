@@ -3,7 +3,7 @@
 //   cutroom doctor [--config <file>]           check each part of the config: adapter, style, pieces, output, rules
 //   cutroom validate <kind> <file> [...file] [--config <file>]
 //                                              check files against a schema (kinds: brief, plan, edit, sound, look, delivery,
-//                                              format, track); a brief is also checked against its format row
+//                                              format, track, grade, textstyles); a brief is also checked against its format row
 //   cutroom formats [--config <file>]          list the format rows (the package's and the project's) and check each
 //   cutroom new <id> --format <row> [--config <file>]
 //                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
@@ -36,9 +36,11 @@
 //                                              the frame-exact conform of the piece's edit.json (or --edit) with ffmpeg
 //                                              only: each clip trimmed to a lossless mezzanine, joined with its cut
 //                                              (hard, dissolve, dip_black, dip_white, flash, whip), the overlay track
-//                                              on top; --draft burns the DRAFT stamp. Writes the master, a half size
+//                                              on top, then the titles of cutroom overlay at their own place (refused
+//                                              when stale); --draft burns the DRAFT stamp. Writes the master, a half size
 //                                              proxy, the frame strip and the conform report in <output>/cuts/<piece>/,
-//                                              then measures the master: each cut's frame, repeated frames, the length.
+//                                              then measures the master: each cut's frame, repeated frames, the length;
+//                                              with titles, the composite outside their alpha and the phone sheet.
 //                                              A playback rate under 1 is refused unless <style>/style.json allows it
 //   cutroom mix <piece> [--sound <file>] [--edit <file>] [--config <file>]
 //                                              the sound mix of the piece's cue sheet (sound.json, or --sound) on the
@@ -51,6 +53,25 @@
 //                                              the mix into the assembled cut when it is there. Prints each cue's
 //                                              measured onset against its planned frame, the stem and duck levels by
 //                                              RMS, and the ebur128 loudness
+//   cutroom finish <piece> [--draft] [--grade <file>] [--edit <file>] [--config <file>]
+//                                              grade the conformed master with the look the piece's grade.json (or
+//                                              --grade) picks: there is no default look. The look's grade (exposure,
+//                                              contrast, saturation, temperature, tint, lift, gamma, gain), its own
+//                                              3D LUT and each clip's trim are baked into one LUT per clip grade, then
+//                                              the vignette, the grain (amount 0: no grain filter) and the letterbox
+//                                              bars (checked against the piece's format row). Reads <name>_mix.mp4,
+//                                              else <name>.mp4; writes <name>_graded.mp4, the report and the before and
+//                                              after sheet (6 frames split down the middle) in <output>/cuts/<piece>/.
+//                                              Prints each clip grade, the bars measured and the times
+//   cutroom overlay <piece> [--edit <file>] [--platform <p,...>] [--config <file>]
+//                                              the text events and image cards of the edit as clips with alpha, drawn
+//                                              in a headless browser from the style pack's text.json (fonts, sizes,
+//                                              places, safe rectangles per shape and platform; platforms from
+//                                              --platform, else the piece's brief). Refuses, naming each event, any
+//                                              that leaves its safe rectangle or enters a keep-out, runs across a cut,
+//                                              or breaks its style's line limits, before a frame is drawn. Writes the
+//                                              clips and <output>/titles/<piece>/<piece>_<shape>.titles.json, which the
+//                                              assembly lays over the cut; prints each event's box
 //   cutroom demo                               make the demo project's media (clips, stills and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
@@ -70,6 +91,8 @@ import { listenTrack } from '../src/listen.mjs';
 import { editCutTimes, beatShare } from '../src/beat.mjs';
 import { assemble, Refusal } from '../src/assemble.mjs';
 import { mix } from '../src/mix.mjs';
+import { finish } from '../src/finish.mjs';
+import { renderTitles, OverlayRefusal, fmtBox } from '../src/overlay.mjs';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -91,6 +114,8 @@ const COMMANDS = {
   listen: { flags: ['out', 'fps', 'bpm', 'edit', 'start', 'expect-drop'], positional: 1 },
   assemble: { flags: ['config', 'draft', 'edit'], positional: 1 },
   mix: { flags: ['config', 'sound', 'edit'], positional: 1 },
+  finish: { flags: ['config', 'draft', 'grade', 'edit'], positional: 1 },
+  overlay: { flags: ['config', 'edit', 'platform'], positional: 1 },
 };
 /** Flags that take no value. */
 const SWITCHES = new Set(['draft']);
@@ -487,7 +512,13 @@ async function assembleCmd([piece], flags) {
     console.log(`  clip ${pad(k.index, 2)}  T ${pad(k.T, 5)}  ${pad(k.L, 4)} f  ${k.cut.padEnd(9)} ${k.n ? `${pad(k.n, 2)} f` : '    '}  ${String(k.label).slice(0, 26).padEnd(26)} ${range.padEnd(20)} ${k.fit}`);
   }
   console.log(`  cuts derived: ${r.cuts.map((x) => `${x.at} ${x.type}${x.frames ? ` ${x.frames}f` : ''}`).join(', ')}`);
-  if (r.text_events) console.log(`  text events: ${r.text_events}, not burned here (the overlay renderer makes them clips with alpha)`);
+  const T = r.titles;
+  if (T.status === 'missing') console.log(`  titles ${r.text_events} text events and ${r.cards} cards not rendered yet: run cutroom overlay ${r.piece}${flags.edit ? ` --edit ${flags.edit}` : ''} first (laid over the cut once rendered)`);
+  if (T.status === 'ok') {
+    console.log(`  titles ${T.events} clips with alpha laid over the cut from ${short(T.file)}`);
+    const C = T.composite;
+    console.log(`         composite ${C.max < 1 ? 'ok  ' : 'FAIL'} outside the titles' alpha the picture is unchanged: max difference ${C.max} of 255 (luma ${Math.max(...C.frames.map((x) => x.max_y))}, chroma ${Math.max(...C.frames.map((x) => x.max_uv))}) over ${C.frames.length} tapped frames ${C.frames.map((x) => x.frame).join(' ')}; ${C.changed_inside} pixels changed under the alpha`);
+  }
   console.log(`  mezzanines ${r.mezzanines.count} (${r.mezzanines.made} made, ${r.mezzanines.reused} reused); overlays ${r.overlays}`);
   const offs = c.cuts.map((x) => `${x.planned}${x.measured === x.planned ? '' : `->${x.measured}`}`).join(' ');
   console.log(`  check  cuts: ${c.cuts_on_frame} of ${c.cuts_measured} measured on their planned frame, worst ${c.max_off} frames off (${offs})${c.cuts.length > c.cuts_measured ? `; ${c.cuts.length - c.cuts_measured} too low in contrast to measure` : ''}`);
@@ -498,7 +529,8 @@ async function assembleCmd([piece], flags) {
   console.log(`  time   render ${s.render.toFixed(1)} s (mezzanines ${s.mezzanines.toFixed(1)}, join ${s.join.toFixed(1)}), check and strip ${s.check.toFixed(1)}, total ${s.total.toFixed(1)} s; load ${r.load.join(' ')} on ${r.cpus} cpus`);
   console.log(`  procs  ${Object.entries(r.processes).map(([k, v]) => `${k} ${v}`).join(', ')}`);
   for (const [k, f] of Object.entries(r.files)) if (f) console.log(`  ${k.padEnd(6)} ${short(f)}`);
-  const ok = c.cuts_on_frame === c.cuts_measured && c.repeats.count === 0 && Math.abs(c.length.off) <= 1 && (!c.stamp || c.stamp.carried === c.stamp.sampled);
+  const ok = c.cuts_on_frame === c.cuts_measured && c.repeats.count === 0 && Math.abs(c.length.off) <= 1 && (!c.stamp || c.stamp.carried === c.stamp.sampled)
+    && (T.status !== 'ok' || (T.composite.max < 1 && T.composite.changed_inside > 0));
   console.log(ok ? 'cutroom assemble: ok' : 'cutroom assemble: the master does not match its edit list');
   return ok ? 0 : 1;
 }
@@ -541,6 +573,66 @@ async function mixCmd([piece], flags) {
   return r.ok ? 0 : 1;
 }
 
+const fmtGrade = (g) => {
+  const n = (k, v, d) => (v === d ? null : `${k} ${d === 1 ? `x${f2(v)}` : sgn(v, 2)}`);
+  const rgb = (k, v, d) => (v.every((x, i) => x === d[i]) ? null : `${k} ${v.join(' ')}`);
+  return [n('exp', g.exposure, 0), n('con', g.contrast, 1), n('sat', g.saturation, 1), n('temp', g.temperature, 0), n('tint', g.tint, 0),
+    rgb('lift', g.lift, [0, 0, 0]), rgb('gamma', g.gamma, [1, 1, 1]), rgb('gain', g.gain, [1, 1, 1])].filter(Boolean).join(', ') || 'neutral';
+};
+
+async function finishCmd([piece], flags) {
+  const cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+  const dirs = cfg.paths.formats ? [BUILTIN_FORMATS, cfg.paths.formats] : [BUILTIN_FORMATS];
+  let r;
+  try {
+    r = await finish({ cfg, piece, gradeFile: flags.grade, editFile: flags.edit, draft: !!flags.draft, rows: loadFormats(dirs).rows });
+  } catch (e) {
+    if (e instanceof Refusal) { console.error(`cutroom finish: refused, ${e.lines.length} problem${e.lines.length === 1 ? '' : 's'}`); for (const l of e.lines) console.error(`  ${l}`); return 1; }
+    console.error(`cutroom finish: ${e.message}`);
+    return 1;
+  }
+  console.log(`cutroom finish: ${r.piece} ${r.shape} at ${r.fps} fps, ${r.frames} frames, look ${r.look.id}${r.look.lut ? ` (LUT ${path.basename(r.look.lut)})` : ''}, ${r.segments.length} clip grade${r.segments.length === 1 ? '' : 's'} baked at ${r.lut_size} points`);
+  for (const s of r.segments) console.log(`  grade  g${s.k}  clips ${s.clips.join(', ')}  frames ${s.ranges.map(([a, b]) => `${a}..${b - 1}`).join(', ')}  ${s.trim ? 'trimmed: ' : ''}${fmtGrade(s.grade)}`);
+  console.log(`  grain  amount ${r.grain.amount}${r.grain.strength ? `: luma noise strength ${r.grain.strength}, seed ${r.grain.seed}` : ': none, no filter'}`);
+  console.log(`  vign   amount ${r.vignette.amount}${r.vignette.angle ? `: angle ${r.vignette.angle} rad` : ': none'}`);
+  const L = r.letterbox;
+  console.log(`  bars   ${L.ok ? 'ok  ' : 'FAIL'}  ${L.ratio ? `letterbox ${L.ratio}: ${L.bar} px top and bottom planned (active ${L.active} px)` : 'no letterbox'}, measured ${L.measured.top} top and ${L.measured.bottom} bottom`);
+  console.log(`  frames ${r.out.ok ? 'ok  ' : 'FAIL'}  ${r.out.frames} in the graded master, the edit ${r.frames}${r.out.audio ? ', sound copied' : ', no sound'}`);
+  for (const w of r.warnings) console.log(`  note   ${w}`);
+  for (const [k, f] of Object.entries(r.files)) if (f) console.log(`  ${k.padEnd(6)} ${short(f)}`);
+  if (r.sheet) console.log(`         the sheet is ${r.sheet.size.join('x')}, frames ${r.sheet.frames.join(', ')}`);
+  console.log(`  time   render ${f2(r.seconds.render, 1)} s, total ${f2(r.seconds.total, 1)} s; load ${r.load.join(' ')} on ${r.cpus} cpus; procs ${Object.entries(r.processes).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  console.log(r.ok ? 'cutroom finish: ok' : 'cutroom finish: a check fails');
+  return r.ok ? 0 : 1;
+}
+
+async function overlayCmd([piece], flags) {
+  const cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return 1; }
+  let r;
+  try {
+    r = await renderTitles({ cfg, piece, editFile: flags.edit, platforms: flags.platform });
+  } catch (e) {
+    if (e instanceof OverlayRefusal) { console.error(`cutroom overlay: refused before rendering, ${e.lines.length} problem${e.lines.length === 1 ? '' : 's'}`); for (const l of e.lines) console.error(`  ${l}`); return 1; }
+    console.error(`cutroom overlay: ${e.message}`);
+    return 1;
+  }
+  const rect = r.safe.rect.map((v) => Math.round(v));
+  console.log(`cutroom overlay: ${r.piece} ${r.shape} at ${r.fps} fps, ${r.events.length} event${r.events.length === 1 ? '' : 's'}, text styles ${short(r.pack)} (${r.frame.key}, design ${r.frame.design.join('x')})`);
+  console.log(`  safe   ${r.safe.platforms.join(' and ')}: ${rect[0]}..${rect[2]} x ${rect[1]}..${rect[3]}${r.safe.avoid.length ? `, keep-out ${r.safe.avoid.map((a) => `${Math.round(a[0])}..${Math.round(a[2])} x ${Math.round(a[1])}..${Math.round(a[3])}`).join(', ')}` : ''}`);
+  for (const n of r.safe.notes) console.log(`  note   ${n}`);
+  for (const e of r.events) {
+    const what = e.kind === 'text' ? `${e.style.padEnd(9)} "${e.text.replace(/\n/g, ' / ')}" ${e.sizes.map((x) => `${x.design}->${x.px} px`).join(', ')}` : `card ${e.card} ${e.width} px wide`;
+    console.log(`  ok     ${e.id.padEnd(8)} frames ${e.at}..${e.out - 1} ${e.reveal}${e.fade_frames ? ` ${e.fade_frames}f` : ''}  box ${fmtBox(e.box)}  ink ${fmtBox(e.ink)}  inside  ${what}`);
+  }
+  for (const e of r.events) console.log(`  clip   ${e.id.padEnd(8)} ${e.clip.kind} ${e.clip.w}x${e.clip.h} at ${e.clip.x},${e.clip.y}, ${e.clip.frames} frames  ${short(e.clip.file)}`);
+  console.log(`  titles ${short(r.file)}`);
+  console.log(`  time   render ${f2(r.seconds.render, 1)} s, total ${f2(r.seconds.total, 1)} s; load ${r.load.join(' ')} on ${r.cpus} cpus; procs ${Object.entries(r.processes).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+  console.log('cutroom overlay: ok');
+  return 0;
+}
+
 export async function main(argv) {
   const a = parseArgv(argv);
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
@@ -560,6 +652,8 @@ export async function main(argv) {
   if (a.cmd === 'listen') return listenCmd(a.rest, a.flags);
   if (a.cmd === 'assemble') return assembleCmd(a.rest, a.flags);
   if (a.cmd === 'mix') return mixCmd(a.rest, a.flags);
+  if (a.cmd === 'finish') return finishCmd(a.rest, a.flags);
+  if (a.cmd === 'overlay') return overlayCmd(a.rest, a.flags);
   return 2;
 }
 

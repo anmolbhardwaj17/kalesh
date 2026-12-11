@@ -1,0 +1,84 @@
+{
+  "$id": "cutroom/grade",
+  "title": "Grade",
+  "description": "The finisher's grade of one piece: the look it picks from the style pack (there is no default), an optional letterbox that replaces the look's (null takes it off), and per-clip trims matched to the shots.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "piece",
+    "look"
+  ],
+  "properties": {
+    "piece": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "look": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "A look id: <style>/looks/<id>.json."
+    },
+    "about": {
+      "type": "string"
+    },
+    "letterbox": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Replaces the look's letterbox for this piece; null takes it off."
+    },
+    "trims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clip"
+        ],
+        "properties": {
+          "clip": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "The index of the clip in the edit list."
+          },
+          "note": {
+            "type": "string"
+          },
+          "exposure": {
+            "type": "number",
+            "minimum": -2,
+            "maximum": 2,
+            "description": "Stops, added to the look's."
+          },
+          "contrast": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 2,
+            "description": "Multiplies the look's."
+          },
+          "saturation": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2,
+            "description": "Multiplies the look's."
+          },
+          "temperature": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Added to the look's."
+          },
+          "tint": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Added to the look's."
+          }
+        }
+      }
+    }
+  }
+}

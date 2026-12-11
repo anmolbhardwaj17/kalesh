@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 324 (open 281, closed 43). Open by sev: car 35, 10m 62, 3m 42, perf 29, check 113.
+Rows: 328 (open 285, closed 43). Open by sev: car 35, 10m 62, 3m 42, perf 29, check 117.
 
 ## How to use it
 
@@ -50,7 +50,9 @@ None: no system has 2 open rows of one class.
 - ai/car_riders: 2 (perf 2)
 - bake roads: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
+- film finish: 2 (check 2)
 - film sound: 2 (check 2)
+- film titles: 2 (check 2)
 - frame landmarks: 2 (car 2)
 - givers: 2 (10m 1, check 1)
 - golden traffic: 2 (perf 1, check 1)
@@ -105,7 +107,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (281)
+## Open rows (285)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -390,6 +392,10 @@ None: no system has 2 open rows of one class.
 | R-322 | 12-11 | self | police | - | 10m | barricade stand | cars stand slanted about 18 degrees on a 2-lane arm; judge the look at 10 m in P2-1174 | P2-1161 |
 | R-323 | 12-11 | self | traffic | - | car | old ring CP s2462.6, ITO s6120.7 | a queue behind the player's standing car never edges round: 48.1 s and 46.4 s (printed, not judged) | P2-1134 |
 | R-324 | 12-11 | self | traffic | - | car | space ring CP jn1191294765 | in a perturbed seed a two-wheeler stood 29.5 s on a cross request (age 37.4 s) while a stream moved; matters for the flip P2-1132 | P2-1134 |
+| R-325 | 12-11 | self | film finish | - | check | look grain.size | grain.size is accepted but not applied (the noise is one pixel fine) | P2X-007 |
+| R-326 | 12-11 | self | film finish | - | check | harness/film/style/looks/*.cube | two 862 KB text LUTs at 33 points are committed; bake at 65 points or keep binary | P2X-007 |
+| R-327 | 12-11 | self | film titles | - | check | demo pack wide shape | location lines are 26 px, 5.3 px on a phone; the Kalesh pack (P2-492) should size wide text from the phone sheet | P2X-008 |
+| R-328 | 12-11 | self | film titles | - | check | safe areas | the platforms' safe areas have no checked numbers in REELS yet; demo values are stand-ins | P2X-008 |
 
 ## Closed rows (43)
 

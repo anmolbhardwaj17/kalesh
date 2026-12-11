@@ -1,7 +1,7 @@
 {
   "$id": "cutroom/edit",
   "title": "Edit list",
-  "description": "The editor's cut: one video track of clips in timeline order (plates by shot id, clip files, or still images with a designed move) with source in and out frames and the cut type into each clip, one overlay track of clips with alpha, and text events. Cuts are derived from the clips, never typed.",
+  "description": "The editor's cut: one video track of clips in timeline order (plates by shot id, clip files, or still images with a designed move) with source in and out frames and the cut type into each clip, one overlay track of clips with alpha, text events and image cards. Cuts are derived from the clips, never typed.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -212,6 +212,43 @@
             "type": "string",
             "minLength": 1,
             "description": "A text style id of the style pack."
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Text events: drawn by the overlay renderer (cutroom overlay) in a style of the style pack's text.json and laid over the cut by the assembly. A new line in the text is a new line on screen."
+    },
+    "cards": {
+      "type": "array",
+      "description": "Image card events (a logo end card): a card of the style pack's text.json, drawn by the overlay renderer like a text event.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "card",
+          "at",
+          "out"
+        ],
+        "properties": {
+          "card": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A card id of the style pack."
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "First timeline frame."
+          },
+          "out": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Timeline frame after the last one."
+          },
+          "note": {
+            "type": "string"
           }
         }
       }
