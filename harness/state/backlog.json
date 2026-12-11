@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:04:22.943Z",
+  "updated": "2026-12-11T15:04:27.336Z",
   "phases": [
     {
       "id": "P0",
@@ -42669,7 +42669,7 @@
     },
     {
       "id": "P2X-019",
-      "phase": "P2X",
+      "phase": "P2",
       "title": "Lift test: the package alone makes a cut from footage",
       "desc": "Film lane task (lane reel, worktree .worktrees/reel). Parked in P2X until the owner OKs harness/design/VIDEO_ENGINE_PLAN.md; read that plan first, section 'One package, Kalesh as the first client'. Replan RP-199. Pillar: 2 Filmi, never cheap (one film toolset for marketing pieces, cutscene previs and mission intros). The reuse proof, on its hardest case. Copy cutroom/ alone into a scratch folder outside the repo tree, install its own dependencies there, and with the footage adapter on a folder of 10 short real clips (old Kalesh plates exported as plain mp4 files count as plain footage) run the whole board with scripted stage files to a released 15 s vertical cut and a wide cut. Nothing of this repo is on the path. Keep it as `npm run lift` in the package and list it for the window run. Write cutroom/docs/SPLIT.md: the one command that lifts the folder into its own repo with history (git subtree split --prefix=cutroom), for the owner to run when he creates the repo. The lane never creates a remote. Files: the film lane edits only cutroom/, harness/film/, game/cine, game/data/cine, game/debug/reel_*.gd and the crew agent files; shared files (project.godot, scenarios.json, GAME_HOOKS.md, ARCHITECTURE.md, READ_MAP.md, package.json, the merge check area list) take small appends only; it never edits game/world, game/render, game/ai, game/vehicles, game/missions, game/ui or game/core/save.gd.",
       "accept": [
