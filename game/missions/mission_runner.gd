@@ -15,16 +15,17 @@
 ## P2-1074: passenger actors (actors/passenger.gd) board and drop through the adapter's check; info().passengers.
 ## P2-1076: an objective's `routes` ([{key (text key), via: {block, x, z}}], advice only: M01's Kagazi Bazaar gali and
 ## main road) are route hints the minimap marks while it runs (route_hints(); info().routeHints).
+## P2-1149 (R-047): the marker is mission_marker.gd (a marigold ground ring, a fading wall of light and a floating
+## diamond) on the city's ground, no longer the grey column; info().markerLook reads it.
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
 const Schema := preload("res://missions/mission_schema.gd")
 const WorldAdapter := preload("res://missions/world_adapter.gd")
-
-const MARKER_COLOUR := Color(0.95, 0.62, 0.12, 0.45)
+const Marker := preload("res://missions/mission_marker.gd")
 
 var core: Core = null
-var _marker: Node3D = null
+var _marker: Marker = null
 var _connected := false
 ## The save's checkpoint before the start (a quit puts it back).
 var _cp_before: Variant = null
@@ -75,6 +76,7 @@ func info() -> Variant:
 	out["route"] = _route_info()
 	var mk: Variant = marker_at()
 	out["marker"] = [snappedf(mk.x, 0.01), snappedf(mk.z, 0.01)] if mk is Vector3 else null
+	out["markerLook"] = _marker.info() if _marker != null and is_instance_valid(_marker) else null
 	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
 	out["passengers"] = (core.adapter as WorldAdapter).passenger_info()
 	out["chasers"] = (core.adapter as WorldAdapter).chaser_info()
@@ -231,28 +233,15 @@ func _place_marker(m: Variant) -> void:
 	var scene := get_tree().current_scene
 	if w == null or not (scene is Node3D):
 		return
-	var r := float(m.get("r", 3.0))
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = MARKER_COLOUR
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var cyl := CylinderMesh.new()
-	cyl.top_radius = r
-	cyl.bottom_radius = r
-	cyl.height = 3.0
-	cyl.cap_top = false
-	cyl.cap_bottom = false
-	cyl.material = mat
-	var mi := MeshInstance3D.new()
-	mi.name = "MissionMarker"
-	mi.add_to_group(WorldAdapter.OWNED)
-	mi.mesh = cyl
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	scene.add_child(mi)
+	var mk := Marker.new()
+	mk.name = "MissionMarker"
+	mk.add_to_group(WorldAdapter.OWNED)
+	mk.setup(float(m.get("r", 3.0)))
+	scene.add_child(mk)
+	# at the player's height until the city's ground query grounds it (mission_marker.gd)
 	var py: float = core.adapter.player_pos().y
-	mi.global_position = Vector3(w.x, (py if is_finite(py) else 0.0) + 1.5, w.y)
-	_marker = mi
+	mk.global_position = Vector3(w.x, py if is_finite(py) else 0.0, w.y)
+	_marker = mk
 
 
 ## The route hints of the running objective (its `routes`): [{key, at: Vector2 world x, z}], empty when none.

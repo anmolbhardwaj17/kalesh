@@ -445,7 +445,7 @@ func restore(s: Dictionary) -> void:
 func info() -> Dictionary:
 	var v := vehicle != null and is_instance_valid(vehicle)
 	var at := vehicle.global_position if v else Vector3.ZERO
-	return {"actor": actor, "mode": model.mode, "access": mode, "vehicle": str(data.get("vehicle", "")), "state": model.state,
+	return {"actor": actor, "mode": model.mode, "access": mode, "vehicle": str(data.get("vehicle", "")), "topKmh": float(data.get("top_kmh", 70.0)), "state": model.state,
 		"pos": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)] if v else null,
 		"heading": snappedf(rad_to_deg(float(vehicle.get("heading"))), 0.1) if v else null,
 		"speed": snappedf(float(vehicle.get("speed")), 0.01) if v else 0.0,
