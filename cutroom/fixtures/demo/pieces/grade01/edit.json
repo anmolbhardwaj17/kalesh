@@ -1,0 +1,29 @@
+{
+  "piece": "grade01",
+  "stage": "cut",
+  "fps": 24,
+  "shape": "1920x1080",
+  "clips": [
+    {
+      "source": "../../stills/grey_ramp.png",
+      "in": 0,
+      "out": 48,
+      "cut": "cut",
+      "move": { "from": { "x": 0.5, "y": 0.5, "zoom": 1 }, "to": { "x": 0.5, "y": 0.5, "zoom": 1 }, "ease": "linear" }
+    },
+    {
+      "source": "../../clips/street_day.mp4",
+      "in": 0,
+      "out": 60,
+      "rate": 1.25,
+      "cut": "cut"
+    },
+    {
+      "source": "../../stills/card_pink.png",
+      "in": 0,
+      "out": 48,
+      "cut": "cut",
+      "move": { "from": { "x": 0.5, "y": 0.4, "zoom": 1 }, "to": { "x": 0.5, "y": 0.6, "zoom": 1.1 }, "ease": "in_out" }
+    }
+  ]
+}

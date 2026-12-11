@@ -2,6 +2,9 @@
 // task (P2-503) makes the grades shared data (game/data/cine/grades.json) for the game and the cut. Pure: the LUTs as
 // .cube text and the ffmpeg arguments of one grade, no node imports (harness/bin/motion_lib.mjs, which the Remotion
 // composition bundles, reads the LUT names from here). Tested by grade.test.mjs.
+// P2X-007: the cutroom finish grades from look files instead. These two curves are written as the Kalesh looks
+// harness/film/style/looks/{crime,clean}.cube by make_luts.mjs there; the generic LUT maths (.cube text, parsing,
+// the bake with a grade) is cutroom/src/lut.mjs. This file stays for the old reel path until it is retired.
 
 /**
  * The crime-thriller grade as a 3D LUT (.cube text): deeper blacks (a toe), a gentle S curve, greens and blues pulled

@@ -1,0 +1,11 @@
+{
+  "id": "grade01",
+  "format": "teaser_wide",
+  "format_title": "Teaser, wide",
+  "untested": false,
+  "made": "2026-12-12T00:00:00.000Z",
+  "stages": ["treatment", "scout", "plan", "previs", "animatic", "plates", "edit", "sound", "finish", "preflight", "critic"],
+  "shapes": ["1920x1080"],
+  "length_s": { "min": 20, "max": 45 },
+  "brief": "brief.json"
+}

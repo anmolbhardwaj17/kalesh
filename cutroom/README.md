@@ -30,6 +30,8 @@ node bin/cutroom.mjs assemble <piece> [--draft] [--edit <file>] [--config <file>
                                                         the frame-exact conform of a piece's edit list: master, proxy, frame strip
 node bin/cutroom.mjs mix <piece> [--sound <file>] [--edit <file>] [--config <file>]
                                                         the sound mix of a piece's cue sheet: master, report, timeline view
+node bin/cutroom.mjs finish <piece> [--draft] [--grade <file>] [--edit <file>] [--config <file>]
+                                                        the grade and film finish of a piece's master: graded master, report, before and after sheet
 node bin/cutroom.mjs demo                               make the demo project's clips, stills and sounds
 node bin/cutroom.mjs --help
 ```
@@ -78,7 +80,7 @@ Refusals name the field: `shots[2].capture.clip x names no clip`, `sidecar: clip
 
 ## The demo project
 
-`fixtures/demo/` is a footage project made of generated media: six 3 s clips (three 540x960, three 960x540, at 24, 25 and 30 fps, each a distinct colour with clear motion, one with sound), four 1600x1200 stills (each its own colour, a grid of squares), an 800x240 title card with alpha, a click track at 96 BPM and three cues (hit, whoosh, riser). Its pieces: `demo01` (the board's example, cut from plates by shot id), `conform10` (ten clips of ten colours, every cut type) and `conform20` (20 s with the overlay track). `fixtures/demo/make.mjs` (or `cutroom demo`) makes them from ffmpeg test sources; they are gitignored, so no media is committed. Every core test runs on it.
+`fixtures/demo/` is a footage project made of generated media: six 3 s clips (three 540x960, three 960x540, at 24, 25 and 30 fps, each a distinct colour with clear motion, one with sound), four 1600x1200 stills (each its own colour, a grid of squares), a 1920x1080 grey ramp (a smooth ramp over five flat patches of 40 to 200), an 800x240 title card with alpha, a click track at 96 BPM and three cues (hit, whoosh, riser). Its pieces: `demo01` (the board's example, cut from plates by shot id), `conform10` (ten clips of ten colours, every cut type) `conform20` (20 s with the overlay track) and `grade01` (the ramp, a street clip and a card at 1920x1080 for the finish). `fixtures/demo/make.mjs` (or `cutroom demo`) makes them from ffmpeg test sources; they are gitignored, so no media is committed. Every core test runs on it.
 
 ## Formats are rows
 
@@ -140,7 +142,7 @@ Tracks by mood: `<music>/<mood>/<name>.mp3` (or wav, ogg, flac, m4a, aac, opus),
 
 The posting mark (`src/music.mjs` `postingOf`, `piecePosting`): a piece cut to a stand-in is not for posting unless its sidecar says `posting_allowed: yes` and the owner said so (`owner_ok: true`). An owner track (`stand_in: false`) follows `posting_allowed`. A brief that marks its track `standin` holds the mark. `music --piece <id>` prints the mark of a piece.
 
-## The eight file kinds
+## The nine file kinds
 
 Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its field, as `shots[1].capture`.
 
@@ -150,10 +152,11 @@ Schemas in `schemas/`, validators in `src/schemas.mjs`. Every refusal names its 
 | plan | DP | The line through the piece, the scout, the shapes, the shots (lens, move, light, speed, why, capture) |
 | edit | editor | Clips with source, in, out and the cut type into each clip; text events. Cuts are derived (`deriveCuts`), never typed |
 | sound | sound designer | The cue sheet: music, bed, stems, hits, whooshes, riser, the silence, J and L leads, loudness |
-| look | style pack | One grade, grain, vignette and per-shot trims |
+| look | style pack | One grade, an optional 3D LUT, grain, vignette and a letterbox |
 | delivery | finisher | The masters per platform and shape, the cover, the caption, the sync note |
 | format | the package, or a project | One format row (above) |
 | track | the producer, or the project owner | The sidecar of a music track: source, licence, credit, posting allowed, stand-in |
+| grade | finisher | A piece's pick of one look, a letterbox that replaces the look's, and per-clip trims |
 
 ## Lifting it out
 
@@ -217,3 +220,16 @@ How it renders: each source is decoded at 48 kHz stereo over the span it plays, 
 Then it measures the master: each cue's own source found in it by normalised cross-correlation within 0.25 s of its planned start (onset against plan, within 1 frame), each J or L lead, each stem's level against its source and against the music in its window, and each duck's depth (RMS against the source before the attack and under the hit). It writes to `<output>/cuts/<piece>/`: `<piece>.mix.wav` (24-bit), `<piece>.mix.json` (the report) and `<piece>.timeline.png` (`src/timeline.mjs`, 1560 px: the master's waveform with the beat grid, the beats, the cuts, the text events, one lane per cue with its planned and measured start, ducks and the silence shaded). When the assembled cut is there, it muxes the mix into `<piece>_<shape>[_draft]_mix.mp4` (AAC) and measures that too.
 
 Exit 0 when every onset, level, duck and loudness number is inside its limit, 1 on a refusal or a failed measure, 2 on a wrong flag.
+
+## The finish: grade and film finish
+
+`cutroom finish <piece>` grades the conformed master with a look from the style pack. The finisher writes `grade.json` in the piece folder (kind `grade`): the look id, optionally a `letterbox` that replaces the look's (`null` takes it off), and per-clip `trims` by the clip's index in the edit list. There is no default look: no grade.json, or a look id that is not in `<style>/looks/`, is refused with the looks listed.
+
+A look (`<style>/looks/<id>.json`, kind `look`) holds `grade` (exposure in stops, contrast, saturation, temperature, tint, and lift, gamma and gain per channel), an optional `lut` (a 3D .cube beside it), `grain.amount`, `vignette` and `letterbox` (such as 2.39). An unknown key is refused.
+
+The grade on a colour, in order (`src/lut.mjs` `gradeColor`): exposure and white balance in linear light (temperature +1 is red up and blue down half a stop, tint +1 is green down half a stop), back to sRGB code, `gain * (v + lift * (1 - v))`, then `v^(1/gamma)`, contrast about the code of 18 percent grey, saturation against Rec.709 luma, clamp, then the look's LUT. A trim adds exposure, temperature and tint and multiplies contrast and saturation.
+
+How it renders: each distinct clip grade is baked into one 65-point .cube and applied with ffmpeg's lut3d on 8-bit RGB, only on its clips' frames; then the vignette, the grain (luma noise with a fixed seed, so two runs are identical; amount 0 adds no filter at all) and the letterbox bars, each bar `round((H - W / ratio) / 2)` (138 px for 2.39 on 1920x1080). A letterbox must be wider than the frame, and when the piece has a `piece.json` it must be the one its format row draws on that shape (a row that requires one refuses none).
+
+It reads `<output>/cuts/<piece>/<name>_mix.mp4` when the mix is there, else `<name>.mp4` (`<name>` is `<piece>_<shape>[_draft]`), refuses a master whose size or frame count differs from the edit, and writes `<name>_graded.mp4` (H.264 crf 12, the sound copied), `<name>.finish.json` (each clip grade, the filter, the bars measured on the output, the times and the load), `<name>.g<k>.cube` and the before and after sheet `<name>.finish.png`: 6 frames spread over the cut, each split down the middle (before left, after right), 1560 px wide.
+

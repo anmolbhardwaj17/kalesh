@@ -89,6 +89,6 @@ describe('cutroom CLI', () => {
     makeDemo();
     const r = run('demo');
     expect(r.status).toBe(0);
-    expect(r.stdout).toMatch(/cutroom demo: 0 made, 16 kept/);
+    expect(r.stdout).toMatch(/cutroom demo: 0 made, 17 kept/);
   });
 });
