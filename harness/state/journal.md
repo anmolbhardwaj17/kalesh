@@ -3922,3 +3922,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 14:20 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1157
 - 2026-12-11 14:20 [P2-1132] edited: desc+, accept
 - 2026-12-11 14:20 order set: P2-1157, P2-1139, P2-1133, P2-1134, P2-1132, P2-1113, P2-1086
+- 2026-12-11 14:21 [P2-1157] start (attempt 1): Junction lane plan at a road split: the paths of one arriving arm never cross (frame bake, f:jf4853)
