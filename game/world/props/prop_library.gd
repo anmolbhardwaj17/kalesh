@@ -215,7 +215,8 @@ static func own_material_from(kind_id: String, id: String, src: BaseMaterial3D, 
 ## by the code), tint (0..1, the plaster tints' strength), patch ([[x0, x1, y0, y1], [..]]: the repaint patches on the
 ## face, model space), grime (0..1, the grime levels' strength), curtain (the curtains' authored colour, hex: the slot's
 ## light texels take the instance's curtain colour), open {rect: [x0, x1, y0, y1], z: behind this model z}, paint (the
-## joinery's authored colour, hex: the slot takes a door and window paint per instance), addons ([[min x, y, z, max x,
+## joinery's authored colour, hex: the slot takes a door and window paint per instance; paints: three hex colours in
+## place of the joinery's green, grey blue and cream), addons ([[min x, y, z, max x,
 ## y, z], ..] in the model's space: the add-on pick's two, then the item pick's two).
 static func _vary(m: ShaderMaterial, v: Dictionary) -> void:
 	if v.is_empty():
@@ -240,6 +241,11 @@ static func _vary(m: ShaderMaterial, v: Dictionary) -> void:
 		m.set_shader_parameter("vary_paint", true)
 		var pc := Color(str(v["paint"])).srgb_to_linear()
 		m.set_shader_parameter("paint_ref", Vector3(pc.r, pc.g, pc.b))
+		# (P2-850) a kind's own three other paints (hex), in place of the joinery's
+		var ps: Array = v.get("paints", [])
+		for i in mini(ps.size(), 3):
+			var c3 := Color(str(ps[i])).srgb_to_linear()
+			m.set_shader_parameter("paint_%d" % (i + 1), Vector3(c3.r, c3.g, c3.b))
 	var ad: Array = v.get("addons", [])
 	for i in mini(ad.size(), 4):
 		var b: Array = ad[i]

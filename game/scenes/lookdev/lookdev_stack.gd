@@ -2,7 +2,8 @@
 ## Blender bake of a storey bay (lookdev_baked.gd, from harness/reports/blender_bake/<kind>/, in that wear state) as
 ## COLS bays across by ROWS storeys, each bay stepped by its own LOD0 width and height, so a piece that only reads as
 ## part of a building (the K3 office bay: its floor band carried at its head, band over window ribbon over band) is
-## judged as it stands on a slab front. Look-dev only.
+## judged as it stands on a slab front. Look-dev only. (P2-850) A ground kind with STACK_STEP (the parked two-wheelers)
+## stands in COLS by ROWS parking rows instead, side by side and back, as a kerb's bikes stand.
 ## (P2-968) A kind with VARY (a repeated piece that varies per instance from one mesh) draws the game's material
 ## (prop_library.gd own_material_from, prop_baked.gdshader) with this bake's wear states, each bay with the state asked
 ## and its own variation code from its place (prop_library.gd vary_custom, as mass_pieces.gd gives a placed piece), so
@@ -61,6 +62,10 @@ static func build(kind: String, state: String) -> Node3D:
 	if step.x <= 0.01 or step.y <= 0.01:
 		push_warning("lookdev: the bake of %s has no size to stack by" % kind)
 		return null
+	# (P2-850) a ground kind parked in rows (a two-wheeler's STACK_STEP: across, back in metres) stands COLS side by
+	# side by ROWS deep on the stage, with no building mass behind it
+	var sc := Kinds.script_of(kind)
+	var ground: Array = sc.get_script_constant_map().get("STACK_STEP", []) if sc != null else []
 	var root := Node3D.new()
 	root.name = "Stack_%s" % kind
 	var vary: Dictionary = Kinds.info(kind).get("vary", {})
@@ -72,11 +77,14 @@ static func build(kind: String, state: String) -> Node3D:
 			if n == null:
 				continue
 			n.position = Vector3((float(c) - float(COLS - 1) * 0.5) * step.x, float(r) * step.y, 0.0)
+			if ground.size() == 2:
+				n.position = Vector3((float(c) - float(COLS - 1) * 0.5) * float(ground[0]), 0.0, float(r) * float(ground[1]))
 			if not maps.is_empty():
 				# one block: one tint for the whole stack (as one mass in the game)
 				_dress(n, kind, PropLib.vary_custom(Baked.STATES.find(state), n.position, absi(hash(kind))), maps, mats)
 			root.add_child(n)
-	root.add_child(_mass(box, step))
+	if ground.size() != 2:
+		root.add_child(_mass(box, step))
 	return root
 
 

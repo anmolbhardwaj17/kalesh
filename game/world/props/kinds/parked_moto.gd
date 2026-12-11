@@ -11,6 +11,14 @@
 ## Wear recipe: road dust over everything and heavier on the lower half (splash to 0.45 m), mud on the tyres and the
 ## mudguards' insides, the tank scratched where knees rub (hand band 0.8 m), the chrome dulled and spotted, the seat
 ## cover faded.
+## (P2-850) Its Blender-made model: the Royal Enfield Classic 350 of the traffic set (Mansoor, Sketchfab, CC BY 4.0,
+## credits veh_royal_enfield_b) rebuilt for parking by tools/assets/two_wheelers_model.mjs (repainted, levelled to
+## 2.14 m, leaned 7 degrees on a rebuilt side stand, Delhi plates, wear baked in three states) and taken in by the
+## intake as parked_moto_baked.glb. This code build stays the fallback until that model is approved
+## (game/data/props_baked.json). No two baked bikes in a row alike (VARY, prop_baked.gdshader): the wear state a step
+## either way, the tank and panels in the baked black or one of PAINTS (maroon, gunmetal, a dark blue), and a helmet
+## hung by its strap from the left grip (black) or the right one (white) on half of them (ADDONS: the model's helmet
+## boxes in Godot's space, min x, y, z, max x, y, z; tools/assets/two_wheelers_model.test.mjs checks them).
 extends RefCounted
 
 const PM := preload("res://world/props/prop_mesh.gd")
@@ -23,6 +31,19 @@ const OPTS := {
 	"metal_galvanised": {"tone": Color("#a9aaa6"), "wear": 0.35, "contact": 1, "age": [6.0, 0.4, 0.2, 0.5]},
 }
 const COLLISION := {"shape": "box", "size": [0.75, 1.08, 2.0], "centre": [-0.06, 0.54, 0.0]}
+const PAINT := "#3b3c3f"
+const PAINTS := ["#5e2024", "#5a5e62", "#23324a"]
+const ADDONS := [[-0.571, 0.67, -0.39, -0.321, 0.947, -0.11], [0.104, 0.706, -0.39, 0.361, 0.983, -0.11]]
+## the look-dev stack's parking rows (lookdev_stack.gd): bikes 0.95 m apart side by side, rows 2.5 m apart
+const STACK_STEP := [0.95, 2.5]
+const VARY := {
+	"all": {"addons": ADDONS},
+	"metal_painted": {"wear": true, "paint": PAINT, "paints": PAINTS},
+	"metal_painted_dark": {"wear": true},
+	"metal_galvanised": {"wear": true},
+	"plastic_moulded": {"wear": true},
+	"print_sign": {"wear": true},
+}
 const LEAN := 0.12
 const AXLE_Y := 0.305
 const FZ := -0.63
