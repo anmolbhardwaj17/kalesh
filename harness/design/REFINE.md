@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 202 (open 179, closed 23). Open by sev: car 28, 10m 53, 3m 17, perf 19, check 62.
+Rows: 204 (open 181, closed 23). Open by sev: car 28, 10m 53, 3m 17, perf 19, check 64.
 
 ## How to use it
 
@@ -23,14 +23,14 @@ None: no system has 2 open rows of one class.
 - traffic: 36 (car 5, 10m 2, 3m 1, perf 8, check 20)
 - missions: 16 (car 2, 10m 6, 3m 1, check 7)
 - map screen: 8 (10m 6, check 2)
+- harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
-- harness: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
+- save: 4 (car 1, check 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
 - gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
-- save: 3 (car 1, check 2)
 - verify: 3 (perf 1, check 2)
 - bake: 2 (check 2)
 - frame landmarks: 2 (car 2)
@@ -72,7 +72,7 @@ None: no system has 2 open rows of one class.
 - world/ai: 1 (check 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (179)
+## Open rows (181)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -255,6 +255,8 @@ None: no system has 2 open rows of one class.
 | R-200 | 12-11 | self | missions | - | 10m | M02 jeep cameo | the jeep shows no driver (people are not drawn in vehicles) and is a white MPV with no police marks, so Meera is not seen where the story meets her | P2-1077 |
 | R-201 | 12-11 | self | missions | - | check | M02.js | the M02_chase rear shot is never taken (the dark car never comes within 45 m in sight after 30 m driven) | P2-1077 |
 | R-202 | 12-11 | self | missions | - | car | M02 jeep | the jeep comes in from behind the auto, not out of a real side road | P2-1077 |
+| R-203 | 12-11 | self | save | - | check | relaunch Continue | Continue does not put the player back at the saved place, so the second run starts from the step's query (cp_auto_stand, 19:30) | P2-1141 |
+| R-204 | 12-11 | self | harness | - | check | saves_harness | 3 save folders from older crashed runs remain; node harness/bin/relaunch.mjs --leftovers --clean removes them | P2-1141 |
 
 ## Closed rows (23)
 
