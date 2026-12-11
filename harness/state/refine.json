@@ -3065,6 +3065,18 @@
       "what": "ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor",
       "from": "P2-968",
       "state": "open"
+    },
+    {
+      "id": "R-242",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "combat.json",
+      "what": "numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check",
+      "from": "P2-1144",
+      "state": "open"
     }
   ],
   "notes": [

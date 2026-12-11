@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 241 (open 206, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 73.
+Rows: 242 (open 207, closed 35). Open by sev: car 28, 10m 56, 3m 29, perf 20, check 74.
 
 ## How to use it
 
@@ -46,6 +46,7 @@ None: no system has 2 open rows of one class.
 - world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
+- combat: 1 (check 1)
 - CP kit: 1 (10m 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
@@ -84,7 +85,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (206)
+## Open rows (207)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -294,6 +295,7 @@ None: no system has 2 open rows of one class.
 | R-239 | 12-11 | self | props | - | 10m | K4 balcony stack | two neighbours can pick the same green paint | P2-968 |
 | R-240 | 12-11 | self | props | - | 3m | single bay __bake_ rows | look-dev single bay rows draw StandardMaterial3D, so curtains stay neutral and both add-ons show at once | P2-968 |
 | R-241 | 12-11 | self | K4 kit | - | check | pieces | ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor | P2-968 |
+| R-242 | 12-11 | self | combat | - | check | combat.json | numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check | P2-1144 |
 
 ## Closed rows (35)
 
