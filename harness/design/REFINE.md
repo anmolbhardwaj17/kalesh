@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 307 (open 269, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 26, check 106.
+Rows: 310 (open 272, closed 38). Open by sev: car 33, 10m 62, 3m 42, perf 28, check 107.
 
 ## How to use it
 
@@ -36,6 +36,7 @@ None: no system has 2 open rows of one class.
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
+- streaming: 4 (perf 3, check 1)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - bake: 3 (check 3)
@@ -89,7 +90,6 @@ None: no system has 2 open rows of one class.
 - skyline marks: 1 (car 1)
 - skyline rim: 1 (car 1)
 - story: 1 (3m 1)
-- streaming: 1 (perf 1)
 - tests: 1 (check 1)
 - traffic_cone: 1 (3m 1)
 - ui: 1 (10m 1)
@@ -103,7 +103,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (269)
+## Open rows (272)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -376,6 +376,9 @@ None: no system has 2 open rows of one class.
 | R-305 | 12-11 | self | film beat map | - | check | Griphop, Lotus | no drop found; Griphop comes back hard at about 42 s and 170 s | P2-493 |
 | R-306 | 12-11 | self | film beat map | - | check | sections | the drop section runs to the next energy change; loud parts are not split by phrase | P2-493 |
 | R-307 | 12-11 | self | film beat map | - | check | tempo | 3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72) | P2-493 |
+| R-308 | 12-11 | self | streaming | - | perf | worker | the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window) | P2-1190 |
+| R-309 | 12-11 | self | streaming | - | perf | boot | first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only) | P2-1190 |
+| R-310 | 12-11 | self | streaming | - | check | stream_teleport CP | the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change | P2-1190 |
 
 ## Closed rows (38)
 

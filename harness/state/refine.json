@@ -3872,6 +3872,42 @@
       "what": "3:4 ambiguous tracks read right only with the sidecar bpm hint (Hitman 100 or 75, Dark Fog 144 or 72)",
       "from": "P2-493",
       "state": "open"
+    },
+    {
+      "id": "R-308",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "streaming",
+      "class": "",
+      "sev": "perf",
+      "where": "worker",
+      "what": "the ground caster build adds about 5 ms per dense tile on the worker; may push the CP teleport closer to its 2 s line (judge in window)",
+      "from": "P2-1190",
+      "state": "open"
+    },
+    {
+      "id": "R-309",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "streaming",
+      "class": "",
+      "sev": "perf",
+      "where": "boot",
+      "what": "first attach on a cold start went from about 99 to 128-187 ms for ground_roads and 11 to 20-90 ms for plot_dress (boot and teleports only)",
+      "from": "P2-1190",
+      "state": "open"
+    },
+    {
+      "id": "R-310",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "streaming",
+      "class": "",
+      "sev": "check",
+      "where": "stream_teleport CP",
+      "what": "the smoke's CP teleport runs 1.95 to 3.5 s at load 7 to 14 (1.4 s alone); load flake in check:merge, also seen on main before this change",
+      "from": "P2-1190",
+      "state": "open"
     }
   ],
   "notes": [
