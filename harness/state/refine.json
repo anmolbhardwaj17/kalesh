@@ -3161,6 +3161,18 @@
       "what": "wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031)",
       "from": "P2-1147",
       "state": "open"
+    },
+    {
+      "id": "R-250",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "traffic",
+      "class": "",
+      "sev": "perf",
+      "where": "frame f:jf4962/63",
+      "what": "runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars)",
+      "from": "P2-1140",
+      "state": "open"
     }
   ],
   "notes": [
