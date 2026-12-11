@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T15:10:34.340Z",
+  "updated": "2026-12-11T15:13:30.426Z",
   "phases": [
     {
       "id": "P0",
@@ -42195,14 +42195,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.381Z",
       "type": "tooling",
       "lane": "reel",
       "order": 10,
-      "started": "2026-12-11T15:05:26.845Z"
+      "started": "2026-12-11T15:05:26.845Z",
+      "done": "2026-12-11T15:13:30.408Z",
+      "summary": "cutroom/ is a self-contained node package: doctor CLI (5 config parts ok; a wrong flag prints usage, exit 2; a broken adapter names its missing method), adapter contract subjects/scout/capture with a validator, 6 schemas (brief, plan, edit, sound, look, delivery) each refusing a bad file with the field named (13 tests), cuts derived from clips. Guard: 0 project words or paths in 30 files. check:merge OK 4d27e89bc.",
+      "commit": "4d27e89bc"
     },
     {
       "id": "P2X-002",

@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 285 (open 247, closed 38). Open by sev: car 32, 10m 62, 3m 41, perf 24, check 88.
+Rows: 286 (open 248, closed 38). Open by sev: car 32, 10m 62, 3m 41, perf 24, check 89.
 
 ## How to use it
 
@@ -55,6 +55,7 @@ None: no system has 2 open rows of one class.
 - characters: 1 (3m 1)
 - content: 1 (check 1)
 - CP kit: 1 (10m 1)
+- cutroom: 1 (check 1)
 - debug: 1 (check 1)
 - economy: 1 (10m 1)
 - far city: 1 (perf 1)
@@ -97,7 +98,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (247)
+## Open rows (248)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -348,6 +349,7 @@ None: no system has 2 open rows of one class.
 | R-283 | 12-11 | self | combat anim | - | 10m | takedowns | stand-in single clips (asset request model_anim_takedown_pairs); the victim stands upright until 2 ticks before contact; reader doubt on close overlap in Bittu's clinch frames 2 to 4 | P2-1160 |
 | R-284 | 12-11 | self | combat anim | - | 10m | bittu combo | reader: the jab combo reads light, stiff upright stance with little weight shift; wants more body into the hook | P2-1160 |
 | R-285 | 12-11 | self | combat anim | - | 3m | dodge left | the right dodge mirrored; no real left dodge clip and no shot read | P2-1160 |
+| R-286 | 12-11 | self | cutroom | - | check | tsconfig.tools.json | the root tsc syntax check does not cover cutroom/*.mjs yet; vitest imports catch syntax errors for now | P2X-001 |
 
 ## Closed rows (38)
 
