@@ -486,9 +486,10 @@ func _go(a: Dictionary, i: int, dt: float) -> void:
 
 
 ## The piece an agent takes after `p`: one its mode may use. In a zone the zone's turn weights (through, unless its
-## data says more); in the ring straight ahead three times as likely as a turn. "" when none is loaded and open to it.
+## data says more); in the ring straight ahead three times as likely as a turn, never into a road's end within the
+## route horizon while another way leads on (P2-1133, traffic_horizon.gd choose). "" when none is loaded and open to it.
 func choose_next(a: Dictionary, p: Dictionary) -> String:
-	return Live.next_of(self, a, p) if opts.has("live") else Turns.next_for(self, a.k, p, str(a.mode))
+	return Live.choose(self, a, p) if opts.has("live") else Turns.next_for(self, a.k, p, str(a.mode))
 
 
 ## An agent with no way on (its tile gone, a dead end, the zone's edge): the ring puts it down elsewhere, a zone takes

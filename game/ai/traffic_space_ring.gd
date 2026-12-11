@@ -312,7 +312,9 @@ static func _extend(t: Node, a: Dictionary, sp: RefCounted, b: Dictionary, need:
 			return true
 		if last.is_empty():
 			return false
-		var nx: String = Live.next_of(t, a, last)
+		# (P2-1133) never into a road's end within the route horizon while another way leads on; with none, the way that
+		# leads on farthest, the body doomed (taken out once out of sight), never held at this piece's end
+		var nx: String = Live.choose(t, a, last)
 		if nx == "" or route.has(nx):
 			return false
 		sp.extend_route(a.id, PackedStringArray([nx]))

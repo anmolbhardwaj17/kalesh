@@ -458,3 +458,93 @@ func test_a_path_is_taken_only_with_its_way_on_built() -> void:
 	t.ok(out[0][0] == "", "(a) with G's table not built the ring does not take the path J (next '%s')" % out[0][0])
 	t.ok(out[0][1] == "J" and out[0][2] == "G", "(b) with G built it takes J, and G after it ('%s', '%s')" % [out[0][1], out[0][2]])
 	t.ok(out[1][2] == "" and out[1][1] == "", "(c) G3 a dead end: nothing after J ('%s'), so the ring does not take J after L0 ('%s')" % [out[1][2], out[1][1]])
+
+
+## (P2-1133, harness/reports/rootcause/P2-1112_queues.md finding 2) The ring never takes a way whose chain ends within
+## its route horizon (traffic_live.gd HORIZON_M): at ITO car 106 took s1863.1:0, whose chain ends five pieces on at
+## s4595.1:0 (no next inside the pilot); next_of looked 4 pieces ahead, so it was let on and stood 50 s at the piece's
+## end in sight, its body blocking the lane beside. A made fork: L0 (40 m) north into A, straight on, a dead end five
+## pieces deep (A1 to A5, 20 m each, A5's next []), or B, a turn whose next is not loaded (a way on). Old ring and space
+## ring, 60 picks each with a seeded rng: never A (today A is the straight way, three times as likely as B).
+func test_a_dead_end_five_pieces_deep_is_never_picked() -> void:
+	var lanes := _dead_end_site(Vector3(-20000.0, 0.0, 20600.0))
+	for sring: bool in [false, true]:
+		var fake := _fake_traffic(lanes, sring)
+		var a := {"mode": "car"}
+		var picks := {}
+		for n in 60:
+			var nx := Live.next_of(fake, a, lanes.piece("L0"))
+			picks[nx] = int(picks.get(nx, 0)) + 1
+		fake.free()
+		print("    dead end five deep (%s): next_of after L0 picked %s" % ["space ring" if sring else "old ring", picks])
+		t.ok(not picks.has("A1") and int(picks.get("B", 0)) == 60, "%s: the way into the dead end (A1) is never picked, B every time (%s)" % ["space ring" if sring else "old ring", picks])
+		# L1's one way on is the dead end: next_of has none, choose takes it (the body drives on to the road's real end,
+		# never stands at L1's end) and marks it doomed; C1 to C11 (220 m) end past the horizon: taken
+		fake = _fake_traffic(lanes, sring)
+		var b := {"mode": "car"}
+		var none := Live.next_of(fake, b, lanes.piece("L1"))
+		var out := Live.choose(fake, b, lanes.piece("L1"))
+		var c := {"mode": "car"}
+		var long := Live.choose(fake, c, lanes.piece("L2"))
+		fake.free()
+		print("    %s: after L1 next_of '%s', choose '%s' doomed %s; after L2 (a dead end 220 m on) '%s' doomed %s" % ["space ring" if sring else "old ring", none, out, b.has("doom"), long, c.has("doom")])
+		t.ok(none == "" and out == "A1" and b.has("doom"), "%s: with only the dead end after L1, next_of is '' and choose drives on into it, doomed ('%s', '%s')" % ["space ring" if sring else "old ring", none, out])
+		t.ok(long == "C1" and not c.has("doom"), "%s: a dead end past the %d m horizon is taken, not doomed ('%s')" % ["space ring" if sring else "old ring", int(Live.Horizon.HORIZON_M), long])
+
+
+## (P2-1133) The stuck rule: a doomed body (every way on ends within the route horizon) is taken out by looked() once
+## out of sight, counted as a road's end; in sight it stays; one not doomed and not stuck stays out of sight too.
+func test_a_doomed_body_is_taken_out_once_out_of_sight() -> void:
+	var gs := GDScript.new()
+	gs.source_code = "extends Node\nvar seen := false\nvar opts := {}\nvar audit := {\"despawned\": {}, \"popOut\": 0}\nfunc _in_sight(_p, _r) -> bool:\n\treturn seen\nfunc _shelve(_a) -> void:\n\tpass\n"
+	gs.reload()
+	var fake: Node = Node.new()
+	fake.set_script(gs)
+	var rows := []
+	for w: Array in [[true, true], [true, false], [false, false]]:
+		fake.set("seen", w[1])
+		var a := {"p": Vector3.ZERO, "wait": 0.0, "vis": true}
+		if bool(w[0]):
+			a["doom"] = true
+		rows.append([w[0], w[1], Live.looked(fake, a, Vector3.ZERO), a.has("dead")])
+	var ends := int((fake.get("audit") as Dictionary).despawned.get("end", 0))
+	fake.free()
+	print("    looked: [doomed, in sight, kept, taken out] %s, taken out at a road's end %d" % [rows, ends])
+	t.ok(bool(rows[0][2]) and not bool(rows[0][3]), "a doomed body in sight is kept")
+	t.ok(not bool(rows[1][2]) and bool(rows[1][3]) and ends == 1, "a doomed body out of sight is taken out (end %d)" % ends)
+	t.ok(bool(rows[2][2]) and not bool(rows[2][3]), "a body not doomed nor stuck is kept out of sight")
+
+
+## The made dead end site at o: L0 north 40 m; A1 to A5 on north, 20 m each, A5 ends (next []); B turns east from L0's
+## end, its next not loaded; L1 into A1 alone; L2 into C1 to C11 (20 m each, C11 ends). All built (cfb) for the space ring.
+func _dead_end_site(o: Vector3) -> RefCounted:
+	var lanes: RefCounted = LanesSys.new()
+	var made: Array[Dictionary] = []
+	var rows := [["L0", Vector3.ZERO, Vector3(0, 0, -40), ["A1", "B"]], ["B", Vector3(0, 0, -40), Vector3(14, 0, -54), ["Bx"]],
+		["A1", Vector3(0, 0, -40), Vector3(0, 0, -60), ["A2"]], ["A2", Vector3(0, 0, -60), Vector3(0, 0, -80), ["A3"]],
+		["A3", Vector3(0, 0, -80), Vector3(0, 0, -100), ["A4"]], ["A4", Vector3(0, 0, -100), Vector3(0, 0, -120), ["A5"]],
+		["A5", Vector3(0, 0, -120), Vector3(0, 0, -140), []], ["L1", Vector3(-10, 0, -30), Vector3(0, 0, -40), ["A1"]],
+		["L2", Vector3(60, 0, 0), Vector3(60, 0, -40), ["C1"]]]
+	for k in 11:
+		rows.append(["C%d" % (k + 1), Vector3(60, 0, -40 - 20 * k), Vector3(60, 0, -60 - 20 * k), [] if k == 10 else ["C%d" % (k + 2)]])
+	for w: Array in rows:
+		var pts := PackedVector3Array([o + (w[1] as Vector3), o + (w[2] as Vector3)])
+		made.append({"id": w[0], "of": "", "kind": "lane", "cls": "service", "layer": 0, "width": 3.5, "next": w[3], "back": [],
+			"modes": LanesSys.ALL_MODES, "private": false, "tile": Vector2i.ZERO, "pts": pts, "length": (w[1] as Vector3).distance_to(w[2]), "cells": LanesSys._cells_of(pts)})
+	lanes.attach({}, {"pieces": made, "on": false})
+	for w: Array in rows:
+		(lanes.piece(str(w[0])) as Dictionary)["cfb"] = true
+	return lanes
+
+
+## A stand-in traffic node with the fields next_of reads (lanes, sring, bodies, a seeded rng).
+func _fake_traffic(lanes: RefCounted, sring: bool) -> Node:
+	var gs := GDScript.new()
+	gs.source_code = "extends Node\nvar lanes: RefCounted\nvar sring := false\nvar bodies := []\nvar rng := RandomNumberGenerator.new()\n"
+	gs.reload()
+	var fake: Node = Node.new()
+	fake.set_script(gs)
+	fake.set("lanes", lanes)
+	fake.set("sring", sring)
+	(fake.get("rng") as RandomNumberGenerator).seed = 1133
+	return fake
