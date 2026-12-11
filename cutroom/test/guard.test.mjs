@@ -9,7 +9,8 @@ import { describe, it, expect } from 'vitest';
 const PKG = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Built from parts so this file does not hold the words it looks for.
 const WORDS = [['ka', 'lesh'], ['har', 'ness/'], ['ga', 'me/'], ['go', 'dot'], ['del', 'hi']].map((p) => p.join(''));
-const SKIP = new Set(['node_modules', '.git']);
+// out/: a project's made files (gitignored), which hold the absolute paths of the machine that made them.
+const SKIP = new Set(['node_modules', '.git', 'out']);
 const SKIP_PATHS = [path.join('skills', 'vendor')];
 const BINARY = /\.(png|jpe?g|webp|gif|mp4|mov|webm|wav|mp3|ogg|flac|ttf|otf|woff2?|cube|zip)$/i;
 

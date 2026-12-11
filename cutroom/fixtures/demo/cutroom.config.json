@@ -1,0 +1,9 @@
+{
+  "about": "The built-in demo project: six generated clips through the footage adapter, no engine. Make its media with: node bin/cutroom.mjs demo",
+  "adapter": "footage",
+  "adapter_options": { "clips": "./clips", "sidecar": "./footage.json", "handles": 12, "thumbs": 6 },
+  "style": "./style",
+  "pieces": "./pieces",
+  "output": "./out",
+  "rules": ["./rules/house.md"]
+}
