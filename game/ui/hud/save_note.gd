@@ -20,7 +20,7 @@ var text := ""
 var _panel: PanelContainer
 var _title: Label
 var _sub: Label
-var _k := -1.0
+var _k := ""
 
 
 ## A pure helper: the second line for a write kind and reason.
@@ -82,8 +82,8 @@ func _process(delta: float) -> void:
 func _layout() -> void:
 	var vs := get_viewport().get_visible_rect().size
 	var k := maxf(0.6, vs.y / 1080.0)
-	if _k != k:
-		_k = k
+	if _k != Style.edge_key(k):
+		_k = Style.edge_key(k)
 		Style.apply(_title, "label", k)
 		Style.apply(_sub, "title", k)
 	var size := _panel.get_combined_minimum_size()

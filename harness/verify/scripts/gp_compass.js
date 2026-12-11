@@ -46,7 +46,7 @@ function lookCheck(label, v) {
   const lk = v.look || {};
   looks.push({ label, panels: v.panels, letterAlpha: lk.letterAlpha, discs: (lk.discs || []).length, labels: lk.labels });
   if (v.panels !== 0) problems.push(`${label}: the compass reports ${v.panels} background panels`);
-  if (!(lk.letterAlpha >= 0.5 && lk.letterAlpha <= 0.65)) problems.push(`${label}: letters at ${lk.letterAlpha} white (want 0.5 to 0.65)`);
+  if (!(lk.letterAlpha >= 0.5 && lk.letterAlpha <= 0.8)) problems.push(`${label}: letters at ${lk.letterAlpha} white (want 0.5 to 0.8; P2-1142 R-194)`);
   for (const d of lk.discs || []) if (!d.loaded) problems.push(`${label}: the ${d.kind} disc's icon ${d.icon} did not load`);
   if ((lk.discs || []).length !== v.markers.length) problems.push(`${label}: ${v.markers.length} markers but ${(lk.discs || []).length} discs drawn`);
 }

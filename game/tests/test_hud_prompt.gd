@@ -111,10 +111,8 @@ func test_at_most_two_verbs() -> void:
 	t.ok(Prompt.with_demo({"dots": [], "prompt": {}}).prompt.is_empty(), "the demo rows never make a prompt on their own")
 	Prompt.demo_verbs = []
 	t.ok(Prompt.with_demo(picked) == picked, "an empty demo list leaves the prompt as it is")
-	var keep := 1.0
-	for layer: Array in Prompt.WORDS_SHADOW:
-		keep *= 1.0 - float(layer[1])
-	t.ok(1.0 - keep >= 0.75, "the words' shadow is %.2f black at the glyph edge (0.75 or more, stronger than the kit's)" % (1.0 - keep))
+	var ws := Prompt.words_settings(1.0, Prompt.WORDS_PX)
+	t.ok(ws.stacked_shadow_count == Style.edge().size(), "the words take the kit's one edge (%d layers)" % ws.stacked_shadow_count)
 	Prompt.fill_rows(rows, [three[0]], "Chacha", 1.0)
 	shown = rows.get_children().filter(func(c: Node) -> bool: return (c as Control).visible).size()
 	t.ok(shown == 1, "one verb draws one row")

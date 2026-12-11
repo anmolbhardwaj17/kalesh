@@ -15,9 +15,10 @@
 ## All values are ours (the reference found none published).
 extends RefCounted
 
-## The look (P2-1121): the cardinal letters' white alpha (the spec asks 50 to 65 percent), the px at 1080p over which a
-## letter fades out as a marker disc nears it, and the dark of a glyph inside a white disc.
-const LETTER_ALPHA := 0.6
+## The look (P2-1121): the cardinal letters' white alpha (the spec asked 50 to 65 percent; 78 since P2-1142, R-194: the
+## letters were barely legible at 10 m and read 3.4 on the soft day edge over a pale yellow roof), the px at 1080p over
+## which a letter fades out as a marker disc nears it, and the dark of a glyph inside a white disc.
+const LETTER_ALPHA := 0.78
 const LETTER_FADE_PX := 6.0
 const GLYPH := Color("#15171C")
 const Style := preload("res://ui/hud/hud_style.gd")
@@ -191,10 +192,9 @@ static func letter_colour(base: Color, tint: Color, alpha: float) -> Color:
 	return c
 
 
-## The stacked dark halo of a compass text at a day amount (Style.day_amount; 1 by day): the distance always takes the
-## kit's caption halo (it holds white text on a bright sky, reader 2026-12-11); the faint letters take it by day (over
-## half day) and the kit's softer SHADOW_LAYERS at night. The letters' own alpha stays LETTER_ALPHA either way.
-static func halo(role: String, day: float) -> Array:
-	if role == "dist" or day > 0.5:
-		return Style.CAPTION_HALO
-	return Style.SHADOW_LAYERS
+## The stacked dark halo of a compass part (letter, dist or disc) at a day amount (Style.day_amount; 1 by day): the
+## look kit's one edge at that day amount for every part (P2-1142: the night letters on the older softer shadow read
+## 2.5 over a lamp lit street, the discs' own small shadow 1.3 over a pale yellow roof). The letters' own alpha stays
+## LETTER_ALPHA.
+static func halo(_role: String, day: float) -> Array:
+	return Style.halo_at(day)
