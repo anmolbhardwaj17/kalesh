@@ -2944,6 +2944,42 @@
       "what": "the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction",
       "from": "P2-1155",
       "state": "open"
+    },
+    {
+      "id": "R-234",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "gps",
+      "class": "",
+      "sev": "10m",
+      "where": "chase camera",
+      "what": "the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way",
+      "from": "P2-1149",
+      "state": "open"
+    },
+    {
+      "id": "R-235",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "world/lanes",
+      "class": "",
+      "sev": "check",
+      "where": "cp_auto_stand",
+      "what": "GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal)",
+      "from": "P2-1149",
+      "state": "open"
+    },
+    {
+      "id": "R-236",
+      "date": "2026-12-11",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "PSG0 seated",
+      "what": "the goal line still says Pick up one beat after boarding",
+      "from": "P2-1149",
+      "state": "open"
     }
   ],
   "notes": [

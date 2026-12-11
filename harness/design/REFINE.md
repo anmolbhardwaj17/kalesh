@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 233 (open 203, closed 30). Open by sev: car 29, 10m 55, 3m 28, perf 20, check 71.
+Rows: 236 (open 206, closed 30). Open by sev: car 29, 10m 57, 3m 28, perf 20, check 72.
 
 ## How to use it
 
@@ -19,20 +19,20 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 40 (10m 25, 3m 7, check 8)
+- hud: 41 (10m 26, 3m 7, check 8)
 - traffic: 40 (car 5, 10m 2, 3m 1, perf 8, check 24)
 - missions: 15 (car 2, 10m 6, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - harness: 6 (check 6)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - passengers: 5 (10m 2, 3m 2, check 1)
+- gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
 - save: 4 (car 1, check 3)
 - verify: 4 (perf 1, check 3)
 - wall_railing: 4 (10m 1, 3m 3)
 - backdrop band: 3 (car 2, perf 1)
 - boot: 3 (perf 2, check 1)
-- gps: 3 (car 2, perf 1)
 - people ring: 3 (10m 2, perf 1)
 - bake: 2 (check 2)
 - cc_median_fence: 2 (10m 1, 3m 1)
@@ -42,6 +42,7 @@ None: no system has 2 open rows of one class.
 - road_bollard: 2 (10m 1, check 1)
 - traffic ring: 2 (car 1, perf 1)
 - vehicles: 2 (car 1, check 1)
+- world/lanes: 2 (car 1, check 1)
 - audio requests: 1 (check 1)
 - cards: 1 (car 1)
 - CP kit: 1 (10m 1)
@@ -78,11 +79,10 @@ None: no system has 2 open rows of one class.
 - wires (Blender): 1 (10m 1)
 - world lanes: 1 (car 1)
 - world/ai: 1 (check 1)
-- world/lanes: 1 (car 1)
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (203)
+## Open rows (206)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -289,6 +289,9 @@ None: no system has 2 open rows of one class.
 | R-231 | 12-11 | self | missions/chaser | - | perf | flee | route plus reach walk spikes to 25 ms every 4 s at load 10; p95 frame 17 to 20 ms on gp_flee_lost | P2-1143 |
 | R-232 | 12-11 | self | traffic | - | check | space ring a.hold_u and hold_at (traffic_space_ring.gd) | route metres kept on the ring record (a.hold_u, hold_at) go stale after Space.release restarts a body's route metres; read them with based like traffic_shift.gd x_of, with a made test | P2-1155 |
 | R-233 | 12-11 | self | verify | - | check | traffic_ring_frame_space shot b | the frame scenario's shot b camera sits inside a vehicle shell, so the shot shows the inside of a body, not the junction | P2-1155 |
+| R-234 | 12-11 | self | gps | - | 10m | chase camera | the first chevrons past the auto are 2 to 5 px tall at the roof line; the marker and pin carry the way | P2-1149 |
+| R-235 | 12-11 | self | world/lanes | - | check | cp_auto_stand | GPS reach from s4032.3:1 ends after 39 pieces, so M02 gets an interim 7.5 m route with no ribbon (M02_goal) | P2-1149 |
+| R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 |
 
 ## Closed rows (30)
 
