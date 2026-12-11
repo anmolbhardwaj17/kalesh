@@ -214,3 +214,45 @@ hud_set_sub_normal,Normal
 hud_set_sub_large,Large
 hud_set_sub_larger,Larger
 hud_set_keys,Up Down pick a row   Left Right change it   or click   Esc or P back
+mission_m03,Barricade at ITO
+mission_m04,Chandni Chowk pickup
+goal_m03_stop,Stop the stolen car
+goal_m03_catch,Catch up with the stolen car
+goal_m03_barricade,Call a barricade at the next junction
+goal_m03_standoff,Take cover and deal with the suspect
+goal_m03_foot,Chase him on foot into the Kotla ruins
+goal_m03_arrest,Take him down and hold the arrest
+goal_m03_clue,Check the car for clues
+fail_m03_away,He got away
+fail_m03_civilian,A civilian was killed
+fail_m03_wrecked,The patrol car is wrecked
+fail_m03_left,You left the area
+hook_m03,A slip in the car. An auto number and a name in Chandni Chowk.
+goal_m04_package,Collect the package
+goal_m04_shop,Go to the contact's shop
+goal_m04_fight,Deal with the rival crew
+goal_m04_wanted,Get to the scooter
+goal_m04_escape,Lose the police
+goal_m04_route_gali,Escape through the galis
+goal_m04_route_main,Escape on the main road
+fail_m04_beaten,You were beaten
+fail_m04_busted,The police got you
+fail_m04_left,You left the area
+hook_m04,The courier is dead. The bag is missing. One lead: an auto number.
+route_m04_gali,Gali route
+route_m04_main,Main road
+prompt_takedown,Takedown
+prompt_arrest,Arrest
+prompt_call_barricade,Call barricade
+prompt_pick_up_verb,Pick up
+zone_not_here,Not here
+card_busted,Busted
+card_busted_sub,The police have you. Back to the station.
+card_wasted,Wasted
+card_wasted_sub,You went down. Back to the hospital.
+wanted_chip_seen,SEEN
+wanted_chip_searching,SEARCHING
+who_control,Control room
+who_khanna,ACP Khanna
+who_client,Client
+who_shopkeeper,Shopkeeper
