@@ -1,9 +1,11 @@
 ## The data check of the combat rules (P2-1144, split out of game/combat/combat_core.gd by P2-1145 to keep the core under
-## the 600 line limit): validate(rules) names every rule game/data/combat.json breaks by its path. Pure, static.
+## the 600 line limit): validate(rules) names every rule game/data/combat.json breaks by its path, validate_brain(rules)
+## the rules of its "brain" section (P2-1146). Pure, static.
 extends RefCounted
 
 const Protect := preload("res://combat/combat_protect.gd")
 const ZONES := ["head", "torso", "limbs"]
+const ROLES := ["thug", "cop", "civilian"]
 
 
 ## Every rule the data breaks, named by its path; empty when the rules are sound.
@@ -69,6 +71,62 @@ static func validate(rules: Dictionary) -> Array[String]:
 	for item: String in thrown:
 		_num(errs, thrown[item], "damage", 0.0, "thrown.%s.damage" % item)
 		_num(errs, thrown[item], "stunS", 0.0, "thrown.%s.stunS" % item)
+	return errs
+
+
+## Every rule combat.json "brain" breaks (P2-1146, game/combat/fighter_brain.gd), named by its path.
+static func validate_brain(rules: Dictionary) -> Array[String]:
+	var errs: Array[String] = []
+	var b: Dictionary = rules.get("brain", {})
+	if b.is_empty():
+		errs.append("brain: missing")
+		return errs
+	if int(b.get("tokens", 0)) < 1:
+		errs.append("brain.tokens: under 1")
+	for key: String in ["tokenRestS", "sightM", "hearM", "panicM", "spaceM", "breakShare", "surrenderChance"]:
+		if not (b.get(key) is float or b.get(key) is int) or float(b.get(key)) < 0.0:
+			errs.append("brain.%s: missing" % key)
+	for key: String in ["breakShare", "surrenderChance"]:
+		if float(b.get(key, 0.0)) > 1.0:
+			errs.append("brain.%s: above 1" % key)
+	var me: Dictionary = b.get("melee", {})
+	var p: Dictionary = b.get("pistol", {})
+	var c: Dictionary = b.get("civilian", {})
+	var pairs_ok := true
+	for pair: Array in [["brain.reactS", b.get("reactS")], ["brain.melee.presses", me.get("presses")],
+			["brain.pistol.keepM", p.get("keepM")], ["brain.pistol.comfortM", p.get("comfortM")],
+			["brain.pistol.burst", p.get("burst")], ["brain.civilian.fleeS", c.get("fleeS")],
+			["brain.civilian.cowerS", c.get("cowerS")]]:
+		var v: Variant = pair[1]
+		if not (v is Array and (v as Array).size() == 2 and float(v[0]) >= 0.0 and float(v[0]) <= float(v[1])):
+			errs.append(String(pair[0]) + ": not a [lo, hi] pair")
+			pairs_ok = false
+	if pairs_ok:
+		var keep: Array = p.keepM
+		var comfort: Array = p.comfortM
+		if float(comfort[0]) < float(keep[0]) or float(comfort[1]) > float(keep[1]):
+			errs.append("brain.pistol.comfortM: outside keepM")
+		if float(keep[1]) > float((rules.get("pistol", {}) as Dictionary).get("rangeM", 0.0)):
+			errs.append("brain.pistol.keepM: beyond pistol.rangeM")
+		if float(me.get("reachM", 0.0)) < float(me.get("attackRangeM", 0.0)):
+			errs.append("brain.melee.reachM: under attackRangeM")
+	var h: Dictionary = p.get("hit", {})
+	for key: String in ["near", "far"]:
+		var v := float(h.get(key, -1.0))
+		if v < 0.0 or v > 1.0:
+			errs.append("brain.pistol.hit.%s: 0 to 1" % key)
+	var kinds: Dictionary = b.get("kinds", {})
+	for k: String in ["melee_thug", "pistol_thug", "foot_cop", "police_driver", "civilian"]:
+		if not kinds.has(k):
+			errs.append("brain.kinds: needs " + k)
+	for k: String in kinds:
+		var row: Dictionary = kinds[k]
+		if not (rules.get("kinds", {}) as Dictionary).has(String(row.get("core", ""))):
+			errs.append("brain.kinds.%s.core: not a combat kind" % k)
+		if not String(row.get("role", "")) in ROLES:
+			errs.append("brain.kinds.%s.role: not one of %s" % [k, ROLES])
+		if row.has("melee") and not (rules.get("melee", {}) as Dictionary).has(String(row.melee)):
+			errs.append("brain.kinds.%s.melee: not a melee weapon" % k)
 	return errs
 
 
