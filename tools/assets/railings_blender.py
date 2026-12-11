@@ -64,26 +64,32 @@ PB = _load("poles_blender")
 BB = _load("barriers_blender")
 
 SLOTS = {
-    "wall_railing": ["metal_galvanised"],
+    "wall_railing": ["metal_galvanised", "concrete_precast"],
     "cc_median_fence": ["metal_painted", "plot_fence"],
 }
 # the collision centre (glTF box from railings_model.mjs) and the front marker, in Blender space
-COLLISION = {"wall_railing": (0.0, 0.0, 0.525), "cc_median_fence": (0.0, 0.0, 0.5)}
+COLLISION = {"wall_railing": (0.0, 0.0, 0.685), "cc_median_fence": (0.0, 0.0, 0.5)}
 FRONT = {"wall_railing": (0.0, 0.1, 0.5), "cc_median_fence": (0.0, 0.1, 0.5)}
 
 # ------------------------------------------------------------------------------------------------ kerb guard railing
 
 BAY = 2.4
 X0 = -BAY * 0.5
-POST_R = 0.0254
-TOP_R = 0.021
-RAIL_R = 0.019
-BAR_R = 0.008
+# (reader round 2, 2026-12-11) the photo add_05's rail stands on the kerb's raised concrete plinth, which is what
+# makes it read at 10 m; the rail's posts, rails and bars sit on its top (PLINTH_H), and the steel is the photo's
+# stout pipe: 60 mm posts, 50 mm top rail, 44 mm rails, 22 mm bars (the 16 mm bars broke into dashes at 10 m)
+PLINTH_H = 0.35
+PLINTH_W = 0.24
+PLINTH_CUTS = 4
+POST_R = 0.03
+TOP_R = 0.025
+RAIL_R = 0.022
+BAR_R = 0.011
 TOP_Z = 0.96
 MID_Z = 0.8
 BOT_Z = 0.15
 POST_TOP = 1.0
-CUP = [(0.044, 0.0), (0.042, 0.006), (0.034, 0.022), (POST_R + 0.002, 0.034), (POST_R, 0.036)]
+CUP = [(0.046, 0.0), (0.045, 0.006), (0.038, 0.022), (POST_R + 0.002, 0.034), (POST_R, 0.036)]
 BAR_STEP = 0.12
 BARS = 19
 # (P2-867) the steel's paint is the slot's tone (wall_railing.gd OPTS metal_galvanised: brushed SS 304 as the Welcome
@@ -101,8 +107,22 @@ def rail_run(z, n):
     return BB.split_run((X0, 0.0, z), (X0 + BAY, 0.0, z), n)
 
 
+def plinth_low(m):
+    """The kerb's cast concrete plinth under the rail, in runs a quarter bay long (the unwrap packs them; ISLAND_MAX_M),
+    its ends closed (the run's last bay shows no open box)."""
+    m.use("concrete_precast")
+    hw = PLINTH_W * 0.5
+    for k in range(PLINTH_CUTS):
+        xa = X0 + BAY * k / PLINTH_CUTS
+        xb = X0 + BAY * (k + 1) / PLINTH_CUTS
+        skip = ["-z"] + (["-x"] if k else []) + (["+x"] if k < PLINTH_CUTS - 1 else [])
+        m.box((xa, -hw, 0.0), (xb, hw, PLINTH_H), skip=tuple(skip))
+
+
 def railing_low(m, lod):
+    plinth_low(m)
     m.use("metal_galvanised", STEEL)
+    m.push(m.M.Translation(m.V((0.0, 0.0, PLINTH_H))))
     # the post at the bay's start (the next bay's post closes this one's rails)
     # (LOD1 and LOD2 keep 6 sides and cut runs: a 4 sided tube unwraps into faces that span the atlas, P2-835)
     ps = [8, 6, 6][lod]
@@ -134,6 +154,7 @@ def railing_low(m, lod):
             x = bar_x(k)
             m.face([(x + w, d, BOT_Z), (x - w, d, BOT_Z), (x - w, d, MID_Z), (x + w, d, MID_Z)])
             m.face([(x - w, -d, BOT_Z), (x + w, -d, BOT_Z), (x + w, -d, MID_Z), (x - w, -d, MID_Z)])
+    m.pop()
 
 
 def _rail_disp(z0, r):
@@ -159,10 +180,17 @@ def railing_high(bpy, Matrix, Vector):
     slots = SLOTS["wall_railing"]
     parts = []
 
-    def part(name, width, build, segments=3, angle=30.0):
+    def part(name, width, build, segments=3, angle=30.0, lift=PLINTH_H):
         m = BB.Mesh(Matrix, Vector, slots)
+        m.push(Matrix.Translation(Vector((0.0, 0.0, lift))))
         build(m)
         parts.append(LB._bevelled(bpy, m, name, width, segments, angle))
+
+    def plinth(m):
+        # cast in one piece: its arrises rounded 12 mm (the bevel), ends closed
+        m.use("concrete_precast")
+        m.box((X0, -PLINTH_W * 0.5, 0.0), (X0 + BAY, PLINTH_W * 0.5, PLINTH_H), skip=("-z",))
+    part("plinth", 0.012, plinth, lift=0.0)
 
     def post(m):
         m.use("metal_galvanised")
@@ -224,6 +252,11 @@ GREEN = "#1e8a5e"
 NET = GREEN
 LIFT = 0.004
 TIES = (0.12, 0.5, 0.86)
+# (reader round 2, 2026-12-11) the photo's frame: a post every 0.75 m (the bay's start and its middle; the next bay's
+# start closes it) and a foot rail on the ground from post to post, a 30 mm pipe, so the mesh stands on something
+POSTS_X = (FX0, 0.0)
+FOOT_R = 0.015
+FOOT_CUTS = 3
 # (P2-867) dents in the post where a hose cart and a scooter's footrest met it [angle, z, size, depth]
 POST_DENTS = [(1.2, 0.32, 0.03, 0.0012), (2.6, 0.62, 0.025, 0.0009)]
 
@@ -263,12 +296,15 @@ def net_cells(m, cols):
 def fence_low(m, lod):
     m.use("metal_painted", GREEN)
     ps = [8, 6, 4][lod]
-    m.push(m.M.Translation(m.V((FX0, 0.0, 0.0))))
-    if lod == 0:
-        m.lathe([(0.024, 0.0), (FPOST_R, 0.03), (FPOST_R, 0.5), (FPOST_R, 0.985), (0.012, 1.0), (0.0, 1.004)], ps)
-    else:
-        m.lathe([(FPOST_R, 0.0), (FPOST_R, 1.0), (0.0, 1.0)], ps)
-    m.pop()
+    for px in POSTS_X:
+        m.push(m.M.Translation(m.V((px, 0.0, 0.0))))
+        if lod == 0:
+            m.lathe([(0.024, 0.0), (FPOST_R, 0.03), (FPOST_R, 0.5), (FPOST_R, 0.985), (0.012, 1.0), (0.0, 1.004)], ps)
+        else:
+            m.lathe([(FPOST_R, 0.0), (FPOST_R, 1.0), (0.0, 1.0)], ps)
+        m.pop()
+    # the foot rail, from this bay's post into the next one's, cut into runs (the unwrap packs them)
+    m.tube(BB.split_run((FX0, 0.0, FOOT_R), (FX0 + FBAY, 0.0, FOOT_R), FOOT_CUTS if lod < 2 else 1), FOOT_R, 6, end_cap=lod == 0)
     m.use("plot_fence", NET)
     net_cells(m, [6, 3, 1][lod])
     if lod == 0:
@@ -291,15 +327,30 @@ def fence_high(bpy, Matrix, Vector):
 
     def post(m):
         m.use("metal_painted")
-        m.push(Matrix.Translation(Vector((FX0, 0.0, 0.0))))
-        prof = [(0.024, -0.002), (0.0235, 0.012), (FPOST_R, 0.03), (FPOST_R, 0.985), (0.0205, 0.988), (0.0, 0.988)]
-        BB.lathe_high(m, BB.resample(prof, 0.003), 96, lambda t, z, r: (BB.fin(t, -2.0, r, 0.001, 0.0003) * (0.03 < z < 0.98)
-                                                                         + BB.bowl(t, z, FPOST_R, POST_DENTS) * (0.035 < z < 0.97)))
-        # the welded cap: a disc over the pipe's end with its bead
-        m.lathe([(0.0, 0.988), (0.0225, 0.988), (0.0235, 0.992), (0.0215, 1.0), (0.012, 1.003), (0.0, 1.004)], 64)
-        m.pop()
-        BB._bead_ring(m, Matrix.Translation(Vector((FX0, 0.0, 0.988))), Matrix.Identity(4), FPOST_R, 0.005)
+        for i, px in enumerate(POSTS_X):
+            m.push(Matrix.Translation(Vector((px, 0.0, 0.0))))
+            prof = [(0.024, -0.002), (0.0235, 0.012), (FPOST_R, 0.03), (FPOST_R, 0.985), (0.0205, 0.988), (0.0, 0.988)]
+            dents = POST_DENTS if i == 0 else [(a + 1.9, z * 0.8 + 0.1, sz, dp) for a, z, sz, dp in POST_DENTS]
+            BB.lathe_high(m, BB.resample(prof, 0.003), 96, lambda t, z, r, d=dents: (BB.fin(t, -2.0, r, 0.001, 0.0003) * (0.03 < z < 0.98)
+                                                                                    + BB.bowl(t, z, FPOST_R, d) * (0.035 < z < 0.97)))
+            # the welded cap: a disc over the pipe's end with its bead
+            m.lathe([(0.0, 0.988), (0.0225, 0.988), (0.0235, 0.992), (0.0215, 1.0), (0.012, 1.003), (0.0, 1.004)], 64)
+            m.pop()
+            BB._bead_ring(m, Matrix.Translation(Vector((px, 0.0, 0.988))), Matrix.Identity(4), FPOST_R, 0.005)
+            # the foot rail welded to the post's side
+            if i:
+                BB._bead_ring(m, Matrix.Translation(Vector((px, 0.0, FOOT_R))), Matrix.Rotation(math.pi / 2, 4, "Y"), FOOT_R, 0.006)
     part("post", 0.0, post)
+
+    def foot(m):
+        # the foot rail: a 30 mm pipe on the ground from post to post, its ERW seam on top, a scuff flat where feet
+        # and the gardener's barrow meet it
+        m.use("metal_painted")
+        m.push(Matrix.Translation(Vector((FX0, 0.0, FOOT_R))) @ Matrix.Rotation(math.pi / 2, 4, "Y") @ Matrix.Rotation(math.pi / 2, 4, "Z"))
+        BB.lathe_high(m, BB.resample([(FOOT_R, 0.0), (FOOT_R, FBAY)], 0.004), 40,
+                      lambda t, z, r: BB.fin(t, math.pi / 2, r, 0.001, 0.0003) - 0.0008 * BB.smoothstep(0.08, 0.0, abs(z - 1.05)) * (math.cos(t) > 0.3))
+        m.pop()
+    part("foot", 0.0, foot)
 
     def wires(m):
         # each tension wire two 1.6 mm strands twisted on a 25 mm pitch, wound twice round the post at its start

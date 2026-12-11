@@ -23,7 +23,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const RAILING_KINDS = ['wall_railing', 'cc_median_fence'];
 export const RAILING_SCRIPT = path.join(HERE, 'railings_blender.py');
 /** wall_railing's collision box (glTF space): the 2.4 m bay, the rail to its post's cap, a hand's depth either side. */
-export const RAIL_BOX = { size: [2.4, 1.05, 0.08], centre: [0, 0.525, 0] };
+export const RAIL_BOX = { size: [2.4, 1.37, 0.24], centre: [0, 0.685, 0] };
 const USAGE = `usage: node tools/assets/railings_model.mjs <${RAILING_KINDS.join('|')}> [--low-only] [blender_bake.mjs flags]`;
 
 /** Sizes a kind's box collider (its one box shape and the shape node's place). Pure on the glTF JSON; false when none. */

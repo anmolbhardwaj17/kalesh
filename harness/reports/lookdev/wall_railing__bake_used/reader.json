@@ -12,27 +12,27 @@
  "minutes": 6,
  "rows": [
   {
-   "differs": "Colour: new rail is pale cream-grey steel, flat and slightly washed out. The photo has darker brushed-steel with a grey sheen and a yellow tactile strip. Reads pale against the paving at 10 m.",
-   "notice": 10
-  },
-  {
-   "differs": "Form and proportion: new rail is a low, light frame with a top rail, mid rail and thin pickets, matching the photo type. It is shorter and thinner than the photo, where posts are stout and a tall angled end post stands out.",
+   "differs": "Colour: new rail is a pale grey-tan steel, matte and a bit washed out. The photo rail is a darker grey brushed steel. It reads light against the paving at 10 m but still shows as a rail.",
    "notice": 3
   },
   {
-   "differs": "Grounding: new rail stands straight on the paving with no concrete kerb plinth under it. The photo rail sits on a raised kerb and the old kind has a red plinth. At 10 m it looks like a thin line on the floor.",
-   "notice": 10
-  },
-  {
-   "differs": "Wear: no visible rust, dirt, scuffs or dust at the base. Looks clean and new next to a dusty street photo. Open shade and 22:00 rows go very faint.",
+   "differs": "Grounding: the concrete kerb plinth is now present and sits on the paving. It is a plain light block with little wear. The photo plinth is raised and darker, with a yellow tactile strip beside it (missing).",
    "notice": 3
   },
   {
-   "differs": "Visibility at 10 m: in shade and dusk the new rail nearly vanishes, much weaker than the old kind.",
-   "notice": 10
+   "differs": "Form: top rail, mid rail and fine pickets read as the photo type. Pickets are thinner and more evenly spaced than the photo, and the tall angled end post is missing.",
+   "notice": 3
   },
   {
-   "differs": "No speckle, dither, checker or moire seen in any light at 3 m or 10 m.",
+   "differs": "Wear: clean, no rust, dirt or scuffs; the plinth is uniform. The photo is dusty and stained.",
+   "notice": 3
+  },
+  {
+   "differs": "Visibility at 10 m: in open shade and at 22:00 the rail is faint and thin but the plinth still gives a readable low shape. Weaker than the old red kind, which is arguably too loud.",
+   "notice": 3
+  },
+  {
+   "differs": "No speckle, dither, checker or moire in any light at 3 m or 10 m.",
    "notice": 0
   }
  ]

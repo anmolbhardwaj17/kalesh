@@ -14,8 +14,8 @@ const BAY_M := 1.5
 const LOD_M := [20.0, 55.0, 120.0]
 const SHADOW := [true, false, false]
 ## (P2-867, reader round 1) the mesh's wires drawn thicker (the owner photo's plastic coated mesh) and a far panel keeps
-## 45 percent of its area covered (wires widened by coverage, no dither), so it reads at 10 m (fence.gdshader wire_w, cover_keep).
-const OPTS := {"metal_painted": {"wear": 0.95, "contact": 1, "tone2": Color("#5a3a26"), "age": [5.0, 0.22, 0.6, 0.75]}, "plot_fence": {"kind": 3, "panel_h": 0.9, "wire_w": 0.09, "cover_keep": 0.45}}
+## 55 percent of its area covered (wires widened by coverage, no dither), so it reads at 10 m (fence.gdshader wire_w, cover_keep).
+const OPTS := {"metal_painted": {"wear": 0.95, "contact": 1, "tone2": Color("#5a3a26"), "age": [5.0, 0.22, 0.6, 0.75]}, "plot_fence": {"kind": 3, "panel_h": 0.9, "wire_w": 0.09, "cover_keep": 0.55}}
 ## How the test street and the city lay it: round a planted bed (a stadium `size` metres over its sandstone kerb, the
 ## fence `inset` metres inside the kerb's outer edge), the bed planted with `plant` at `per_m2`.
 const RUN := {"shape": "stadium", "size": [4.4, 2.2], "inset": 0.3, "kerb": [0.24, 0.18], "plant": "veg_median_shrub", "per_m2": 2.4}

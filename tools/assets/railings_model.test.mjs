@@ -72,13 +72,13 @@ describe('railings_model (P2-867)', () => {
   it('sizes the railing box to the kerb rail (the code plinth railing box is 1.65 m tall and 0.36 m deep)', () => {
     const json = { extensions: { OMI_physics_shape: { shapes: [{ type: 'box', box: { size: [2.4, 1.65, 0.36] } }] } }, nodes: [{ name: 'wall_railing_shape', translation: [0, 0.825, 0] }] };
     expect(sizeBox(json, 'wall_railing', RAIL_BOX)).toBe(true);
-    expect(json.extensions.OMI_physics_shape.shapes[0].box.size).toEqual([2.4, 1.05, 0.08]);
-    expect(json.nodes[0].translation).toEqual([0, 0.525, 0]);
+    expect(json.extensions.OMI_physics_shape.shapes[0].box.size).toEqual([2.4, 1.37, 0.24]);
+    expect(json.nodes[0].translation).toEqual([0, 0.685, 0]);
     expect(sizeBox({ nodes: [] }, 'wall_railing', RAIL_BOX)).toBe(false);
   });
 
   it('gives each kind its cage, curvature reach and wear table, every slot of its model with a bare colour', () => {
-    const slots = { wall_railing: ['metal_galvanised'], cc_median_fence: ['metal_painted', 'plot_fence'] };
+    const slots = { wall_railing: ['metal_galvanised', 'concrete_precast'], cc_median_fence: ['metal_painted', 'plot_fence'] };
     for (const k of RAILING_KINDS) {
       expect(WEAR_CURV_M[k]).toBeGreaterThan(0);
       expect(CAGE_M[k][0]).toBeLessThan(0.01);
@@ -119,9 +119,21 @@ describe('railings_model (P2-867)', () => {
         expect(shapes[0].type).toBe('box');
         if (kind === 'wall_railing') {
           expect(shapes[0].box.size).toEqual(RAIL_BOX.size);
-          expect(Math.max(...acc.map((a) => a.max[1]))).toBeLessThan(1.1);
+          // the rail on its kerb plinth (reader round 2): the plinth's top at 0.35 m, the post's dome under the box's top
+          const top = Math.max(...acc.map((a) => a.max[1]));
+          expect(top).toBeGreaterThan(1.3);
+          expect(top).toBeLessThanOrEqual(RAIL_BOX.size[1] + 1e-3);
+          const plinth = lod0.primitives.find((p) => g.materials[p.material].name === 'concrete_precast');
+          expect(g.accessors[plinth.attributes.POSITION].max[1]).toBeCloseTo(0.35, 3);
+          expect(g.accessors[plinth.attributes.POSITION].min[1]).toBeCloseTo(0, 3);
         } else {
           // the net's quads carry the code kind's UV: metres from the post along, 0 to 1 up the 0.9 m panel
+          // (reader round 2) the frame: a post at the bay's start and one mid bay, the foot rail on the ground
+          const paint = lod0.primitives.find((p) => g.materials[p.material].name === 'metal_painted');
+          const pp = vec3s(g, bin, paint.attributes.POSITION);
+          expect(pp.some(([x, y]) => Math.abs(x) < 0.03 && y > 0.95)).toBe(true);
+          expect(pp.some(([x, y]) => x < -0.72 && y > 0.95)).toBe(true);
+          expect(pp.filter(([, y]) => y < 0.001).length).toBeGreaterThan(8);
           const net = lod0.primitives.find((p) => g.materials[p.material].name === 'plot_fence');
           const uv = vec2s(g, bin, net.attributes.TEXCOORD_0);
           expect(Math.min(...uv.map((u) => u[0]))).toBeCloseTo(0.025, 2);
