@@ -3838,3 +3838,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 08:55 refine R-225 added from P2-867 [check] placement: 0.35 m taller with its plinth: road set placement must not lay a code kerb plinth under it; plot edge railings share the id and need splitting before the baked swap
 - 2026-12-11 08:55 refine R-226 added from P2-867 [3m] cc_median_fence: blended mesh casts no visible sun shadow; colour a little bright and clean, no dirt
 - 2026-12-11 08:55 refine R-227 added from P2-867 [10m] cc_median_fence: old code fence now also draws with the screen shader at 0.55 cover
+- 2026-12-11 08:55 [P2-968] start (attempt 1): Family kit K4 government flats, pieces 1: flat window and balcony bay (the most repeated piece)
