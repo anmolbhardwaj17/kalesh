@@ -3882,3 +3882,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 12:14 refine R-243 added from P2-1145 [check] world registry: Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones
 - 2026-12-11 12:14 refine R-244 added from P2-1145 [check] combat: the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road
 - 2026-12-11 12:14 refine R-245 added from P2-1145 [check] content: no line rows or voice ids exist for the cue yet
+- 2026-12-11 12:14 [P2-1146] start (attempt 1): Fighter brain core as pure logic: enemy states and the attack token pool for thugs, foot cops and civilians
