@@ -402,6 +402,8 @@ func serve(at := -1.0) -> Array:
 				q.by = Phase.label(plan)
 				q.why = "phase"
 				continue
+			# (P2-1156 attempt 2) a carried request outside its own green holds nothing by order when refused
+			var loose := not plan.is_empty() and Phase.loose(self, plan, c, q)
 			var first: Variant = null
 			for w: Array in waiting:
 				# an earlier request whose need this body stands in cannot go before it: not held behind it by order (the
@@ -415,7 +417,8 @@ func serve(at := -1.0) -> Array:
 			if first != null and pl.is_empty():
 				q.by = first
 				q.why = "order"
-				waiting.append([o, need, false])
+				if not loose:
+					waiting.append([o, need, false])
 				continue
 			var r: Dictionary = sp.reach(o, end_u) if pl.is_empty() else {"ok": false}
 			var fol := false
@@ -446,7 +449,8 @@ func serve(at := -1.0) -> Array:
 				# (a platoon grant before an earlier request the ledger refused: held by order as before)
 				q.by = first
 				q.why = "order"
-				waiting.append([o, need, false])
+				if not loose:
+					waiting.append([o, need, false])
 				continue
 			if not bool(r.ok) and not fol:
 				q.by = r.get("by")
@@ -460,7 +464,12 @@ func serve(at := -1.0) -> Array:
 				# never stops the movements crossing its path; a later refusal by C puts it back among those held.
 				# (P2-1140) Once refused so EXIT_HOLD_S, it holds by order the later requests that need its exit room (a
 				# merge into the same exit): the crossing movements still go, the merge stream no longer refills the room.
+				if loose:
+					continue
 				if exit_q(b, j, r):
+					# (P2-1156 attempt 2) refused by its own exit queue in its green: it keeps its turn
+					if not plan.is_empty():
+						Phase.carry(plan, q)
 					if now - float(q.t) >= EXIT_HOLD_S:
 						waiting.append([o, sp.route_spans(b, (b.off as PackedFloat32Array)[j + 1], end_u), false])
 				elif not (reqs.has(q.by) and str(reqs[q.by].cluster) == c):

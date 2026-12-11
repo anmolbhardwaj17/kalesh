@@ -51,47 +51,70 @@ static func _d(n: int, on: Array) -> Array:
 	return d
 
 
-## The state machine of a two-phase plan (min 5, max 10, clearance 4) step by step.
+## (attempt 2) The state machine of a two-phase plan (min 5, max 10, planned clearance 4, ceiling 20) step by step:
+## the timers run from the first grant, the clearance runs until the granted bodies have left (past clear_s), the
+## ceiling fires only as safety, a green with no grant gives way at its max, rest is kept out of the cycle.
 func test_the_state_machine() -> void:
 	var p: Dictionary = Phase.new(_cfg(2)).plans[0]
 	t.ok(str(p.st) == Phase.IDLE, "a plan starts idle")
 	Phase.advance(p, 0.0, _d(2, [0]), 0)
 	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 0, "the first request's phase goes green at once (%s %d)" % [p.st, p.i])
-	Phase.advance(p, 3.0, _d(2, [1]), 0)
-	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 0, "before min_s a green holds though its own queue is empty")
-	Phase.advance(p, 6.0, _d(2, [0, 1]), 1)
-	t.ok(str(p.st) == Phase.GREEN, "past min_s a green with a request queued holds")
-	Phase.advance(p, 7.0, _d(2, [1]), 1)
-	t.ok(str(p.st) == Phase.CLEAR, "past min_s with no request of its own and another waiting it clears (gap out)")
-	Phase.advance(p, 9.0, _d(2, [1]), 1)
-	t.ok(str(p.st) == Phase.CLEAR, "the clearance holds while a body granted in the green still holds its path")
-	Phase.advance(p, 9.5, _d(2, [1]), 0)
+	Phase.advance(p, 3.0, _d(2, [0, 1]), 0)
+	t.ok(str(p.st) == Phase.GREEN and float(p.tg) < 0.0, "before its first grant a green with its own queue holds")
+	Phase.granted(p, "a", "P0")
+	t.ok(absf(float(p.tg) - 3.0) < 1e-6, "the first grant starts the timers (tg %.1f)" % float(p.tg))
+	Phase.advance(p, 7.5, _d(2, [1]), 1)
+	t.ok(str(p.st) == Phase.GREEN, "min_s runs from the first grant: at 4.5 s after it the green holds though its queue is gone")
+	Phase.advance(p, 8.5, _d(2, [1]), 1)
+	t.ok(str(p.st) == Phase.CLEAR, "past min_s from the first grant with no request of its own it clears (gap out)")
+	Phase.advance(p, 12.6, _d(2, [1]), 1)
+	t.ok(str(p.st) == Phase.CLEAR, "past the planned clear_s the clearance holds while a granted body still holds its path")
+	Phase.advance(p, 13.0, _d(2, [1]), 0)
 	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 1, "once the granted bodies left the next phase goes green (%s %d)" % [p.st, p.i])
-	Phase.advance(p, 15.0, _d(2, [0, 1]), 2)
-	t.ok(str(p.st) == Phase.GREEN, "under max_s a green with a queue holds")
-	Phase.advance(p, 19.5, _d(2, [0, 1]), 2)
-	t.ok(str(p.st) == Phase.CLEAR, "at max_s a green clears though its queue is not empty (max out)")
-	Phase.advance(p, 23.0, _d(2, [0, 1]), 2)
-	t.ok(str(p.st) == Phase.CLEAR, "the clearance runs while bodies hold, under clear_s")
-	Phase.advance(p, 23.5, _d(2, [0, 1]), 2)
-	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 0, "at clear_s the next phase goes green though a body still holds")
+	Phase.advance(p, 20.0, _d(2, [0, 1]), 0)
+	t.ok(str(p.st) == Phase.GREEN, "a green with no grant yet holds under its max")
+	Phase.advance(p, 23.0, _d(2, [0, 1]), 0)
+	t.ok(str(p.st) == Phase.CLEAR and int(p.noGrant) == 1, "a green with no grant by its max gives way (%s, noGrant %d)" % [p.st, int(p.noGrant)])
+	Phase.advance(p, 23.1, _d(2, [0, 1]), 0)
+	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 0, "nothing granted: the next phase at once")
+	Phase.granted(p, "b", "P0")
+	Phase.granted(p, "c", "P0")
+	Phase.advance(p, 33.0, _d(2, [0, 1]), 2)
+	t.ok(str(p.st) == Phase.GREEN, "under max_s from the first grant a green with a queue holds")
+	Phase.advance(p, 33.2, _d(2, [0, 1]), 2)
+	t.ok(str(p.st) == Phase.CLEAR, "at max_s from the first grant it clears though its queue is not empty (max out)")
+	Phase.advance(p, 53.0, _d(2, [0, 1]), 2)
+	t.ok(str(p.st) == Phase.CLEAR and int(p.ceilings) == 0, "the clearance holds while bodies hold, under the ceiling")
+	Phase.advance(p, 53.3, _d(2, [0, 1]), 2)
+	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 1 and int(p.ceilings) == 1, "the safety ceiling fires and is counted (%d)" % int(p.ceilings))
 	var s0: Dictionary = p.stats[0]
-	t.ok(int(s0.cycles) == 1 and absf(float(s0.cycleMaxS) - 23.5) < 1e-3, "phase 0's cycle is 23.5 s (%s)" % [s0])
-	t.ok(absf(float((p.stats[1] as Dictionary).greenMaxS) - 10.0) < 1e-3 and absf(float(s0.greenMaxS) - 7.0) < 1e-3, "green used: 7 s gapped out, 10 s maxed out")
+	t.ok(int(s0.cycles) == 1 and absf(float(s0.cycleMaxS) - 23.1) < 1e-3, "phase 0's cycle is 23.1 s (%s)" % [s0])
+	t.ok(absf(float(s0.greenMaxS) - 10.1) < 1e-3, "green used from the green's start: 10.1 s (%.1f)" % float(s0.greenMaxS))
 	# rest: no other phase waits, the green rests past its max; the cycle leaves that time out
-	Phase.advance(p, 30.0, _d(2, [0]), 0)
-	Phase.advance(p, 60.0, _d(2, [0]), 0)
-	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 0, "with no other phase waiting a green rests past its max")
-	Phase.advance(p, 61.0, _d(2, [0, 1]), 0)
+	Phase.granted(p, "d", "P1")
+	Phase.advance(p, 60.0, _d(2, [1]), 1)
+	Phase.advance(p, 100.0, _d(2, [1]), 1)
+	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 1, "with no other phase waiting a green rests past its max")
+	Phase.advance(p, 101.0, _d(2, [0, 1]), 0)
 	t.ok(str(p.st) == Phase.CLEAR, "a request of another phase ends the rest")
-	Phase.advance(p, 61.5, _d(2, [1]), 0)
-	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 1, "phase 1 green")
-	var s1: Dictionary = p.stats[1]
-	print("    phase 1 cycle raw %.1f s, less rest %.1f s" % [float(s1.cycleRawMaxS), float(s1.cycleMaxS)])
-	t.ok(float(s1.cycleRawMaxS) > 40.0 and float(s1.cycleMaxS) < Phase.CYCLE_MAX_S, "the rest is not counted in the cycle (raw %.1f, cycle %.1f)" % [float(s1.cycleRawMaxS), float(s1.cycleMaxS)])
-	Phase.advance(p, 62.0, _d(2, []), 0)
-	Phase.advance(p, 67.0, _d(2, []), 0)
-	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 1, "past min_s with nothing waiting anywhere a green rests (%s)" % p.st)
+	Phase.advance(p, 101.5, _d(2, [0]), 0)
+	t.ok(str(p.st) == Phase.GREEN and int(p.i) == 0, "phase 0 green")
+	print("    phase 0 cycle raw %.1f s, less rest %.1f s" % [float(s0.cycleRawMaxS), float(s0.cycleMaxS)])
+	t.ok(float(s0.cycleMaxS) < float(s0.cycleRawMaxS) - 30.0, "the rest is not counted in the cycle (raw %.1f, cycle %.1f)" % [float(s0.cycleRawMaxS), float(s0.cycleMaxS)])
+
+
+## (attempt 2) A request refused by its own exit queue is carried only in its own green, once.
+func test_a_request_is_carried_in_its_own_green() -> void:
+	var p: Dictionary = Phase.new(_cfg(2)).plans[0]
+	Phase.advance(p, 0.0, _d(2, [0]), 0)
+	var q0 := {"path": "P0", "approach": ""}
+	var q1 := {"path": "P1", "approach": ""}
+	t.ok(Phase.own(p, q0) and not Phase.own(p, q1), "phase 0 green: P0's request is its own, P1's not")
+	Phase.carry(p, q1)
+	t.ok(not q1.has("carry"), "a request outside its green is not carried")
+	Phase.carry(p, q0)
+	Phase.carry(p, q0)
+	t.ok(bool(q0.get("carry", false)) and int(p.carried) == 1, "a request refused by its exit queue in its green is carried, counted once (%d)" % int(p.carried))
 
 
 ## An empty phase is skipped; a request of a path no phase lists is in the rest phase, after the listed ones.
