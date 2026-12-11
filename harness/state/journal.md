@@ -4021,3 +4021,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-11 19:45 [P2-1186] added: Window red: perf_baseline draw calls 1273 over the 1000 budget (type fix)
 - 2026-12-11 19:45 [P2-1187] added: Window red: the Godot test suite runs past its 420 s limit (type tooling)
 - 2026-12-11 19:45 [P2-1186] start (attempt 1): Window red: perf_baseline draw calls 1273 over the 1000 budget
+- 2026-12-11 19:45 [P2-1160] start (attempt 1): Combat moves on humanoid bodies: a full body action slot playing the Mixamo combat clips at their contact frames
