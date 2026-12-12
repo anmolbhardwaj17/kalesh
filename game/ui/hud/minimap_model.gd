@@ -93,12 +93,13 @@ func set_visibility(v: String) -> bool:
 	return true
 
 
-## One reading a tick: busy is any of in a vehicle, on a mission, a target set, hurt now (Dynamic shows the map).
-func seen(in_vehicle: bool, on_mission: bool, has_target: bool, hurt: bool, speed_kmh: float) -> void:
-	busy = in_vehicle or on_mission or has_target or hurt
+## One reading a tick: busy is any of in a vehicle, on a mission, a target set, hurt now, wanted (P2-1167: the search
+## circle) (Dynamic shows the map).
+func seen(in_vehicle: bool, on_mission: bool, has_target: bool, hurt: bool, speed_kmh: float, wanted := false) -> void:
+	busy = in_vehicle or on_mission or has_target or hurt or wanted
 	if busy:
 		calm_t = 0.0
-		why = "vehicle" if in_vehicle else ("mission" if on_mission else ("target" if has_target else "hurt"))
+		why = "wanted" if wanted else ("vehicle" if in_vehicle else ("mission" if on_mission else ("target" if has_target else "hurt")))
 	radius_goal = radius_for(speed_kmh if in_vehicle else 0.0)
 
 

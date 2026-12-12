@@ -35,6 +35,7 @@
     { "path": "vitest.config.ts", "vitest": ["harness/bin/mergecheck.test.mjs"] },
     { "path": "cutroom/", "vitest": ["cutroom/**/*.test.mjs"], "_note": "the film package (P2X-001): its own tests, no game" },
     { "path": "harness/film/", "vitest": ["harness/film/**/*.test.mjs"], "_note": "Kalesh as the film package's client (P2-492): the style pack and its checks" },
+    { "path": ".claude/agents/", "vitest": ["harness/bin/agentfiles.test.mjs", "harness/film/crew.test.mjs"], "_note": "P2X-013: the agent files; the cutroom-*.md copies must match cutroom/agents/" },
     { "path": "game/data/cine/text_styles.json", "vitest": ["harness/film/stylepack.test.mjs"], "_note": "P2-492: the one source of the reel text styles, checked against the owner's numbers" },
     { "path": "game/project.godot", "godot": ["test_boot_preload.gd", "test_scene.gd"], "scenarios": ["drive_north"] },
     { "path": "game/tests/run_tests.gd", "godot": ["test_test_dirs.gd", "test_sim_clock.gd"] },
@@ -46,6 +47,7 @@
     { "path": "game/world/", "godot": ["test_streaming.gd", "test_tiles.gd"] },
     { "path": "game/world/streaming/", "godot": ["test_streaming.gd", "test_tiles.gd", "test_kit_residency.gd", "test_worker_safety.gd"], "scenarios": ["tiles_test_block_drive"] },
     { "path": "game/vehicles/", "godot": ["test_vehicle.gd", "test_drivetrain.gd", "test_suspension.gd"], "scenarios": ["drive_north"] },
+    { "path": "game/camera/", "godot": ["test_on_foot.gd", "test_fight_camera.gd"], "_note": "P2-1164: the on-foot camera and its fight framing" },
     { "path": "game/characters/", "godot": ["test_on_foot.gd", "test_locomotion.gd", "test_humanoid.gd"] },
     { "path": "game/ai/", "godot": ["test_traffic.gd", "test_people.gd"] },
     { "path": "game/render/", "godot": ["test_materials.gd", "test_style.gd"] }

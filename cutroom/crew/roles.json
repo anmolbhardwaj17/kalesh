@@ -1,33 +1,39 @@
 {
-  "about": "The crew: one row per role the board spawns. A role is its inputs, its one output per stage, the skills it loads and what it never does. The stages each role owns are in src/stages.mjs; the agent files of the crew come later. A project's house rule files (config rules) are read by every role.",
+  "about": "The crew: one row per role the board spawns. A role is its inputs, its one output per stage, the skills it loads, what it never does and its agent file. The stages each role owns are in src/stages.mjs. A maker's agent file is agents/<role>.md (bin/sync-agents.mjs copies it into a project's .claude/agents as cutroom-<role>.md); the critic's comes with its packet, so its agent is null for now. A project's house rule files (config rules) are read by every role.",
   "roles": {
     "showrunner": {
       "title": "Showrunner (creative director and writer)",
+      "agent": "agents/showrunner.md",
       "skills": ["trailer-structure", "vertical-hooks", "storyboard-previsualization", "game-trailer-production", "social-short-production"],
       "never": "Designs shots, cuts or scores"
     },
     "dp": {
       "title": "Director of photography",
+      "agent": "agents/dp.md",
       "skills": ["cinematic-shot-direction", "lighting-direction", "camera-systems"],
       "never": "Plans from coordinates alone, or scores"
     },
     "editor": {
       "title": "Editor (picture only)",
+      "agent": "agents/editor.md",
       "skills": ["beat-sync", "editing-montage"],
       "never": "Adds text or sound outside the brief, or scores"
     },
     "sound": {
       "title": "Sound designer",
+      "agent": "agents/sound.md",
       "skills": ["sound-pass", "sound-design-foley"],
       "never": "Changes the picture"
     },
     "finisher": {
       "title": "Finisher (grade, titles, delivery)",
+      "agent": "agents/finisher.md",
       "skills": ["grade-game-footage", "titles", "color-grading-finishing", "title-kinetic-typography"],
       "never": "Changes the cut"
     },
     "critic": {
       "title": "Critic",
+      "agent": null,
       "skills": [],
       "never": "Sees the plan, the edit file or any maker's notes; passes a piece because the makers tried"
     }

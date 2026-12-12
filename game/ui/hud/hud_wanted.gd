@@ -1,7 +1,7 @@
 ## The wanted group top right (P2-1122, owner direction 2026-12-10, wanted_ammo_weapon.png; HUD_GTA6_REFERENCE.md
-## section "Owner direction 2026-12-10"). No wanted system exists yet (DEFERRED.md "Wanted HUD"): this draws what the
-## system will hand it through Hud.set_wanted({level 0 to 5, searching, known: [witnesses, clothes, face, vehicle]}),
-## and hud('demo', {wanted}) drives it until then. "Lal Batti" stays the level's name in words (GAME.md); the HUD
+## section "Owner direction 2026-12-10"). This draws what the wanted runtime (police/wanted_runtime.gd, P2-1166) hands it
+## through Hud.set_wanted({level 0 to 5, searching, known: [witnesses, clothes, face, vehicle]}); hud('demo', {wanted})
+## still drives it for the HUD checks. "Lal Batti" stays the level's name in words (GAME.md); the HUD
 ## draws stars.
 ##   stars   5 (GAME.md levels 1 to 5; the image has 6), our own star icons right aligned in the wanted slot, no panel:
 ##           filled white for the current level on the right, mid grey for the rest on the left, each over the look kit's
@@ -9,6 +9,9 @@
 ##           so dim stars hold over bright foliage (P2-1142: the dim grey was lightened, the dark one read 1.3 on its
 ##           halo). While searching the filled stars blink (0.5 s lit, 0.5 s dim, stepped on
 ##           SimClock); with reduced motion they pulse softly instead (alpha 1 to 0.55 over 1.2 s).
+##           P2-1166, SEEN apart from SEARCHING in any still: seen the filled stars are solid white; searching they
+##           never show white: the lit beat is police blue (SEARCH_TINT) and the dim beat the dim star at SEARCH_OFF_A
+##           alpha, darker than the dim stars of the levels not reached (the reduced pulse is blue too).
 ##   chips   under the stars, round dark red chips (hud_style.gd CHIP_RED) with white icons for what the police know,
 ##           only the known ones, in the reference order, right aligned.
 ## Level 0 hides the group through the motion module (Hud.motion, group "wanted"); the last level stays drawn while it
@@ -38,6 +41,9 @@ const SLOT := Vector2(STAR_STEP * (MAX_LEVEL - 1) + STAR_PX, CHIP_TOP + CHIP_PX)
 const BLINK_S := 0.5
 const PULSE_S := 1.2
 const PULSE_LOW := 0.55
+## P2-1166: the searching stars' lit tint and the alpha of their dim beat.
+const SEARCH_TINT := Color("#5C9BFF")
+const SEARCH_OFF_A := 0.3
 
 ## The state as the wanted system (or the demo) set it.
 var level := 0
@@ -125,19 +131,23 @@ static func pulse(t: float) -> float:
 	return PULSE_LOW + (1.0 - PULSE_LOW) * (0.5 + 0.5 * cos(TAU * t / PULSE_S))
 
 
-## Each star left to right: {filled (by the level, right aligned), lit (drawn as the filled icon now), alpha}. Pure.
+## Each star left to right: {filled (by the level, right aligned), lit (drawn as the filled icon now), alpha, tint (the
+## icon's colour: white, or SEARCH_TINT for a searching star)}. Pure.
 static func star_states(lv: int, search: bool, t: float, reduce: bool) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i in MAX_LEVEL:
 		var filled := i >= MAX_LEVEL - lv
 		var lit := filled
 		var a := 1.0
+		var tint := Color.WHITE
 		if filled and search:
+			tint = SEARCH_TINT
 			if reduce:
 				a = pulse(t)
 			else:
 				lit = blink_on(t)
-		out.append({"filled": filled, "lit": lit, "alpha": a})
+				a = 1.0 if lit else SEARCH_OFF_A
+		out.append({"filled": filled, "lit": lit, "alpha": a, "tint": tint})
 	return out
 
 
@@ -222,7 +232,7 @@ func draw_frame(kk: float, reduce: bool) -> void:
 		s.set_meta("lit", bool(st.lit))
 		s.position = rects[i].position
 		s.size = rects[i].size
-		s.modulate.a = float(st.alpha)
+		s.modulate = Color(st.tint, float(st.alpha))
 		var layers: Array = _halos[i]
 		for j in layers.size():
 			var lay: Array = Style.edge()[j]
@@ -299,7 +309,8 @@ func info() -> Dictionary:
 		var l := bool(s.get_meta("lit", false))
 		filled += 1 if f else 0
 		lit += 1 if l else 0
-		stars.append({"filled": f, "lit": l, "alpha": snappedf(s.modulate.a, 0.001), "rect": _arr(s.get_global_rect())})
+		stars.append({"filled": f, "lit": l, "alpha": snappedf(s.modulate.a, 0.001), "tint": s.modulate.to_html(false),
+			"rect": _arr(s.get_global_rect())})
 	var chips := []
 	for id: String in KNOWN:
 		var c: TextureRect = _chips[id]

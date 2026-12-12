@@ -8,11 +8,22 @@
 ## Weight (P2-041): the pivot trails the head by a few centimetres along its motion (LAG_S seconds of its speed, at
 ## most LAG_MAX, eased), so a start lets the body pull ahead and a stop lets the camera settle; a sprint adds a small
 ## step-timed sway (bob, side sway and roll, smooth sines scaled by the eased sprint share: never a jitter).
+## Fight framing (P2-1164): in a fight (the target's fight node, combat/player_fighter.gd camera_focus(): a locked
+## melee target, or a fighter engaged on the player) the pull back eases to fight_back (3.6 m) in FIGHT_IN_S and the
+## yaw keeps the locked enemy within FRAME_RAD of the camera's way seen from the head pivot (only the excess is turned,
+## so the look keys still work inside it); FIGHT_HOLD_S after the last fight sign it eases back to `back` in
+## FIGHT_OUT_S (smoothstep of the blend, never a jump). With the blend the view tilts FIGHT_TILT further down (the
+## camera rises, so an enemy beyond the player shows over the player's head) and the shoulder widens to
+## FIGHT_SHOULDER. Walls still pull it in first.
 ## Follows on _physics_process after the character stepped (process_physics_priority 10). Coordinates: compass yaw 0
 ## looks north (-Z), PI/2 east (+X).
 extends Camera3D
 
 const WallFade := preload("res://camera/wall_fade.gd")
+
+## After each sim tick's follow (dt > 0): the camera stands where it is drawn this tick (the fight watch reads it,
+## debug/fight_cam_watch.gd).
+signal followed
 
 @export var target_path: NodePath
 @export var back := 3.0
@@ -32,6 +43,8 @@ const WallFade := preload("res://camera/wall_fade.gd")
 @export var lower_rate := 1.5
 @export var sphere_r := 0.15
 @export var wall_margin := 0.08
+## The fight pull back (m, P2-1164).
+@export var fight_back := 3.6
 
 ## Follow lag: seconds of the head's speed the pivot trails by, its cap (under the capsule's radius less the sweep
 ## sphere, so the trailing pivot never starts inside a wall) and how fast it eases (1/s).
@@ -50,6 +63,16 @@ const SWAY_ROLL := 0.0035
 const SHAKE_DECAY := 4.0
 const SHAKE_RAD := 0.03
 const SHAKE_HZ := 23.0
+## The fight framing (P2-1164): seconds to ease out and back, the hold after the last fight sign, the free angle (rad)
+## of the locked enemy from the camera's way and how fast the excess is turned (1/s, capped at FRAME_MAX rad/s).
+const FIGHT_IN_S := 0.45
+const FIGHT_OUT_S := 1.0
+const FIGHT_HOLD_S := 0.3
+const FIGHT_TILT := 0.14
+const FIGHT_SHOULDER := 0.7
+const FRAME_RAD := 0.6
+const FRAME_RATE := 8.0
+const FRAME_MAX := 5.0
 const POSES := [[0.0, 1.0], [0.0, 0.0], [0.35, 0.5], [0.7, 0.3], [1.05, 0.1], [1.35, 0.0]]
 
 var yaw := 0.0
@@ -76,6 +99,16 @@ var _target_id := 0
 ## The hit shake now (0..1).
 var trauma := 0.0
 var _shake_t := 0.0
+## The fight framing now: in a fight (after the hold), the blend 0..1 toward fight_back, the pull back it gives (m), the
+## locked enemy's point (NAN x without one) and the yaw the framing turned this tick (rad).
+var fighting := false
+var fight_k := 0.0
+var reach := 3.0
+var focus := Vector3(NAN, NAN, NAN)
+var frame_turn := 0.0
+var _calm_s := 0.0
+## The fight blend's smoothstep share now (0..1): it sets the pull back, the tilt and the shoulder.
+var _fs := 0.0
 
 
 func _ready() -> void:
@@ -83,6 +116,8 @@ func _ready() -> void:
 	fov = base_fov
 	near = 0.05
 	pitch = pitch_default
+	reach = back
+	dist = back
 	var s := SphereShape3D.new()
 	s.radius = sphere_r
 	_sphere.shape = s
@@ -99,6 +134,11 @@ func snap_behind(h: float) -> void:
 	pitch = pitch_default
 	lift = 0.0
 	shoulder_k = 1.0
+	fighting = false
+	fight_k = 0.0
+	_fs = 0.0
+	reach = back
+	_calm_s = FIGHT_HOLD_S
 	dist = back
 	_pivot_y = NAN
 	_lag = Vector3.ZERO
@@ -142,11 +182,57 @@ func _read_look(dt: float) -> void:
 
 ## The camera basis of a pose: yaw, then the pitch less the lift (looking further down).
 func _basis(l: float) -> Basis:
-	return Basis(Vector3.UP, -yaw) * Basis(Vector3.RIGHT, clampf(pitch - l, -1.45, pitch_max))
+	return Basis(Vector3.UP, -yaw) * Basis(Vector3.RIGHT, clampf(pitch - l - FIGHT_TILT * _fs, -1.45, pitch_max))
 
 
 func _offset(l: float, sk: float) -> Vector3:
-	return _basis(l) * Vector3(shoulder * sk, 0.0, back)
+	return _basis(l) * Vector3(lerpf(shoulder, FIGHT_SHOULDER, _fs) * sk, 0.0, reach)
+
+
+## The pull back of a fight blend k (0 walking, 1 fighting): smoothstep between back and fight_back.
+static func reach_of(k: float, walk_m: float, fight_m: float) -> float:
+	var s := clampf(k, 0.0, 1.0)
+	return lerpf(walk_m, fight_m, s * s * (3.0 - 2.0 * s))
+
+
+## The yaw turn (rad) that brings `to` (pivot to enemy on the ground plane, x east, y south) back within FRAME_RAD of
+## the compass yaw `y`: only the excess, at FRAME_RATE of it a second, at most FRAME_MAX rad/s. 0 inside the band.
+static func frame_turn_of(y: float, to: Vector2, dt: float) -> float:
+	if to.length() < 0.3 or dt <= 0.0:
+		return 0.0
+	var err := wrapf(atan2(to.x, -to.y) - y, -PI, PI)
+	var over := absf(err) - FRAME_RAD
+	if over <= 0.0:
+		return 0.0
+	var turn := minf(over, minf(over * FRAME_RATE, FRAME_MAX) * dt) if over > 0.02 else over
+	return signf(err) * turn
+
+
+## Reads the fight from the target's fight node and steps the blend, the pull back and the framing turn.
+func _fight_step(t: Node3D, dt: float) -> void:
+	var on := false
+	focus = Vector3(NAN, NAN, NAN)
+	var fn: Variant = t.get("fight") if "fight" in t else null
+	if fn is Node and is_instance_valid(fn) and (fn as Node).has_method("camera_focus"):
+		var f: Dictionary = (fn as Node).camera_focus()
+		on = bool(f.get("on", false))
+		if f.get("lock") is Vector3:
+			focus = f.lock
+	if on:
+		_calm_s = 0.0
+		fighting = true
+	elif dt > 0.0:
+		_calm_s += dt
+		if _calm_s >= FIGHT_HOLD_S:
+			fighting = false
+	if dt > 0.0:
+		fight_k = move_toward(fight_k, 1.0 if fighting else 0.0, dt / (FIGHT_IN_S if fighting else FIGHT_OUT_S))
+	reach = reach_of(fight_k, back, fight_back)
+	_fs = (reach - back) / (fight_back - back) if not is_equal_approx(fight_back, back) else 0.0
+	frame_turn = 0.0
+	if fighting and not is_nan(focus.x):
+		frame_turn = frame_turn_of(yaw, Vector2(focus.x - pivot.x, focus.z - pivot.z), dt)
+		yaw = wrapf(yaw + frame_turn, -PI, PI)
 
 
 func follow(dt: float) -> void:
@@ -179,11 +265,12 @@ func follow(dt: float) -> void:
 		_lag = Vector3.ZERO
 	_head_was = head
 	# pulled in by a wall the lag goes too, so the camera keeps its distance to the head itself
-	var lag := _lag * clampf((dist - min_head) / maxf(0.01, back - min_head), 0.0, 1.0)
+	var lag := _lag * clampf((dist - min_head) / maxf(0.01, reach - min_head), 0.0, 1.0)
 	lag_m = lag.length()
 	pivot = Vector3(head.x - lag.x, _pivot_y, head.z - lag.z)
+	_fight_step(t, dt)
 	var space := get_world_3d().direct_space_state if get_world_3d() != null else null
-	var free_now := back
+	var free_now := reach
 	if space != null:
 		_sphere.collision_mask = 3
 		# the pose wanted: the first of POSES with room, or the roomiest
@@ -210,11 +297,11 @@ func follow(dt: float) -> void:
 			shoulder_k = want_s
 			free_now = best
 	free_m = free_now
-	var goal := minf(back, free_now)
+	var goal := minf(reach, free_now)
 	dist = goal if goal < dist or dt <= 0.0 else move_toward(dist, goal, ease_out * dt)
 	var b := _basis(lift)
 	var off := _offset(lift, shoulder_k)
-	var at := pivot + off.normalized() * (dist * off.length() / back)
+	var at := pivot + off.normalized() * (dist * off.length() / reach)
 	if "view_yaw" in t:
 		t.view_yaw = yaw
 	var sprinting: bool = "motor" in t and t.motor.gait == "sprint"
@@ -239,10 +326,12 @@ func follow(dt: float) -> void:
 	if space != null:
 		var feet := t.global_position
 		blocked_rays = fade.update(space, global_position, [head, feet + Vector3.UP * 1.1, feet + Vector3.UP * 0.5], maxf(dt, 1.0 / 60.0))
+	if dt > 0.0:
+		followed.emit()
 
 
-## Metres from the head the camera may go along `off` (scaled to `back`) before the sphere meets the world, less the
-## margin.
+## Metres from the head the camera may go along `off` (scaled to the pull back now, `reach`) before the sphere meets the
+## world, less the margin.
 func _free(space: PhysicsDirectSpaceState3D, off: Vector3) -> float:
 	var full := off.length()
 	_sphere.transform = Transform3D(Basis.IDENTITY, pivot)
@@ -250,5 +339,5 @@ func _free(space: PhysicsDirectSpaceState3D, off: Vector3) -> float:
 	var r := space.cast_motion(_sphere)
 	var share := 1.0 if r.size() < 2 else clampf(r[0], 0.0, 1.0)
 	if share >= 1.0:
-		return back
-	return maxf(0.0, share * full - wall_margin) * back / full
+		return reach
+	return maxf(0.0, share * full - wall_margin) * reach / full

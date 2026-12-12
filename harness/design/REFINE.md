@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 340 (open 295, closed 45). Open by sev: car 35, 10m 68, 3m 45, perf 29, check 118.
+Rows: 366 (open 318, closed 48). Open by sev: car 35, 10m 78, 3m 48, perf 29, check 128.
 
 ## How to use it
 
@@ -19,19 +19,22 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 45 (10m 27, 3m 9, perf 1, check 8)
+- hud: 51 (10m 32, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
-- harness: 10 (check 10)
+- harness: 11 (check 11)
+- film: 8 (10m 1, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
+- police: 8 (10m 3, perf 1, check 4)
 - props: 8 (10m 2, 3m 4, check 2)
+- combat: 7 (10m 1, 3m 2, check 4)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
-- combat: 6 (3m 1, check 5)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat anim: 5 (10m 3, 3m 2)
+- cutroom: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
-- cutroom: 4 (check 4)
+- camera: 4 (car 1, 10m 3)
 - film beat map: 4 (check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
@@ -45,11 +48,9 @@ None: no system has 2 open rows of one class.
 - film board: 3 (check 3)
 - film music: 3 (check 3)
 - people ring: 3 (10m 2, perf 1)
-- police: 3 (10m 1, perf 1, check 1)
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
 - bake roads: 2 (check 2)
-- camera: 2 (car 1, 10m 1)
 - cc_median_fence: 2 (10m 1, 3m 1)
 - film finish: 2 (check 2)
 - film sound: 2 (check 2)
@@ -73,7 +74,6 @@ None: no system has 2 open rows of one class.
 - far city: 1 (perf 1)
 - far ring: 1 (car 1)
 - far_ring_edge check: 1 (check 1)
-- film: 1 (10m 1)
 - film end card: 1 (3m 1)
 - ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (295)
+## Open rows (318)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -314,9 +314,7 @@ None: no system has 2 open rows of one class.
 | R-241 | 12-11 | self | K4 kit | - | check | pieces | ground floor swap, parapet, tank and wing pieces not built; stacks repeat the upper bay on the ground floor | P2-968 |
 | R-242 | 12-11 | self | combat | - | check | combat.json | numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check | P2-1144 |
 | R-243 | 12-11 | self | world registry | - | check | pilot | Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones | P2-1145 |
-| R-244 | 12-11 | self | combat | - | check | Raj Ghat zone | the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road | P2-1145 |
 | R-245 | 12-11 | self | content | - | check | cue lead:wrong:civilian_hurt | no line rows or voice ids exist for the cue yet | P2-1145 |
-| R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 |
 | R-249 | 12-11 | self | police | - | check | wanted.json stations, hospitals | wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031) | P2-1147 |
 | R-250 | 12-11 | self | traffic | - | perf | frame f:jf4962/63 | runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars) | P2-1140 |
 | R-251 | 12-11 | self | hud | - | 3m | pause menu HUD page | grey page with no Paused header; the final look is refine work | P2-1148 |
@@ -409,8 +407,33 @@ None: no system has 2 open rows of one class.
 | R-338 | 12-11 | self | combat anim | - | 3m | fighter_actor | circling in guard slides sideways with no strafe clips; the officer lathi swing plays the fist hook clip | P2-1163 |
 | R-339 | 12-11 | self | combat | - | check | fighter_brain.gd | 578 of 600 lines again after the suspect and attack gap; split before the next addition | P2-1163 |
 | R-340 | 12-11 | self | combat | - | check | pacing | fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest | P2-1163 |
+| R-341 | 12-12 | self | film | - | 3m | plates head handle | frames 0 and 1 of a plate show far-LOD blob autos at pd01_stand; clean from frame 2, shot starts at frame 12 | P2X-009 |
+| R-342 | 12-12 | self | film | - | check | package.json | Remotion packages are still root dependencies with no user left | P2X-009 |
+| R-343 | 12-12 | self | film | - | check | REELS.md, director.md, editor.md, brief_digest.json | still name reel.mjs and motion.mjs in text | P2X-009 |
+| R-344 | 12-12 | self | film | - | check | satplate overlay | marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable | P2X-010 |
+| R-345 | 12-12 | self | camera | - | 10m | melee clinch | the locked enemy hides behind the player when they stand close in line (night 8 s); a side bias in the framing would fix it | P2-1164 |
+| R-346 | 12-12 | self | camera | - | 10m | melee | a thug between the camera and the player shows as a dark head at the bottom edge (day 5 s) | P2-1164 |
+| R-347 | 12-12 | self | hud | - | 3m | lock brackets | box is a fixed 1.75 m standing height, too tall for a crouched or knocked down body; use the head bone | P2-1164 |
+| R-348 | 12-12 | self | film | - | check | crew skills | the six house skills are not installed in .claude/skills and four public skills the crew lists exist nowhere yet (P2X-017, P2X-018) | P2X-013 |
+| R-349 | 12-12 | self | film | - | check | title events | text and card events live in edit.json; a finisher edit would mark the sound stage stale; settle the owner of title events in P2-491 or P2X-014 | P2X-013 |
+| R-350 | 12-12 | self | film | - | check | agent skills field | whether a spawn errors on a missing skill in the skills front matter is unconfirmed; check on the first crew spawn | P2X-013 |
+| R-351 | 12-12 | self | harness | - | check | brief roles | brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles | P2X-013 |
+| R-352 | 12-12 | self | combat | - | 3m | Sis Ganj zone | the outline is the bare footprint so its edge sits mid step; P2-371 quiet ground keeps a 6 m forecourt margin; align the two | P2-1165 |
+| R-353 | 12-12 | self | hud | - | 10m | gurdwara front | stray world letters float on the wall (an F prompt in the thug shot, N and E on the building face in the inside shot) | P2-1165 |
+| R-354 | 12-12 | self | combat | - | check | combat_core.events | the event list grows for the whole session (the zone counts read it) | P2-1165 |
+| R-355 | 12-12 | self | hud | - | 10m | wanted corner | the police blue #5C9BFF is our own pick, the spec names no searching colour; owner check at the next playtest | P2-1166 |
+| R-357 | 12-12 | self | combat | - | 10m | player pistol | the pistol is a stand-in until P2-1171 | P2-1166 |
+| R-358 | 12-12 | self | hud | - | 10m | minimap police | the officer dot has no glow and touches the arrow disc, so it reads as a blip more than as police | P2-1167 |
+| R-359 | 12-12 | self | hud | - | 10m | minimap search | the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest | P2-1167 |
+| R-360 | 12-12 | self | hud | - | 10m | compass | the police tint on the small faint letters is hard to see in a still | P2-1167 |
+| R-361 | 12-12 | self | police | - | 10m | officer look | the officers are the player's own body with a khaki tint, so they read as clones of the player (planned officer looks stand-in) | P2-1168 |
+| R-362 | 12-12 | self | police | - | 10m | busted | after the bust the officer keeps his fists up and the lock brackets stay on him | P2-1168 |
+| R-363 | 12-12 | self | police | - | check | spawn | officers can appear in view 120 m away; spawn out of sight first | P2-1168 |
+| R-364 | 12-12 | self | police | - | check | coverage | only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post) | P2-1168 |
+| R-365 | 12-12 | self | police | - | check | search | the footpath search after losing sight is built but no scenario drives it | P2-1168 |
+| R-366 | 12-12 | window | cutroom | - | check | cutroom/fixtures/demo/make.mjs | makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp) | - |
 
-## Closed rows (45)
+## Closed rows (48)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -457,8 +480,11 @@ None: no system has 2 open rows of one class.
 | R-218 | 12-11 | self | hud | - | 10m | tracker entry | timer 11:00 drawn over the goal line while the tracker is still coming in (day M01_pickup, class of R-190) | P2-1142 | 12-11 by P2-1159 |
 | R-230 | 12-11 | self | hud | - | 10m | COP1 | no marker on the stolen car; at 112 m it is hard to pick out | P2-1143 | 12-11 by P2-1159 |
 | R-236 | 12-11 | self | hud | - | 10m | PSG0 seated | the goal line still says Pick up one beat after boarding | P2-1149 | 12-11 by P2-1159 |
+| R-244 | 12-11 | self | combat | - | check | Raj Ghat zone | the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road | P2-1145 | 12-12 by P2-1165 |
 | R-246 | 12-11 | self | combat | - | check | fighter_brain.gd | 581 of 600 lines; P3-029 should split out the event reactions before adding more | P2-1146 | 12-11 by P2-1163 |
 | R-247 | 12-11 | self | combat | - | check | fighter_brain | two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029) | P2-1146 | 12-11 by P2-1163 |
+| R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 | 12-12 by P2-1168 |
+| R-356 | 12-12 | self | police | - | check | wanted_runtime | officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's | P2-1166 | 12-12 by P2-1168 |
 
 ## Notes
 

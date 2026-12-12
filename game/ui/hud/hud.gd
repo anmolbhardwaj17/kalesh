@@ -44,6 +44,7 @@ const Text := preload("res://ui/hud/hud_text.gd")
 const Style := preload("res://ui/hud/hud_style.gd")
 const Usables := preload("res://ui/hud/hud_usables.gd")
 const Settings := preload("res://ui/hud/hud_settings.gd")
+const Police := preload("res://ui/hud/police_view.gd")
 const CONFIG := "res://data/hud.json"
 
 ## Sizes at 1080p (px): minimap slot driving and on foot (a rounded rectangle about 1.7 to 1 as in the owner's GTA VI
@@ -99,6 +100,8 @@ var _minimise_held := false
 var compass: Control
 ## The world objective pin over the mission marker (world_pin.gd, P2-1149).
 var pin: Control
+## The soft lock brackets on the locked enemy (lock_brackets.gd, P2-1164).
+var lock_marks: Control
 var wanted: Wanted
 var weapon: Weapon
 
@@ -389,6 +392,11 @@ func demo(opts: Dictionary) -> Dictionary:
 ## hides the stars. Returns {level, searching, known, errors} (hud_wanted.gd parse()).
 func set_wanted(state: Dictionary) -> Dictionary:
 	var p := wanted.set_state(state)
+	# P2-1167: the level cleared on the wanted runtime's tick: the search circle, the dots and the compass tint go now
+	if int(p.get("level", 0)) == 0:
+		minimap.police.clear()
+		compass.tint = Color(0, 0, 0, 0)
+		compass.queue_redraw()
 	if not (p.errors as Array).is_empty():
 		push_warning("hud: set_wanted %s" % ", ".join(p.errors))
 	return p
@@ -462,6 +470,10 @@ func _show(delta: float) -> void:
 	# the text halo's day strength (P2-1125; DayClock read only)
 	var dc := get_node_or_null("/root/DayClock")
 	Style.day_now = Style.day_amount(float(dc.get("hour")) if dc != null else 15.0)
+	# the police search (P2-1167, police_view.gd): the minimap's circle and dots, the compass letters' red and blue
+	var pol := Police.read(get_tree())
+	minimap.police.read = pol
+	compass.tint = Police.compass_tint(pol, minimap.police.t)
 	# the compass top centre; the reserved slots: wanted and weapon top right, hints bottom right, the area reveal
 	compass.frame(self, player_node(), mode, _on_mission(), my)
 	slots["reveal"] = Rect2(Vector2((screen.x - REVEAL.x * k) * 0.5, (slots.compass as Rect2).end.y + gap * 2.0 + BANNER_MAX_H * k), REVEAL * k)

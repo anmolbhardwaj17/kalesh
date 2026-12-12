@@ -59,6 +59,8 @@ static func car(v: Node3D) -> Dictionary:
 
 
 func _ready() -> void:
+	# P2-1166: a police unit for the wanted runtime's sight (police/wanted_runtime.gd)
+	add_to_group("police_unit")
 	var clock := get_node_or_null("/root/SimClock")
 	if clock != null:
 		clock.sim_tick.connect(_tick)

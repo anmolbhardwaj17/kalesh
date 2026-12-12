@@ -10,7 +10,8 @@
 ##   custom     the flag            `custom` (a hook the map task fills: {id: {at: Vector2 world plan, colour: Color}})
 ## A letter under a disc fades out. A marker past the range clamps to its end. The GPS target (or the objective with no
 ## GPS target) carries its distance in small white text under its disc (the minimap's route distance when it has one,
-## else straight). Hook only: `tint`, the police red and blue on the letters (DEFERRED.md 'Wanted HUD'). The logic and
+## else straight). `tint`: the police red and blue on the letters while wanted (P2-1167, hud.gd from police_view.gd;
+## Dynamic shows the strip then). The logic and
 ## the look data are compass_model.gd; the HUD (hud.gd) steps it on the sim clock and shows and hides it through its
 ## motion module (group "compass").
 extends Control
@@ -110,7 +111,7 @@ func frame(h: CanvasLayer, player: Node3D, mode: String, on_mission: bool, top: 
 	day = Style.day_amount(hour)
 	_order = markers.filter(func(m: Dictionary) -> bool: return not m.target) + markers.filter(func(m: Dictionary) -> bool: return m.target)
 	_place_icons()
-	model.seen(driving, on_mission, has_target, markers.size())
+	model.seen(driving, on_mission, has_target, markers.size(), tint.a > 0.0)
 	var motion: RefCounted = h.motion
 	motion.group("compass").mode = model.visibility
 	wants = model.dynamic_wants()
@@ -265,7 +266,7 @@ func info() -> Dictionary:
 		"value": {"setting": model.visibility, "why": model.why, "calmS": snappedf(model.calm_t, 0.01), "wants": wants,
 			"headingDeg": snappedf(rad_to_deg(heading), 0.01), "headingFrom": heading_from, "rangeDeg": model.range_deg,
 			"centreX": snappedf(size.x * 0.5, 0.01), "pxPerDeg": snappedf(px_per_deg(), 0.0001), "markers": ms, "cardinals": cards,
-			"custom": custom.size(), "tint": tint.a > 0.0, "configErrors": config_errors,
+			"custom": custom.size(), "tint": tint.a > 0.0, "tintColour": tint.to_html(false) if tint.a > 0.0 else null, "configErrors": config_errors,
 			"panels": int(_drawn.panels), "look": {"letterAlpha": Model.LETTER_ALPHA, "letters": _drawn.letters, "discs": _drawn.discs,
 			"labels": _drawn.labels, "discPx": snappedf(MARK_R * 2.0 * k, 0.1), "letterPx": int(round(CARDINAL_PX * k)),
 			"distPx": int(round(DIST_PX * k)), "font": str(Style.FONTS.caption.family), "hour": snappedf(hour, 0.01), "day": snappedf(day, 0.001),

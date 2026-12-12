@@ -3135,7 +3135,11 @@
       "where": "Raj Ghat zone",
       "what": "the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road",
       "from": "P2-1145",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-12T01:18:33.172Z",
+        "by": "P2-1165"
+      }
     },
     {
       "id": "R-245",
@@ -3191,7 +3195,11 @@
       "where": "fighter_brain",
       "what": "nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031",
       "from": "P2-1146",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-12T03:04:45.686Z",
+        "by": "P2-1168"
+      }
     },
     {
       "id": "R-249",
@@ -4295,6 +4303,322 @@
       "where": "pacing",
       "what": "fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest",
       "from": "P2-1163",
+      "state": "open"
+    },
+    {
+      "id": "R-341",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "3m",
+      "where": "plates head handle",
+      "what": "frames 0 and 1 of a plate show far-LOD blob autos at pd01_stand; clean from frame 2, shot starts at frame 12",
+      "from": "P2X-009",
+      "state": "open"
+    },
+    {
+      "id": "R-342",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "package.json",
+      "what": "Remotion packages are still root dependencies with no user left",
+      "from": "P2X-009",
+      "state": "open"
+    },
+    {
+      "id": "R-343",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "REELS.md, director.md, editor.md, brief_digest.json",
+      "what": "still name reel.mjs and motion.mjs in text",
+      "from": "P2X-009",
+      "state": "open"
+    },
+    {
+      "id": "R-344",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "satplate overlay",
+      "what": "marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable",
+      "from": "P2X-010",
+      "state": "open"
+    },
+    {
+      "id": "R-345",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "camera",
+      "class": "",
+      "sev": "10m",
+      "where": "melee clinch",
+      "what": "the locked enemy hides behind the player when they stand close in line (night 8 s); a side bias in the framing would fix it",
+      "from": "P2-1164",
+      "state": "open"
+    },
+    {
+      "id": "R-346",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "camera",
+      "class": "",
+      "sev": "10m",
+      "where": "melee",
+      "what": "a thug between the camera and the player shows as a dark head at the bottom edge (day 5 s)",
+      "from": "P2-1164",
+      "state": "open"
+    },
+    {
+      "id": "R-347",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "lock brackets",
+      "what": "box is a fixed 1.75 m standing height, too tall for a crouched or knocked down body; use the head bone",
+      "from": "P2-1164",
+      "state": "open"
+    },
+    {
+      "id": "R-348",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "crew skills",
+      "what": "the six house skills are not installed in .claude/skills and four public skills the crew lists exist nowhere yet (P2X-017, P2X-018)",
+      "from": "P2X-013",
+      "state": "open"
+    },
+    {
+      "id": "R-349",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "title events",
+      "what": "text and card events live in edit.json; a finisher edit would mark the sound stage stale; settle the owner of title events in P2-491 or P2X-014",
+      "from": "P2X-013",
+      "state": "open"
+    },
+    {
+      "id": "R-350",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "agent skills field",
+      "what": "whether a spawn errors on a missing skill in the skills front matter is unconfirmed; check on the first crew spawn",
+      "from": "P2X-013",
+      "state": "open"
+    },
+    {
+      "id": "R-351",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "brief roles",
+      "what": "brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles",
+      "from": "P2X-013",
+      "state": "open"
+    },
+    {
+      "id": "R-352",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "3m",
+      "where": "Sis Ganj zone",
+      "what": "the outline is the bare footprint so its edge sits mid step; P2-371 quiet ground keeps a 6 m forecourt margin; align the two",
+      "from": "P2-1165",
+      "state": "open"
+    },
+    {
+      "id": "R-353",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gurdwara front",
+      "what": "stray world letters float on the wall (an F prompt in the thug shot, N and E on the building face in the inside shot)",
+      "from": "P2-1165",
+      "state": "open"
+    },
+    {
+      "id": "R-354",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "combat_core.events",
+      "what": "the event list grows for the whole session (the zone counts read it)",
+      "from": "P2-1165",
+      "state": "open"
+    },
+    {
+      "id": "R-355",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "wanted corner",
+      "what": "the police blue #5C9BFF is our own pick, the spec names no searching colour; owner check at the next playtest",
+      "from": "P2-1166",
+      "state": "open"
+    },
+    {
+      "id": "R-356",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "wanted_runtime",
+      "what": "officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's",
+      "from": "P2-1166",
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-12T03:04:42.851Z",
+        "by": "P2-1168"
+      }
+    },
+    {
+      "id": "R-357",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "10m",
+      "where": "player pistol",
+      "what": "the pistol is a stand-in until P2-1171",
+      "from": "P2-1166",
+      "state": "open"
+    },
+    {
+      "id": "R-358",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "minimap police",
+      "what": "the officer dot has no glow and touches the arrow disc, so it reads as a blip more than as police",
+      "from": "P2-1167",
+      "state": "open"
+    },
+    {
+      "id": "R-359",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "minimap search",
+      "what": "the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest",
+      "from": "P2-1167",
+      "state": "open"
+    },
+    {
+      "id": "R-360",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "the police tint on the small faint letters is hard to see in a still",
+      "from": "P2-1167",
+      "state": "open"
+    },
+    {
+      "id": "R-361",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "10m",
+      "where": "officer look",
+      "what": "the officers are the player's own body with a khaki tint, so they read as clones of the player (planned officer looks stand-in)",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-362",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "10m",
+      "where": "busted",
+      "what": "after the bust the officer keeps his fists up and the lock brackets stay on him",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-363",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "spawn",
+      "what": "officers can appear in view 120 m away; spawn out of sight first",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-364",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "coverage",
+      "what": "only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post)",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-365",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "search",
+      "what": "the footpath search after losing sight is built but no scenario drives it",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-366",
+      "date": "2026-12-12",
+      "source": "window",
+      "system": "cutroom",
+      "class": "",
+      "sev": "check",
+      "where": "cutroom/fixtures/demo/make.mjs",
+      "what": "makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp)",
+      "from": "",
       "state": "open"
     }
   ],

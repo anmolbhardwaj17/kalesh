@@ -265,3 +265,13 @@ It writes `<output>/titles/<piece>/<piece>_<shape>.titles.json` (each event's bo
 
 The assembly then lays the clips last, each at its own place, and taps the picture just before and just after them at each title's first, middle and last frame (raw yuv420p, before the encode). It measures that outside the titles' alpha nothing changed (luma where the alpha is 0, chroma where the whole 2x2 block's alpha is 0), and draws the phone sheet `<name>.titles.png`: each title's middle frame 390 px wide, clean and then with the safe rectangle, the keep-outs and its box, with each size in pixels on the phone. Text sizes are judged on that sheet.
 
+
+## The crew's agent files
+
+`agents/<role>.md`, one per maker: showrunner, dp, editor, sound, finisher. Each states its stage, its inputs, the one file it writes, the skills it loads (the front matter `skills` list, the same as `crew/roles.json`), what it never does and its self-check. A maker's check is never a verdict: only the preflight, the critic and the owner pass a piece. The files name no project: a project's own lines go in a house rule file of its config (`rules`), which every brief lists.
+
+Copy them into a project with `node <package>/bin/sync-agents.mjs --project <dir>`: each becomes `<dir>/.claude/agents/cutroom-<role>.md`, the package file under a generated header (the name prefixed, one comment line). Edit the package file and sync again, never a copy; `--check` writes nothing and exits 1 when a copy is missing, edited or has no package file. `brief` names the agent to spawn (`agent: cutroom-<role> (file ...)`) and how this project runs cutroom. `test/agents.test.mjs` checks the headings, the agreement with roles.json and the stages, the sync and the brief line.
+
+## House skills
+
+`skills/<name>/SKILL.md`: short craft notes the crew loads, each under 6 KB, with numbers a maker can act on, a sources section and 3 eval cases (a case line and a verdict line, so a reader test can hide the verdict). A project's house rule files win where they are stricter. Picture side: `trailer-structure` (cold open, rising action, stopdown, drop, button, timed templates), `beat-sync` (the fitted grid, the biggest hits, picture leads by 0 to 2 frames, re-measure after the render), `vertical-hooks` (frame 0, motion and the line by the hook time, loops, safe zones from the style pack). `skills/vendor/` is for public skills copied as they came, with their licences (the guard skips it). `test/skills.test.mjs` checks the shape of every house skill.

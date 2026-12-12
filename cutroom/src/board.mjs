@@ -3,7 +3,8 @@
 //   readBoard(ctx)          { id, row, stages, round, label, entries, hold, result, ... }
 //                            ctx: { cfg (readConfig), id, rows and files (loadFormats) }
 //   nextStep(board, prog)   { kind: RUN | SPAWN | READY | SHELVED | REFUSED | HELD, stage, role, command, why }
-//   roleBrief(board, role, { stage })  the brief text of a role: its inputs, its one output, the house rules, its skills
+//   roleBrief(board, role, { stage, cli })  the brief text of a role: its agent, inputs, its one output, the house rules,
+//                            its skills and (with cli) how this project runs cutroom
 // A stage is done when its file exists, passes its check and is not older than the files of its inputs. The walk stops
 // at the first stage that is not done: that stage holds the board, with the reason named.
 // Rules past the walk:
@@ -16,7 +17,7 @@
 //     never reaches READY.
 import fs from 'node:fs';
 import path from 'node:path';
-import { STAGE_DEFS, VERDICTS, FIX, PRODUCER, outputPath, checkOutput, loadRoles, redoable } from './stages.mjs';
+import { STAGE_DEFS, VERDICTS, FIX, PRODUCER, outputPath, checkOutput, loadRoles, redoable, agentOf } from './stages.mjs';
 import { PIECE_FILE } from './piece.mjs';
 
 const readJson = (file) => {
@@ -213,7 +214,7 @@ export function roleStages(board, role) {
  * The brief of a role, as text: the stage it works, its inputs, its one output, the house rule files and its skills.
  * The stage is the one the board holds when it is the role's, else the role's first stage that is not done.
  */
-export function roleBrief(board, role, { stage, rules = [], roles = loadRoles(), rel = (f) => f } = {}) {
+export function roleBrief(board, role, { stage, rules = [], roles = loadRoles(), rel = (f) => f, cli } = {}) {
   const r = roles[role];
   if (!r) throw new Error(`unknown role ${role} (roles: ${Object.keys(roles).join(', ')})`);
   const mine = roleStages(board, role);
@@ -227,6 +228,8 @@ export function roleBrief(board, role, { stage, rules = [], roles = loadRoles(),
   const lines = [];
   lines.push(`BRIEF ${role} for piece ${board.id}, stage ${s}${board.round === 2 ? ' (fix round)' : ''}`);
   lines.push(`role: ${r.title}`);
+  const agent = agentOf(role, roles);
+  lines.push(agent ? `agent: ${agent.name} (file ${rel(agent.file)}; spawn it with this brief)` : `agent: none yet for ${role}; spawn a general agent with this brief`);
   lines.push(`format: ${board.formatId}${board.row ? ` (${board.row.title})${board.row.untested ? ', UNTESTED row' : ''}` : ''}${board.machinery ? '; MACHINERY TEST' : ''}`);
   lines.push(`job: ${d.job}`);
   const held = board.hold && board.hold.stage === s ? board.hold : null;
@@ -248,6 +251,7 @@ export function roleBrief(board, role, { stage, rules = [], roles = loadRoles(),
   if (!rules.length) lines.push('  (none in the config)');
   lines.push(`skills: ${r.skills.length ? r.skills.join(', ') : 'none'}`);
   lines.push(`never: ${r.never}`);
+  if (cli) lines.push(`cutroom commands: ${[...cli.head, '<command>', '<args>', ...cli.tail].join(' ')}`);
   lines.push(`done when: the output validates and is newer than its inputs; then the producer runs next ${board.id}`);
   return `${lines.join('\n')}\n`;
 }

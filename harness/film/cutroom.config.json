@@ -1,0 +1,9 @@
+{
+  "about": "Kalesh as the first client of the film package (P2X-009). harness/bin/film.mjs passes every cutroom command this config. Plates, scouts and cuts land in harness/reports/film (gitignored); piece sources in harness/film/pieces/<id>/. House rules: REELS.md and PROJECT_NOTES.md (P2X-013: the Kalesh lines of the crew).",
+  "adapter": "./adapter/index.mjs",
+  "adapter_options": { "zone": "PD-01", "corridor_km": [0.66, 0.74, 4.62, 4.8] },
+  "style": "./style",
+  "pieces": "./pieces",
+  "output": "../reports/film",
+  "rules": ["../design/REELS.md", "./PROJECT_NOTES.md"]
+}

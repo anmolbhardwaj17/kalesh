@@ -13,7 +13,9 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const AGENTS = path.join(ROOT, '.claude', 'agents');
 // 7.5 KB (was 6 KB; raised 2026-11-21 for the process review rules). P2-481: a tripwire, an agent file over it warns.
 const CAP = 7680;
-const EXPECTED = ['art-director', 'art-reviewer', 'builder', 'content-writer', 'director', 'editor', 'planner', 'verifier'];
+// P2X-013: director.md and editor.md were replaced by the film crew (cutroom-*.md, generated from cutroom/agents/ and
+// checked by harness/film/crew.test.mjs, project-agnostic so not held to the Godot lines below).
+const EXPECTED = ['art-director', 'art-reviewer', 'builder', 'content-writer', 'planner', 'verifier'];
 
 // The two halves of the rule every copy must carry, and wording of the old rule that must not come back.
 const BLOCKER = 'a close range flaw in a view the player can reach is a blocker';
@@ -22,7 +24,7 @@ const OLD = [/2x or more zoom/i, /close-up only/i, /cosmetic close-up flaws/i, /
 
 describe('agent files (.claude/agents)', () => {
   const files = EXPECTED.map((n) => ({ n, t: read(`.claude/agents/${n}.md`) }));
-  it('the eight files are there', () => {
+  it('the six files are there', () => {
     const have = fs.readdirSync(AGENTS).filter((f) => f.endsWith('.md')).map((f) => f.replace(/\.md$/, ''));
     for (const n of EXPECTED) expect(have).toContain(n);
   });
