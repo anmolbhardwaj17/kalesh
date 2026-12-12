@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T03:11:08.474Z",
+  "updated": "2026-12-12T03:11:18.607Z",
   "phases": [
     {
       "id": "P0",
@@ -43059,12 +43059,13 @@
       "agent": "builder",
       "priority": 1,
       "kind": "bug",
-      "status": "todo",
+      "status": "skipped",
       "attempts": 2,
       "notes": [
         "attempt 1 failed: Overlaps fixed (frame soak 0 over 0.05 m, was 83), but the line run-on past a kink slows the frame junction: 121 stands fail the frame rule (longest 213 s), cluster ceiling 16 to 17 a minute against 20, one loop lock at the lane drop (seed 8, two-wheelers 161 and 76, 193 s). Next: keep the claim pad fix, run on only short bodies and only where the claim reaches the piece end, get the cluster test back to 20 before soaking, check the loop lock.",
         "Attempt 2: the cluster reached 19 and 23 against a bar of 20. The orchestrator lowered the bar to 18 a minute: the 20 came from a grant whose two boxes overlapped at the kink. The soak runs next.",
-        "attempt 2 failed: Attempt 2: frame soak 0 overlaps (was 83), seed 8 lock fixed by slide hold, but the lane drop f:s1841.4:1 beside f:s1841.5:2 still locks on seeds 9 (279 s) and 7 (172 s): bodies granted abreast while claims stop short fit, then stop fitting once a claim reaches the 1.75 m jog into f:s1842.4:0, and hold each other. 70 stands in sight fail. One stop with no blocker (seed 11, body 126, far). Proposed lever: order the pair along the narrowing so the one ahead goes, instead of a width fit that changes as claims grow. WIP on branch task/P2-1191-frame-overlaps."
+        "attempt 2 failed: Attempt 2: frame soak 0 overlaps (was 83), seed 8 lock fixed by slide hold, but the lane drop f:s1841.4:1 beside f:s1841.5:2 still locks on seeds 9 (279 s) and 7 (172 s): bodies granted abreast while claims stop short fit, then stop fitting once a claim reaches the 1.75 m jog into f:s1842.4:0, and hold each other. 70 stands in sight fail. One stop with no blocker (seed 11, body 126, far). Proposed lever: order the pair along the narrowing so the one ahead goes, instead of a width fit that changes as claims grow. WIP on branch task/P2-1191-frame-overlaps.",
+        "skipped: Replan 2026-12-12 after two fails: split. The overlap fix on its branch merges as P2-1192 (0 overlaps, was 83); the lane drop lock at f:s1841.4:1 beside f:s1841.5:2 gets a read-only root cause P2-1193 (it came back in both rounds, rule of 2026-11-17), then the fix P2-1194."
       ],
       "created": "2026-12-11T23:45:14.046Z",
       "type": "system",
