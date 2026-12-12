@@ -43,6 +43,9 @@ describe('the Kalesh adapter behind the cutroom contract', () => {
     await expect(a.capture(plan({ view: 'pd01_stand' }, { speed: 0.5 }), { level: 'final', shape: '1080x1920' })).rejects.toThrow(/slow motion is not built yet/);
     await expect(a.capture(plan({ view: 'pd01_stand' }), { level: 'draft', shape: '1080x1920' })).rejects.toThrow(/level must be previs or final/);
     await expect(contractCapture(a, plan({ view: 'pd01_stand' }), { level: 'final', shape: 'tall' })).rejects.toThrow(/shape must be WxH/);
+    // a piece's scout (no plan) of a subject the zone has not, or of none, is refused before any game starts
+    await expect(a.scout(null, ['1080x1920'], { id: 'p', subjects: ['pd01_south_drive'] })).rejects.toThrow(/pd01_south_drive is banned/);
+    await expect(a.scout(null, ['1080x1920'], { id: 'p', subjects: [] })).rejects.toThrow(/names no subject view/);
     expect(fs.readdirSync(out)).toEqual([]); // nothing captured, no lock log written
   });
   it('records where a capture runs: the commit and whether game/ is main\'s', () => {

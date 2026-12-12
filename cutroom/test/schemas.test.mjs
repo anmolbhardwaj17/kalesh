@@ -74,6 +74,25 @@ describe('the eleven schemas', () => {
     expect(deriveCuts(dip).map((c) => [c.at, c.type, c.frames, c.from])).toEqual([[0, 'dip_black', 6, -1], [78, 'smash', 0, 0]]);
   });
 
+  it('edit and plan: a seam is a join with no length that is not a cut, never on the first clip or shot', () => {
+    const e = good('edit');
+    e.clips[1].cut = 'seam';
+    expect(validate('edit', e).ok).toBe(true);
+    expect(deriveCuts(e)).toEqual([]);
+    e.clips[1].cut_frames = 4;
+    expect(paths(validate('edit', e))).toEqual(['clips[1].cut_frames']);
+    const first = good('edit');
+    first.clips[0].cut = 'seam';
+    expect(paths(validate('edit', first))).toEqual(['clips[0].cut']);
+    const p = good('plan');
+    p.shots[1].join = 'seam';
+    expect(validate('plan', p).ok).toBe(true);
+    p.shots[0].join = 'seam';
+    expect(paths(validate('plan', p))).toEqual(['shots[0].join']);
+    p.shots[0].join = 'fade';
+    expect(paths(validate('plan', p))).toEqual(['shots[0].join']);
+  });
+
   it('applies the rules a schema cannot say', () => {
     const e = good('edit');
     e.clips[0].out = 6;

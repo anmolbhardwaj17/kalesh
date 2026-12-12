@@ -175,3 +175,34 @@ describe('assemble on the demo project', () => {
     }
   });
 });
+
+describe('the measures read the picture under a full frame title (P2X-014)', () => {
+  // red then blue at 180x320 (analysis 36x64): one hard cut at frame 30. The master carries an opaque card over the
+  // whole frame from frame 20 to 40, as a 1080x1920 title card field does; the clean pass is the picture under it.
+  const W = 180, H = 320;
+  const plan = (cut) => ({ W, H, fps: 30, length: 60, clips: [{ T: 0, n: 0, L: 30, cut: 'cut' }, { T: 30, n: 0, L: 30, cut }] });
+  const make = (dir, name, vf, n) => { const f = path.join(dir, name); run('ffmpeg', ['-v', 'error', '-nostdin', '-y', '-f', 'lavfi', '-i', vf, '-frames:v', String(n), '-c:v', 'libx264rgb', '-qp', '0', f]); return f; };
+  const both = `color=c=red:s=${W}x${H}:r=30:d=1[a];color=c=blue:s=${W}x${H}:r=30:d=1[b];[a][b]concat=n=2:v=1:a=0`;
+  const card = { x: 0, y: 0, w: W, h: H };
+
+  it('goes blind on the master under the card (no NaN), and measures the cut and the seam on the clean pass', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cutroom-clean-'));
+    const red = make(dir, 'red.mkv', `color=c=red:s=${W}x${H}:r=30:d=1`, 30);
+    const blue = make(dir, 'blue.mkv', `color=c=blue:s=${W}x${H}:r=30:d=1`, 30);
+    const clean = make(dir, 'clean.mkv', both, 60);
+    const master = make(dir, 'master.mkv', `${both},drawbox=x=0:y=0:w=${W}:h=${H}:c=white:t=fill:enable='between(n,20,40)'`, 60);
+    expect(probe(clean).frames).toBe(60);
+    const blind = measureMaster(master, plan('cut'), { mezz: [red, blue], overlays: [card] });
+    expect(blind.analysed_share).toBe(0);
+    expect(blind.cuts_measured).toBe(0);
+    const blindSeam = measureMaster(master, plan('seam'), { mezz: [red, blue], overlays: [card] });
+    expect(blindSeam.seams[0]).toMatchObject({ at: 30, step: null, meets: false, blind: true });
+    const seen = measureMaster(master, plan('cut'), { mezz: [red, blue], overlays: [card], clean });
+    console.log(`clean pass: ${seen.cuts_on_frame} of ${seen.cuts_measured} cuts on frame (blind master: ${blind.cuts_on_frame} of ${blind.cuts_measured}), analysed share ${seen.analysed_share}`);
+    expect(seen).toMatchObject({ picture: 'clean', analysed_share: 1, cuts_measured: 1, cuts_on_frame: 1 });
+    const seam = measureMaster(master, plan('seam'), { mezz: [red, blue], overlays: [card], clean }).seams[0];
+    expect(Number.isFinite(seam.step)).toBe(true);
+    expect(seam).toMatchObject({ at: 30, meets: false });
+    expect(seam.step).toBeGreaterThan(0.1);
+  }, LONG);
+});

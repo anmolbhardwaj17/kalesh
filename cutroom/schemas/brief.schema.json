@@ -60,6 +60,16 @@
       ],
       "description": "One of the row's frame rates; the row's first when absent."
     },
+    "subjects": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The adapter subjects (cutroom subjects) the scout films before the plan. Absent: the subject ids the brief's text names (src/adapter.mjs pickSubjects)."
+    },
     "idea": {
       "type": "string",
       "minLength": 8,

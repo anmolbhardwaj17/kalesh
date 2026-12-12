@@ -7,7 +7,7 @@
 //   handles  frames kept before in and after out on each plate (default 12), clamped to the clip
 //   thumbs   frames per contact sheet (default 6)
 // subjects()                       { subjects: [{ id, what, tags, file }], banned: [{ id, why }] }
-// scout(plan, shapes)              writes <output>/scout/<scout id or all>/: shotlog.json, shotlog.png, sheets/<id>.png
+// scout(plan, shapes, opts)        writes <output>/scout/<scout id, opts.id or all>/ (plan null: opts.subjects, else every clip): shotlog.json, shotlog.png, sheets/<id>.png
 // capture(plan, { level, shape })  one plate per shot. final: the source file untouched (nothing re-encoded), the plate
 //                                  is a frame range on it; previs: a proxy at quarter size in <output>/plates/previs/
 // A plan shot names its clip in capture: { clip, in?, out? } (shot in and out win over the sidecar's).
@@ -217,11 +217,15 @@ export function create(options = {}, ctx = {}) {
     return { e, thumbs };
   }
 
-  async function scout(plan, shapes = []) {
+  async function scout(plan, shapes = [], opts = {}) {
     const { clips, byId, side } = load();
-    const pick = plan ? [...new Set(shotClips(plan, byId, side.banned).map((s) => s.clip))].map((id) => byId.get(id)) : clips.filter((c) => !side.banned.has(c.id));
+    const want = !plan && Array.isArray(opts.subjects) ? opts.subjects : null;
+    const unknown = (want || []).filter((id) => !byId.has(id) || side.banned.has(id));
+    if (unknown.length) throw new Error(`footage: ${unknown.join(', ')} ${unknown.length === 1 ? 'is' : 'are'} not a clip to scout in ${clipsDir}`);
+    const pick = plan ? [...new Set(shotClips(plan, byId, side.banned).map((s) => s.clip))].map((id) => byId.get(id))
+      : want ? want.map((id) => byId.get(id)) : clips.filter((c) => !side.banned.has(c.id));
     if (!pick.length) throw new Error(`footage: no clips to scout in ${clipsDir}`);
-    const id = (plan && plan.scout && plan.scout.id) || 'all';
+    const id = (plan && plan.scout && plan.scout.id) || (!plan && opts.id) || 'all';
     const outDir = path.join(output, 'scout', id);
     const logs = await pool(pick, 3, (c) => logClip(c, side, shapes));
     for (const { e, thumbs } of logs) {

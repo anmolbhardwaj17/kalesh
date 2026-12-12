@@ -70,13 +70,14 @@
               "cut",
               "smash",
               "match",
+              "seam",
               "dissolve",
               "dip_black",
               "dip_white",
               "flash",
               "whip"
             ],
-            "description": "How this clip comes in. Hard: cut, smash, match. With a length (cut_frames): dissolve, dip_black, dip_white, flash, whip. Every transition starts on the cut frame."
+            "description": "How this clip comes in. Hard: cut, smash, match. Seam: a planned pixel-matched handover (the last frame of the clip before is this clip's first picture), a join with no length that is not a cut (not counted, text may run across it; never on the first clip). With a length (cut_frames): dissolve, dip_black, dip_white, flash, whip. Every transition starts on the cut frame."
           },
           "cut_frames": {
             "type": "integer",

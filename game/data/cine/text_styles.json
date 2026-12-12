@@ -69,14 +69,14 @@
       }
     },
     "hook": {
-      "lines": [{ "font": "sans_light", "size": 46, "tracking": 0.2 }],
+      "lines": [{ "font": "sans_semibold", "size": 78, "tracking": 0.02 }],
       "max_lines": 1,
       "max_chars": 26,
       "line_height": 1.1,
       "reveal": "fade",
       "fade_frames": 5,
       "place": {
-        "vertical": { "anchor": "center", "x": 540, "y": 820 },
+        "vertical": { "anchor": "center", "x": 540, "y": 580 },
         "wide": { "anchor": "center", "x": 960, "y": 540 }
       }
     }

@@ -71,7 +71,7 @@ describe('the proof render logic', () => {
     const ev = (dx, dy) => [
       { id: 'text[1]', kind: 'text', style: 'location', box: { x0: 760 + dx, y0: 270 + dy, x1: 990 + dx, y1: 372 + dy } },
       { id: 'text[2]', kind: 'text', style: 'subtitle', box: { x0: 313 + dx, y0: 1356 + dy, x1: 767 + dx, y1: 1420 + dy } },
-      { id: 'text[0]', kind: 'text', style: 'hook', box: { x0: 174 + dx, y0: 794 + dy, x1: 906 + dx, y1: 846 + dy } },
+      { id: 'text[0]', kind: 'text', style: 'hook', box: { x0: 174 + dx, y0: p.styles.hook.place.vertical.y - 26 + dy, x1: 906 + dx, y1: p.styles.hook.place.vertical.y + 26 + dy } },
       { id: 'cards[0]', kind: 'card', card: 'end', box: { x0: 160 + dx, y0: 725 + dy, x1: 920 + dx, y1: 1075 + dy } },
     ];
     expect(placeRows(ev(0, 0), p).every((r) => r.ok)).toBe(true);

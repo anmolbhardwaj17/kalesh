@@ -11,7 +11,7 @@
 // clip runs on under it from its handle frames (out, out + 1, ...). Nothing borrows the incoming clip's head, and
 // the length of the cut is the sum of its clips. A first clip with a transition comes in from black (white for
 // dip_white and flash). Frame for frame: source frame in + floor(k x rate) shows at the clip's frame k.
-import { clipFrames, deriveCuts, HARD_CUTS, IMAGE_SOURCE } from './schemas.mjs';
+import { clipFrames, deriveCuts, NO_LENGTH, IMAGE_SOURCE } from './schemas.mjs';
 
 const EPS = 1e-9;
 /** Transitions that need the outgoing clip's frames after its out (its tail handles). */
@@ -146,7 +146,7 @@ export function planConform(edit, sources, { slowOk = false } = {}) {
   edit.clips.forEach((c, i) => {
     const s = sources[i] || {};
     const L = clipFrames(c);
-    const n = HARD_CUTS.includes(c.cut) ? 0 : c.cut_frames || 0;
+    const n = NO_LENGTH.includes(c.cut) ? 0 : c.cut_frames || 0;
     const next = edit.clips[i + 1];
     const tail = next && NEEDS_TAIL.has(next.cut) ? next.cut_frames || 0 : 0;
     const clip = { index: i, kind: s.kind, file: s.file, label: s.label || c.source, source: c.source, in: c.in, out: c.out, rate: c.rate ?? 1, T, L, n, cut: c.cut, tail, K: L + tail, width: s.width, height: s.height };

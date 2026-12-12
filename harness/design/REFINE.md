@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 366 (open 318, closed 48). Open by sev: car 35, 10m 78, 3m 48, perf 29, check 128.
+Rows: 375 (open 327, closed 48). Open by sev: car 35, 10m 82, 3m 48, perf 29, check 133.
 
 ## How to use it
 
@@ -21,9 +21,10 @@ None: no system has 2 open rows of one class.
 
 - hud: 51 (10m 32, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
+- film: 14 (10m 5, 3m 1, check 8)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 11 (check 11)
-- film: 8 (10m 1, 3m 1, check 6)
+- cutroom: 8 (check 8)
 - map screen: 8 (10m 6, check 2)
 - police: 8 (10m 3, perf 1, check 4)
 - props: 8 (10m 2, 3m 4, check 2)
@@ -31,7 +32,6 @@ None: no system has 2 open rows of one class.
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat anim: 5 (10m 3, 3m 2)
-- cutroom: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
 - camera: 4 (car 1, 10m 3)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (318)
+## Open rows (327)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -432,6 +432,15 @@ None: no system has 2 open rows of one class.
 | R-364 | 12-12 | self | police | - | check | coverage | only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post) | P2-1168 |
 | R-365 | 12-12 | self | police | - | check | search | the footpath search after losing sight is built but no scenario drives it | P2-1168 |
 | R-366 | 12-12 | window | cutroom | - | check | cutroom/fixtures/demo/make.mjs | makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp) | - |
+| R-367 | 12-12 | self | film | - | check | scout | the blockout flag reads the zones.json state, so it is true on every game key until a judge marks PD-01 final; make it read blockout geometry in the frame | P2X-014 |
+| R-368 | 12-12 | self | film | - | 10m | sat_to_street 2.9 to 3.6 s | as the drape fades the game top view shows flat sandy ground and plain roofs for about 0.6 s | P2X-014 |
+| R-369 | 12-12 | self | film | - | 10m | sat_to_street 5.9 to 6.3 s | the drop past the gulmohar canopy is a dark smear of leaves over half the frame | P2X-014 |
+| R-370 | 12-12 | self | film | - | 10m | sat_to_street end | the last 2 s push along parked white cars, one with a crumpled front; not the strongest picture to end on | P2X-014 |
+| R-371 | 12-12 | self | cutroom | - | check | mix | cutroom mix reads plate audio as stem but the plate manifest writes audio; the stem cue had to point at the wav | P2X-014 |
+| R-372 | 12-12 | self | cutroom | - | check | finish | the finish encode is tagged full range BT.601; platforms expect BT.709 limited | P2X-014 |
+| R-373 | 12-12 | self | film | - | check | sat_to_street 16:9 | no 1920x1080 plates, so no X master | P2X-014 |
+| R-374 | 12-12 | self | film | - | 10m | sat_to_street sound | the one silence dips only 2.4 dB and the 10.37 s accent has no sound of its own (no crossing vehicle in the picture) | P2X-014 |
+| R-375 | 12-12 | self | cutroom | - | check | skills | sound-design-foley and title-kinetic-typography are named in briefs but in no skills folder | P2X-014 |
 
 ## Closed rows (48)
 
