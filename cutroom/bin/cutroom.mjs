@@ -19,7 +19,8 @@
 //   cutroom next <piece> [--config <file>]     the one next step: RUN <command>, SPAWN <role> with its brief, READY,
 //                                              SHELVED, or REFUSED (a verdict written at a maker stage) / HELD
 //   cutroom brief <piece> --role <role> [--stage <stage>] [--config <file>]
-//                                              a role's brief: its inputs, its one output, the house rules, its skills
+//                                              a role's brief: its agent file, its inputs, its one output, the house
+//                                              rules, its skills and the cutroom command line of this project
 //   cutroom music [--config <file> | --dir <folder>] [--mood <m>] [--min-s <n>] [--piece <id>]
 //                                              the music folder: each track by mood with its length, integrated loudness,
 //                                              true peak, licence and whether a piece cut to it may be posted; refuses a
@@ -454,7 +455,7 @@ function nextCmd([id], flags) {
   else console.log(n.kind);
   console.log(`stage: ${n.stage || '-'}${p.b.round === 2 ? ' (fix round)' : ''}${p.b.machinery ? ', MACHINERY TEST' : ''}`);
   if (n.why) console.log(`why: ${n.why}`);
-  if (n.kind === 'SPAWN') process.stdout.write(`\n${roleBrief(p.b, n.role, { stage: n.stage, rules: p.cfg.paths.rules, rel: p.rel })}`);
+  if (n.kind === 'SPAWN') process.stdout.write(`\n${roleBrief(p.b, n.role, { stage: n.stage, rules: p.cfg.paths.rules, rel: p.rel, cli: prog(p.cfgFile) })}`);
   return n.kind === 'RUN' || n.kind === 'SPAWN' || n.kind === 'READY' ? 0 : 1;
 }
 
@@ -464,7 +465,7 @@ function briefCmd([id], flags) {
   const p = board(id, flags);
   if (!p) return 1;
   try {
-    process.stdout.write(roleBrief(p.b, flags.role, { stage: flags.stage, rules: p.cfg.paths.rules, roles, rel: p.rel }));
+    process.stdout.write(roleBrief(p.b, flags.role, { stage: flags.stage, rules: p.cfg.paths.rules, roles, rel: p.rel, cli: prog(p.cfgFile) }));
     return 0;
   } catch (e) {
     console.error(`cutroom brief: ${e.message}`);

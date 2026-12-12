@@ -165,7 +165,18 @@ export function checkOutput(stage, doc, ctx) {
   return e;
 }
 
-/** The crew rows: { roles: { <id>: { title, skills, never } } }. */
+/** The crew rows: { roles: { <id>: { title, agent, skills, never } } }. */
 export function loadRoles(file = ROLES_FILE) {
   return JSON.parse(fs.readFileSync(file, 'utf8')).roles;
+}
+
+/** The package folder, and the prefix a role's agent takes once synced into a project (bin/sync-agents.mjs). */
+export const PACKAGE_DIR = path.resolve(path.dirname(ROLES_FILE), '..');
+export const AGENT_PREFIX = 'cutroom-';
+
+/** A role's agent: { name (the synced agent's name), file (the package file, absolute) }, or null when it has none. */
+export function agentOf(role, roles = loadRoles()) {
+  const r = roles[role];
+  if (!r || !r.agent) return null;
+  return { name: `${AGENT_PREFIX}${role}`, file: path.join(PACKAGE_DIR, r.agent) };
 }

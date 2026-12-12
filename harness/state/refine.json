@@ -4380,6 +4380,54 @@
       "what": "box is a fixed 1.75 m standing height, too tall for a crouched or knocked down body; use the head bone",
       "from": "P2-1164",
       "state": "open"
+    },
+    {
+      "id": "R-348",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "crew skills",
+      "what": "the six house skills are not installed in .claude/skills and four public skills the crew lists exist nowhere yet (P2X-017, P2X-018)",
+      "from": "P2X-013",
+      "state": "open"
+    },
+    {
+      "id": "R-349",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "title events",
+      "what": "text and card events live in edit.json; a finisher edit would mark the sound stage stale; settle the owner of title events in P2-491 or P2X-014",
+      "from": "P2X-013",
+      "state": "open"
+    },
+    {
+      "id": "R-350",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "agent skills field",
+      "what": "whether a spawn errors on a missing skill in the skills front matter is unconfirmed; check on the first crew spawn",
+      "from": "P2X-013",
+      "state": "open"
+    },
+    {
+      "id": "R-351",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "harness",
+      "class": "",
+      "sev": "check",
+      "where": "brief roles",
+      "what": "brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles",
+      "from": "P2X-013",
+      "state": "open"
     }
   ],
   "notes": [
