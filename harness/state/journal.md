@@ -4335,3 +4335,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 15:23 mentor message mmxk8lz2j handled (triage answer): Yes. The window test run is going now; when it finishes I read it and start the world, gameplay and film work in the same turn.
 - 2026-12-12 15:43 [P2-1192] start (attempt 1): Space ledger frame overlap fix merges from the P2-1191 branch: claim pad from the body front, drawn run-on, slide hold
 - 2026-12-12 15:43 [P2-1169] start (attempt 1): Mission objective kinds for fights: down the attackers, catch on foot, arrest, lose the wanted level
+- 2026-12-12 15:48 mentor message mmxk9hs4w handled (triage answer): Answered in the terminal: P2 is about 79 percent done (634 of about 806 live tasks). The rest is world traffic and city kits, the M03 and M04 fight and police block, the film pieces, then the phase gate.
