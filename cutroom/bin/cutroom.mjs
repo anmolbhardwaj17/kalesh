@@ -8,11 +8,13 @@
 //   cutroom new <id> --format <row> [--config <file>]
 //                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
 //   cutroom cuts <edit file>                   print the cuts derived from an edit list's clips
-//   cutroom scout [--config <file>] [--piece <id>]
+//   cutroom scout [--config <file>] [--piece <id> | --plan <file>]
 //                                              the adapter's scout: all subjects, or the clips of a piece's plan; with
-//                                              --piece it writes the piece's scout.json (the scout stage)
-//   cutroom capture --piece <id> --level <previs|final> --shape <WxH> [--config <file>]
-//                                              the adapter's plates for a piece; writes <output>/plates/<piece>_<level>_<shape>.json
+//                                              --piece it writes the piece's scout.json (the scout stage); --plan scouts
+//                                              a plan file outside the pieces folder (a fixture)
+//   cutroom capture (--piece <id> | --plan <file>) --level <previs|final> --shape <WxH> [--config <file>]
+//                                              the adapter's plates for a piece (or a plan file: its piece id names the
+//                                              plates); writes <output>/plates/<piece>_<level>_<shape>.json
 //   cutroom status <piece> [--config <file>]   the board of a piece: each stage, who runs it, its file and its state
 //   cutroom next <piece> [--config <file>]     the one next step: RUN <command>, SPAWN <role> with its brief, READY,
 //                                              SHELVED, or REFUSED (a verdict written at a maker stage) / HELD
@@ -113,8 +115,8 @@ const COMMANDS = {
   formats: { flags: ['config'], positional: 0 },
   new: { flags: ['config', 'format'], positional: 1, required: ['format'] },
   cuts: { flags: [], positional: 1 },
-  scout: { flags: ['config', 'piece'], positional: 0 },
-  capture: { flags: ['config', 'piece', 'level', 'shape'], positional: 0, required: ['piece', 'level', 'shape'] },
+  scout: { flags: ['config', 'piece', 'plan'], positional: 0 },
+  capture: { flags: ['config', 'piece', 'plan', 'level', 'shape'], positional: 0, required: ['level', 'shape'] },
   demo: { flags: [], positional: 0 },
   music: { flags: ['config', 'dir', 'mood', 'min-s', 'piece'], positional: 0 },
   status: { flags: ['config'], positional: 1 },
@@ -280,12 +282,25 @@ function readPlan(cfg, piece) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 }
 
+/** A plan file given by path, checked against the plan schema; prints the refusal and returns null when it fails. */
+function readPlanFile(file) {
+  if (!fs.existsSync(file)) { console.error(`cutroom: no plan at ${file}`); return null; }
+  const r = validateFile('plan', file);
+  if (!r.ok) { for (const l of formatErrors('plan', r.errors)) console.error(`cutroom: ${l}`); return null; }
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
 async function scoutCmd(flags) {
+  if (flags.piece && flags.plan) { console.error(`cutroom scout: give --piece or --plan, not both\n\n${USAGE}`); return 2; }
   const p = await project(flags);
   if (!p) return 1;
   let plan = null;
   let shapes = [];
-  if (flags.piece) {
+  if (flags.plan) {
+    plan = readPlanFile(path.resolve(flags.plan));
+    if (!plan) return 1;
+    shapes = plan.shapes;
+  } else if (flags.piece) {
     const dir = path.join(p.cfg.paths.pieces, flags.piece);
     if (!fs.existsSync(dir)) { console.error(`cutroom: no piece ${flags.piece} at ${dir}`); return 1; }
     // before the plan (the scout stage) every subject is scouted in the piece's shapes; after it, the plan's clips
@@ -306,6 +321,12 @@ async function scoutCmd(flags) {
     fs.writeFileSync(out, `${JSON.stringify({ kind: 'scout', piece: flags.piece, made: new Date().toISOString(), log: r.log, sheet: r.sheet, shapes, clips }, null, 2)}\n`);
     console.log(`cutroom scout: the scout stage of ${flags.piece} is ${out}`);
   }
+  if (r && !Array.isArray(r.clips) && Array.isArray(r.stills)) {
+    console.log(`cutroom scout: ${r.stills.length} still${r.stills.length === 1 ? '' : 's'}`);
+    for (const s of r.stills) console.log(`  ${String(s.shot).padEnd(20)} ${String(s.label ?? '').padEnd(4)} ${String(s.shape ?? '').padEnd(10)} ${s.still}  ${JSON.stringify(s.numbers || {})}`);
+    if (r.sheet) console.log(`  sheet:    ${r.sheet}`);
+    return 0;
+  }
   if (!r || !Array.isArray(r.clips)) { console.log('cutroom scout: done (the adapter returned no shot log)'); return 0; }
   console.log(`cutroom scout: ${r.clips.length} clip${r.clips.length === 1 ? '' : 's'}`);
   console.log(`  ${'clip'.padEnd(16)} ${'size'.padEnd(9)} ${'fps'.padStart(6)} ${'frames'.padStart(6)} ${'secs'.padStart(6)}  in..out    motion`);
@@ -321,10 +342,12 @@ async function captureCmd(flags) {
   const opts = { level: flags.level, shape: flags.shape };
   const bad = checkCaptureOptions(opts);
   if (bad.length) { console.error(`cutroom ${bad.join('; ')}`); return 2; }
+  if (!flags.piece === !flags.plan) { console.error(`cutroom capture: give --piece or --plan (one of them)\n\n${USAGE}`); return 2; }
   const p = await project(flags);
   if (!p) return 1;
-  const plan = readPlan(p.cfg, flags.piece);
+  const plan = flags.plan ? readPlanFile(path.resolve(flags.plan)) : readPlan(p.cfg, flags.piece);
   if (!plan) return 1;
+  flags.piece = flags.piece || plan.piece;
   let plates;
   try { plates = await capture(p.adapter, plan, opts); } catch (e) { console.error(`cutroom capture: ${e.message}`); return 1; }
   const out = path.join(p.cfg.paths.output, 'plates', `${flags.piece}_${opts.level}_${opts.shape}.json`);

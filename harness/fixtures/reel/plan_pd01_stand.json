@@ -1,0 +1,17 @@
+{
+  "piece": "fixture-stand-pd01",
+  "line": "P2X-009 fixture: a 5 s push at the auto stand view, for the previs against final plate cost and the handles.",
+  "scout": { "id": "fixture-stand-pd01" },
+  "shapes": ["1080x1920"],
+  "shots": [
+    {
+      "id": "pd01_stand_push",
+      "why": "a slow push up the stand side of the corridor, every frame moves",
+      "lens": { "focal_mm": 28 },
+      "move": { "type": "push", "speed": "slow" },
+      "light": { "time": "afternoon" },
+      "duration_s": 5,
+      "capture": { "view": "pd01_stand", "dolly_m": 6, "ease": "linear", "traffic": { "seed": 7 }, "subject": { "kind": "place", "id": "PD-01" }, "ground_rel": true }
+    }
+  ]
+}

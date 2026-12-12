@@ -1,6 +1,6 @@
-// P2-489: the scout's pure parts (harness/cine/scout.mjs): the keys it visits, the camera hash, gate G1's scout check
-// (no scout, a stale scout, a scout missing a shape), the blockout tiles, the numbers under a still, and reel.mjs
-// refusing a wrong flag with its usage. The game run itself is reel.mjs scout (printed numbers in the task report).
+// P2-489: the scout's pure parts (harness/film/adapter/scout.mjs since P2X-009): the keys it visits, the camera hash, gate G1's scout check
+// (no scout, a stale scout, a scout missing a shape), the blockout tiles and the numbers under a still. The game run
+// itself is film.mjs scout (the adapter's scout(); the CLI's usage is tested in film.test.mjs).
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { scoutKeys, cameraHash, lintPlan, blockoutTiles, blockoutRegions, zoneAt, zoneWorldTiles, cutSpans, stillLines, scoutSheet, SHAPES } from './scout.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
 function plan() {
   return {
@@ -217,14 +217,3 @@ describe('scout numbers', () => {
   });
 });
 
-describe('reel.mjs usage', () => {
-  it('prints its usage and exits non-zero on a wrong flag or a wrong value', () => {
-    const run = (args) => spawnSync(process.execPath, [path.join(ROOT, 'harness', 'bin', 'reel.mjs'), ...args], { encoding: 'utf8' });
-    for (const args of [['scout', 'x', '--bogus'], ['lint', 'x', '--landscape'], ['scout', 'x', '--life', 'maybe'], ['nope']]) {
-      const r = run(args);
-      expect(r.status, args.join(' ')).not.toBe(0);
-      expect(r.stdout).toMatch(/reel\.mjs scout <date>/);
-    }
-    expect(run(['--help']).status).toBe(0);
-  });
-});

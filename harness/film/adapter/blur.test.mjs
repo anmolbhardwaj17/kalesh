@@ -1,4 +1,4 @@
-// P2-490: the motion blur maths of the plates (harness/cine/blur.mjs): the shutter plan, the sub-frame groups, the
+// P2-490: the motion blur maths of the plates (harness/film/adapter/blur.mjs): the shutter plan, the sub-frame groups, the
 // ffmpeg blend filter against the same maths in JS (a tiny raw grey movie through ffmpeg, no engine), the edge spread,
 // repeated frames and the audio slice of the sound stem.
 import { describe, expect, it } from 'vitest';

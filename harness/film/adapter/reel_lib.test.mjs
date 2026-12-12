@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateStoryboard, plateFrames, shotGameArgs, findMarkers, scoutFrames } from './reel_lib.mjs';
+import { validateStoryboard, plateFrames, shotGameArgs, findMarkers, scoutFrames, shotPasses, injectReelHook, RIG_INJECT_TAG } from './reel_lib.mjs';
 
 const key = (t) => ({ t, pos: [0, 10, 0], look: [0, 0, -50] });
 const sb = (shots, extra = {}) => ({ date: '2026-11-15', shots, ...extra });
@@ -52,5 +52,23 @@ describe('scoutFrames', () => {
   });
   it('takes the first, middle and last frame of a shot without keys', () => {
     expect(scoutFrames({ kind: 'image', image: 'a.png' }, 121).map((x) => x.frame)).toEqual([0, 60, 120]);
+  });
+});
+
+describe('reel passes and old builds (moved from the retired motion_lib.test.mjs, P2X-009)', () => {
+  it('adds a matte pass per matte on the same path', () => {
+    const p = shotPasses({ id: 's', keys: [{ t: 0, pos: [0, 0, 0] }], mattes: [{ id: 'g', keep: 'LM_x' }] });
+    expect(p.map((x) => x.id)).toEqual(['s', 's__matte_g']);
+    expect(p[1].shot.matte).toEqual({ keep: ['LM_x'] });
+    expect(p[1].shot.keys).toEqual(p[0].shot.keys);
+    expect(p[1].shot.mattes).toBeUndefined();
+  });
+  it('injects the reel hook into an old debug server once', () => {
+    const src = 'func _dispatch(method, a):\n\tmatch method:\n\t\t"ping":\n\t\t\treturn 1\n\t\t"setCamera":\n\t\t\treturn 2\n';
+    const out = injectReelHook(src);
+    expect(out).toContain('\t\t"reel":\n\t\t\treturn await _reel_rig().hook(a)\n\t\t"setCamera":');
+    expect(out).toContain(RIG_INJECT_TAG);
+    expect(injectReelHook(out)).toBe(out);
+    expect(injectReelHook('nothing here')).toBeNull();
   });
 });

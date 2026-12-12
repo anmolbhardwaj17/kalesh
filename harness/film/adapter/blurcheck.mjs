@@ -1,4 +1,4 @@
-// The motion blur check of the plates (P2-490; CLI: reel.mjs blurcheck). Renders the fixture storyboard
+// The motion blur check of the plates (P2-490; P2X-009: run as node harness/film/adapter/blurcheck.mjs). Renders the fixture storyboard
 // (harness/fixtures/reel/blur_storyboard.json: a fast pan of 90 degrees in 2 s and a static camera at the PD-01 market
 // view, with traffic) as 30 fps motion blur plates, then both again on the old 60 fps path (no blur: the render time,
 // and the renderer's own edge width, since MSAA and the encode already spread an edge about 1.5 to 2 px), and measures

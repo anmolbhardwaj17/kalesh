@@ -1,4 +1,4 @@
-// The reel scout with numbers (P2-489, harness/design/REELS.md step 3; CLI: reel.mjs scout and reel.mjs lint).
+// The reel scout with numbers (P2-489, harness/design/REELS.md step 3; P2X-009: the Kalesh adapter's scout(), CLI film.mjs scout).
 // A scout stands every shot's camera at each of its keys in the running game (the reel rig's `scout`, game/debug/
 // reel_scout.gd over game/cine/framing.gd), in 9:16 and 16:9, and writes a JPEG per key and shape, scout.json with the
 // framing numbers (the subject's height and margins, the horizon tilt, the moving agents in view, the world edge and
@@ -11,14 +11,25 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { launchGame } from '../bin/godotclient.mjs';
-import { acquire } from '../bin/heavylock.mjs';
-import { validateStoryboard, shotGameArgs, isStill } from '../bin/reel_lib.mjs';
-import { toSec } from '../bin/motion_lib.mjs';
+import { launchGame } from '../../bin/godotclient.mjs';
+import { shotLock } from './lock.mjs';
+import { validateStoryboard, shotGameArgs, isStill } from './reel_lib.mjs';
 
-export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 /** The two shapes of a scout: vertical 9:16 (Reels, Shorts) and landscape 16:9 (Twitter), at delivery size. */
 export const SHAPES = { vertical: [1080, 1920], landscape: [1920, 1080] };
+/** A time of an old edit.json layer: seconds, or "b<beat>" on its bpm grid from offset_s (kept from the retired motion engine). */
+export function toSec(edit, v) {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') {
+    const m = v.trim().match(/^b(-?\d+(?:\.\d+)?)$/);
+    if (m) return Number(edit.offset_s || 0) + Number(m[1]) * (60 / Number(edit.bpm || 120));
+    const n = Number(v);
+    if (Number.isFinite(n)) return n;
+  }
+  throw new Error(`not a time: ${JSON.stringify(v)} (seconds or "b<beat>")`);
+}
+
 /** The fields of a shot that move the camera or change what it films: a change to any makes the scout stale. */
 const CAMERA_FIELDS = ['keys', 'ease', 'speed', 'shake', 'lens', 'dolly_zoom', 'motion', 'near', 'far', 'subject', 'ground_rel', 'stage', 'time_of_day', 'hour'];
 
@@ -79,7 +90,7 @@ export function cameraHash(sb) {
  */
 export function lintPlan(sb, scout) {
   const out = [];
-  if (!scout) return ['no scout: run reel.mjs scout before the plan is fixed (REELS.md step 3)'];
+  if (!scout) return ['no scout: run film.mjs scout before the plan is fixed (REELS.md step 3)'];
   const hash = cameraHash(sb);
   if (scout.cameraHash !== hash) out.push(`stale scout: the plan's cameras changed since the scout (hash ${scout.cameraHash || 'none'}, plan ${hash}); scout again`);
   const edited = sb?.camera_edited_at ? Date.parse(sb.camera_edited_at) : NaN;
@@ -285,10 +296,10 @@ export async function scoutSheet(stills, file) {
  * ('on' | 'off' | null: null leaves the game's default, traffic from the shot's own `traffic`), zones (zones.json),
  * zoneMap (harness/data/areas/zone_map.json) and offset (the tile index offset) for the blockout tiles, edit (an
  * edit.json: adds the cut's in and out frames of each shot), warmFrames (the first still's warm-up, 0 the old 4
- * frames), log. Writes outDir/scout.json and outDir/scout_sheet.jpg; returns {scout, file, sheet, wallS}. Holds the
- * heavy lock.
+ * frames), hold (lock.mjs shotLock), log. Writes outDir/scout.json and outDir/scout_sheet.jpg; returns {scout, file,
+ * sheet, wallS}. Holds one heavy lock slot for the scout (P2X-009: lock.mjs, so the process can take it again after).
  */
-export async function runScout({ sb, outDir, shapes = ['vertical', 'landscape'], only = null, life = null, zones = null, zoneMap = null, offset = [0, 0], edit = null, warmFrames = 30, log = () => {} }) {
+export async function runScout({ sb, outDir, shapes = ['vertical', 'landscape'], only = null, life = null, zones = null, zoneMap = null, offset = [0, 0], edit = null, warmFrames = 30, hold = null, log = () => {} }) {
   const v = validateStoryboard(sb);
   if (v.errors.length) throw new Error(`storyboard:\n  ${v.errors.join('\n  ')}`);
   const groups = scoutKeys(sb, only, edit);
@@ -306,7 +317,7 @@ export async function runScout({ sb, outDir, shapes = ['vertical', 'landscape'],
     if (!launches.has(key)) launches.set(key, { args, shots: [] });
     launches.get(key).shots.push({ shot, keys: g.keys });
   }
-  const release = await acquire(`scout ${sb.date || path.basename(outDir)}`);
+  const release = await (hold || shotLock())('scout', `film scout ${sb.date || path.basename(outDir)}`);
   const t0 = Date.now();
   const stills = [];
   const notes = [];

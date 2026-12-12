@@ -1,0 +1,21 @@
+{
+  "piece": "fixture-scout-pd01",
+  "line": "P2X-009 fixture: the P2-489 scout of pd01_market_fp_n (scout_pd01.json) through the cutroom contract, with its saved numbers.",
+  "scout": { "id": "fixture-scout-pd01" },
+  "shapes": ["1080x1920", "1920x1080"],
+  "shots": [
+    {
+      "id": "pd01_market_fp_n",
+      "why": "the golden fixed view north along the market side, one key",
+      "lens": { "focal_mm": 24 },
+      "move": { "type": "static" },
+      "light": { "time": "15" },
+      "duration_s": 2,
+      "capture": {
+        "from": "harness/fixtures/reel/scout_pd01.json#pd01_market_fp_n",
+        "life": "on",
+        "expect": { "_saved": "P2-489 (backlog summary): place PD-01 has no node, so no subject height; movers 14 with life on, 0 off", "subject_height_pct": null, "movers_min": 3, "tolerance_pts": 2 }
+      }
+    }
+  ]
+}
