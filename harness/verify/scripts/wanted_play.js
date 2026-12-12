@@ -72,6 +72,8 @@ async function stage() {
   await D.foot('stage', { x: spot.x, z: spot.z, h: hDeg });
   await S.waitSim(0.6);
   await D.wanted('reset');
+  // P2-1168: these parts stage their own officers for sight alone; the foot police would send more and make them hostile
+  await D.wanted('police', { on: false });
   await S.waitSim(0.1);
 }
 // the corner shown and, searching, on a lit beat of the blink

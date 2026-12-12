@@ -4,7 +4,14 @@
 ##   info    the runtime's info(): {level, state (CLEAR, SEEN, SEARCHING), circle {centre, radius, unseen, clearLeft},
 ##           escapeLeft, pendingCalls, seenBy, units [{id, kind, d, sees, blocked, eye}], crimes [{kind, t, seen, near,
 ##           from, to, up, victim}], hud (the last Hud.set_wanted state), known, t, tickUs}
-##   reset   staging between parts of a script: back to level 0 with no crimes, calls or attackers (as a new game)
+##   reset   staging between parts of a script: back to level 0 with no crimes, calls or attackers (as a new game); the
+##           foot police's officers go too (their counters stay)
+##   police {on, clear}   (P2-1168) the foot police (police/foot_police.gd): on false stops them (no officers sent, the
+##           brain's wanted level held at 0: a script that stages its own officers for sight alone); clear zeroes the
+##           counters. Answers {on, t, officers {id: {mode, spawnT, reachedT, routeM, awayM, left, pos, brain, weapon}},
+##           dispatches [{id, t, post, routeM, awayM, seenAtSpawn}], why, whistles, barks [{kind, line, t}], shotsByLevel
+##           (officer pistol shots by level), watch {ticks, lane (ticks with an officer on a live lane outside a crossing),
+##           worst}, poolWatch (combat('watch'): inside, under), graphNodes, tickUs, bust (wanted_runtime.gd bust_info)}
 ## state().wanted is {level, state, circle, escapeLeft, pendingCalls} of the same runtime (null when none).
 extends Node
 
@@ -24,7 +31,19 @@ func hook(_method: String, a: Array) -> Dictionary:
 		"reset":
 			r.reset()
 			return {"ok": true, "result": r.info()}
-	return {"ok": false, "error": "wanted(cmd): unknown cmd %s (info, reset)" % cmd}
+		"police":
+			var o: Dictionary = a[1] if a.size() > 1 and a[1] is Dictionary else {}
+			var f: Node = r.get("foot")
+			if f == null:
+				return {"ok": false, "error": "wanted(police): no foot police"}
+			if o.has("on"):
+				f.set_on(bool(o.on))
+			if bool(o.get("clear", false)):
+				f.clear_counts()
+			var i: Dictionary = f.info()
+			i["bust"] = r.bust.duplicate(true)
+			return {"ok": true, "result": i}
+	return {"ok": false, "error": "wanted(cmd): unknown cmd %s (info, reset, police)" % cmd}
 
 
 ## state().wanted: the short read.

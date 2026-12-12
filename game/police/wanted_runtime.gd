@@ -19,14 +19,20 @@
 ##                 core's witness callable (this runtime's sight)
 ##   shot_public   the player's shot (combat:shot): heard at once (wanted_core.gd `heard`: raises without a SEEN state
 ##                 unless a unit sees the player), near_police when any unit stands within SIGHT_M (+2, else +1)
-## Witness calls come with the witness task (P2-1182): no event here names witnesses yet. Busted and wasted (officer_m,
-## stopped, down, health) are the foot police and outcome tasks' to pass (P2-1168, P2-1170).
+## Witness calls come with the witness task (P2-1182): no event here names witnesses yet. Wasted (health) is the outcome
+## task's to pass (P2-1170).
+## P2-1168: busted. Each tick the core gets officer_m (the nearest officer unit's flat distance; none while the player
+## stands in a no-combat zone), stopped (the player on foot under busted.stoppedMS) and down (the player's fighter
+## down); bust_info() keeps the count's start, the busted tick and the seconds held. The foot police (foot_police.gd, a
+## child) are stepped after the core's tick; last_seen is the player's place when a unit last saw him or a crime of his
+## was reported (where the officers go when nobody sees him).
 ## HUD (hud_state()): level, searching (state SEARCHING: the stars blink) and the known chips: face and clothes once a
 ## unit has seen the player during this level, vehicle when seen driving.
 ## Respect rule: police are people doing a job; the force is invented (wanted.json names).
 extends Node
 
 const Core := preload("res://police/wanted_core.gd")
+const Foot := preload("res://police/foot_police.gd")
 const SIGHT_M := 40.0
 const CONE_DEG := 120.0
 const EYE_M := 1.6
@@ -52,6 +58,13 @@ var tick_us := 0
 var _t := 0.0
 var _hud_last := {}
 var _connected := false
+var foot: Node = null
+## The player's feet when a unit last saw him or a crime was reported (world metres).
+var last_seen := Vector3.INF
+## The busted count: {startT (the sim time it began, -1 none), heldS, bustedT, bustedHeldS, bustedTicks, last (the last
+## count that ended without a bust: {startT, endT, heldS}), events (wanted:busted sent on GameEvents)}.
+var bust := {"startT": -1.0, "heldS": 0.0, "bustedT": -1.0, "bustedHeldS": 0.0, "bustedTicks": 0, "last": {}}
+var _hold_ticks := 0
 
 
 static func of(tree: SceneTree, parent: Node) -> Node:
@@ -71,6 +84,10 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group("wanted_runtime")
+	if foot == null:
+		foot = Foot.new()
+		foot.setup(self, core.data)
+		add_child(foot)
 	var clock := get_node_or_null("/root/SimClock")
 	if clock != null and not _connected:
 		clock.sim_tick.connect(step)
@@ -97,6 +114,11 @@ func attach(h: Node) -> void:
 
 func reset() -> void:
 	core.reset()
+	last_seen = Vector3.INF
+	bust = {"startT": -1.0, "heldS": 0.0, "bustedT": -1.0, "bustedHeldS": 0.0, "bustedTicks": 0, "last": {}}
+	_hold_ticks = 0
+	if foot != null:
+		foot.reset()
 	attackers.clear()
 	_incident.clear()
 	known.clear()
@@ -162,14 +184,23 @@ func step(dt: float) -> void:
 		s["in_vehicle"] = me.driving
 	_look(me)
 	s["seen_by"] = seen_by.duplicate()
+	if not me.is_empty():
+		if not seen_by.is_empty():
+			last_seen = me.feet
+		_busted_inputs(me, s)
 	if not seen_by.is_empty() and core.level() > 0:
 		known["face"] = true
 		known["clothes"] = true
 		if bool(me.get("driving", false)):
 			known["vehicle"] = true
+	var had_outcome := not core.outcome().is_empty()
 	core.tick(dt, s)
+	if not had_outcome:
+		_count_bust(dt)
 	if core.level() == 0:
 		known.clear()
+	if foot != null:
+		foot.step(dt, me, core)
 	_push_hud()
 	tick_us = Time.get_ticks_usec() - t0
 
@@ -185,7 +216,8 @@ func _player() -> Dictionary:
 		var ch: Variant = pm.get("character")
 		if ch is CollisionObject3D:
 			rids.append((ch as CollisionObject3D).get_rid())
-		return {"feet": v.global_position, "head": v.global_position + Vector3.UP * ROOF_M, "driving": true, "rids": rids}
+		return {"feet": v.global_position, "head": v.global_position + Vector3.UP * ROOF_M, "driving": true, "rids": rids,
+			"speed": 0.0}
 	var c: Node3D = pm.get("character") if pm != null and pm.get("character") is Node3D else null
 	if c == null:
 		c = get_tree().get_first_node_in_group("player") as Node3D
@@ -193,7 +225,11 @@ func _player() -> Dictionary:
 		return {}
 	if c is CollisionObject3D:
 		rids.append((c as CollisionObject3D).get_rid())
-	return {"feet": c.global_position, "head": c.global_position + Vector3.UP * HEAD_M, "driving": false, "rids": rids}
+	var sp := 0.0
+	if c is CharacterBody3D:
+		sp = Vector2((c as CharacterBody3D).velocity.x, (c as CharacterBody3D).velocity.z).length()
+	return {"feet": c.global_position, "head": c.global_position + Vector3.UP * HEAD_M, "driving": false, "rids": rids,
+		"speed": sp}
 
 
 func _place(p: Vector3) -> Dictionary:
@@ -257,6 +293,49 @@ func _look(me: Dictionary) -> void:
 		seen_by.append(u.id)
 
 
+## The busted inputs of the core (P2-1168): officer_m, stopped and down.
+func _busted_inputs(me: Dictionary, s: Dictionary) -> void:
+	var b: Dictionary = core.data.get("busted", {})
+	s["stopped"] = not bool(me.driving) and float(me.get("speed", 0.0)) < float(b.get("stoppedMS", 0.5))
+	var pf: Object = host.core.fighter(PLAYER) if host != null else null
+	s["down"] = pf != null and str(pf.phase) == "down"
+	var quiet: bool = host != null and host.core.protect.zone_at(_place(me.feet)) != ""
+	var best := INF
+	for u: Dictionary in units:
+		if str(u.kind) == "officer":
+			best = minf(best, float(u.get("d", INF)))
+	s["officer_m"] = INF if quiet else best
+	s["quiet"] = quiet
+
+
+## Keeps the busted count's start, its end without a bust and the bust itself (bust_info()).
+func _count_bust(dt: float) -> void:
+	var h: float = core.hold()
+	var busted: bool = not core.outcome().is_empty() and str(core.outcome().get("kind", "")) == "busted"
+	if h > 0.0 or busted:
+		if float(bust.startT) < 0.0:
+			bust.startT = snappedf(_t - dt, 0.0001)
+			_hold_ticks = 0
+		_hold_ticks += 1
+		bust.heldS = snappedf(h, 0.0001)
+	elif float(bust.startT) >= 0.0:
+		bust.last = {"startT": bust.startT, "endT": snappedf(_t, 0.0001), "heldS": bust.heldS, "ticks": _hold_ticks}
+		bust.startT = -1.0
+		bust.heldS = 0.0
+	if busted:
+		bust.bustedT = snappedf(_t, 0.0001)
+		bust.bustedHeldS = snappedf(h, 0.0001)
+		bust.bustedTicks = _hold_ticks
+
+
+## The player's place when last seen, world x and z (the player's own place when never seen).
+func last_seen_xz() -> Vector2:
+	if last_seen == Vector3.INF:
+		var me := _player()
+		return Vector2(me.feet.x, me.feet.z) if not me.is_empty() else Vector2.ZERO
+	return Vector2(last_seen.x, last_seen.z)
+
+
 ## The nearest police unit's distance to the player (INF when none).
 func nearest_unit_m() -> float:
 	var best := INF
@@ -285,11 +364,20 @@ func _on_combat(type: String, d: Dictionary) -> void:
 			elif by == PLAYER and victim != PLAYER:
 				_player_hit(victim, d)
 		"combat:shot":
-			if str(d.get("id", "")) == PLAYER:
+			var sid := str(d.get("id", ""))
+			if sid != PLAYER and foot != null and _is_officer(sid):
+				foot.on_officer_shot(core.level())
+			if sid == PLAYER:
 				_report({"kind": "shot_public", "heard": true, "near_police": nearest_unit_m() <= SIGHT_M})
 		"crime:report":
 			if str(d.get("by", "")) == PLAYER:
 				_report(d.duplicate(true))
+
+
+func _is_officer(id: String) -> bool:
+	var pool: Node = get_tree().get_first_node_in_group("fighter_pool") if is_inside_tree() else null
+	var a: Node = pool.actors.get(id) if pool != null and id != PLAYER else null
+	return a != null and is_instance_valid(a) and str(a.get("kind")) == "officer"
 
 
 func _targets_player(id: String) -> bool:
@@ -321,6 +409,8 @@ func _report(ev: Dictionary) -> void:
 	var me := _player()
 	if not ev.has("place") and not me.is_empty():
 		ev["place"] = _place(me.feet)
+	if not me.is_empty():
+		last_seen = me.feet
 	ev["by"] = PLAYER
 	if not ev.has("witnesses"):
 		ev["witnesses"] = []
@@ -340,9 +430,13 @@ func _report(ev: Dictionary) -> void:
 
 
 func _on_wanted(type: String, d: Dictionary) -> void:
+	if type == "wanted:busted" and foot != null:
+		foot.on_busted()
 	var ev: Node = get_node_or_null("/root/GameEvents") if is_inside_tree() else null
 	if ev != null:
 		ev.emit_event(type, d.duplicate(true))
+		if type == "wanted:busted":
+			bust.events = int(bust.get("events", 0)) + 1
 
 
 func _push_hud() -> void:
@@ -370,4 +464,6 @@ func info() -> Dictionary:
 	return {"level": core.level(), "state": core.state(), "circle": circle,
 		"escapeLeft": circle.clearLeft if circle != null else null, "pendingCalls": core.pending_calls(),
 		"seenBy": seen_by.duplicate(), "units": us, "crimes": crimes.duplicate(true), "hud": _hud_last.duplicate(true),
-		"known": known.keys(), "t": snappedf(_t, 0.001), "tickUs": tick_us}
+		"known": known.keys(), "t": snappedf(_t, 0.001), "tickUs": tick_us, "bust": bust.duplicate(true),
+		"holdS": snappedf(core.hold(), 0.0001), "outcome": core.outcome(),
+		"footUs": foot.tick_us if foot != null else 0}
