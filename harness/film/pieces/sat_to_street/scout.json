@@ -1,0 +1,16 @@
+{
+  "kind": "scout",
+  "piece": "sat_to_street",
+  "made": "2026-12-12T01:15:25.622Z",
+  "log": "/Users/apple/Desktop/code/kalesh/.worktrees/reel/harness/reports/film/scout/sat_to_street/scout.json",
+  "sheet": "/Users/apple/Desktop/code/kalesh/.worktrees/reel/harness/reports/film/scout/sat_to_street/scout_sheet.jpg",
+  "shapes": [
+    "1080x1920",
+    "1920x1080"
+  ],
+  "clips": [
+    "pd01_top",
+    "pd01_market_fp_n",
+    "pd01_stand"
+  ]
+}

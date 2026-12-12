@@ -15,7 +15,10 @@ node bin/cutroom.mjs new <id> --format <row> [--config <file>]
                                                         make a piece folder and print its stages
 node bin/cutroom.mjs cuts <edit file>                   print the cuts derived from an edit list
 node bin/cutroom.mjs scout [--config <file>] [--piece <id>]
-                                                        the adapter's scout: all subjects, or a piece's clips
+                                                        the adapter's scout: all subjects; with --piece before its
+                                                        plan the subjects its brief names (its `subjects`, else the
+                                                        subject ids in its text; refused when none), after it the
+                                                        plan's clips
 node bin/cutroom.mjs capture --piece <id> --level <previs|final> --shape <WxH> [--config <file>]
                                                         the plates of a piece, written as a manifest
 node bin/cutroom.mjs status <piece> [--config <file>]   the board of a piece: each stage, who runs it, its file, its state
@@ -60,7 +63,7 @@ Paths are relative to the config file. `doctor` prints one row per part and chec
 | Method | Answers |
 |---|---|
 | `subjects()` | What can be filmed today, and what is banned |
-| `scout(plan, shapes)` | Stills with numbers at every camera key, in every shape |
+| `scout(plan, shapes, opts)` | Stills with numbers at every camera key, in every shape. Plan null: the subjects `opts.subjects` (default all) into `opts.id`'s folder, `opts.mood` a light hint |
 | `capture(plan, { level, shape })` | Plates at level `previs` (cheap) or `final` |
 
 Export the three by name or as a default object, or export a factory `create(options, ctx)` that returns them. `src/adapter.mjs` checks the contract and names any missing method. Each plan shot carries a `capture` block that only the adapter reads.
@@ -115,7 +118,7 @@ The brief is checked against its row (`src/formats.mjs` `checkBrief`, and `cutro
 | Stage | Who | Writes | Reads |
 |---|---|---|---|
 | treatment | showrunner | `brief.json` (checked against its row) | the format row |
-| scout | producer: `cutroom scout --piece <id>` | `scout.json` (points at the adapter's shot log) | treatment |
+| scout | producer: `cutroom scout --piece <id>` | `scout.json` (points at the adapter's shot log; `clips` are the subjects the brief names) | treatment |
 | plan | dp | `plan.json` | treatment, scout |
 | previs | producer: `cutroom capture --level previs` | `<output>/plates/<id>_previs_<master>.json` | plan |
 | animatic | editor | `animatic.json` (an edit list, `"stage": "animatic"`) | treatment, plan, previs |
@@ -185,7 +188,7 @@ How it works: onsets are peaks of a 20-band spectral flux, each moved to the att
 The edit list (`schemas/edit.schema.json`) has one video track and one overlay track:
 
 - `clips`: in timeline order. `source` is a shot id of the plan (its plate from `<output>/plates/<piece>_<final, or previs for an animatic>_<shape>.json`), a video file or a still image (png, jpg, webp), files relative to the piece folder. `in` and `out` are frames of the plate file (out exclusive); a plate's handles are the frames between its `plate_in` and `plate_out` outside them.
-- `cut` is how the clip comes in. Hard: `cut`, `smash`, `match`. With a length `cut_frames`: `dissolve`, `dip_black`, `dip_white`, `flash`, `whip`. Every transition starts on its cut frame and lasts inside the incoming clip: the incoming clip plays from its own in, the outgoing one runs on under it from its tail handles. So the length of the cut is the sum of its clips, and the cuts are derived from the clips (`deriveCuts`). A first clip with a transition comes in from black (white for `dip_white` and `flash`).
+- `cut` is how the clip comes in. Hard: `cut`, `smash`, `match`. Seam: `seam`, a planned pixel-matched handover (the clip before ends on this clip's first picture, for example a still that becomes the game); it has no length and is a join, not a cut: `deriveCuts` leaves it out, so the beat check, the cut counts and the text rule never see it, and text may run across it. It is refused on the first clip, and `assemble` fails a seam whose two frames step more than the shot around it (`seamStep`: over 0.02 mean grey and over 3 times the median step of 3 frame pairs each side). A plan shot says the same with `"join": "seam"`. With a length `cut_frames`: `dissolve`, `dip_black`, `dip_white`, `flash`, `whip`. Every transition starts on its cut frame and lasts inside the incoming clip: the incoming clip plays from its own in, the outgoing one runs on under it from its tail handles. So the length of the cut is the sum of its clips, and the cuts are derived from the clips (`deriveCuts`). A first clip with a transition comes in from black (white for `dip_white` and `flash`).
 - `rate`: source frames per timeline frame, default 1 (frame for frame). The playback rate is rate x timeline fps / plate fps: a 25 fps plate on a 30 fps cut plays at 1.2x, every frame fresh. A playback rate under 1 is refused unless the style pack's `style.json` says `"slow_playback": true` (a slower shot is rendered slower at the source).
 - `fit`: `fill` (cover and crop at `focus`, the default) or `fit` (whole, black bars).
 - A still needs its `move`: the view at the start and end (`x`, `y` as shares of the image, `zoom` 1 = the frame just covers it), an `ease` and optionally the whole move's `frames`. A view off the image is refused.

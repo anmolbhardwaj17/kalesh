@@ -3,7 +3,7 @@
 //       outgoing clip (from the mean colours of the master against the outgoing mezzanine run on), repeated frames
 //       (two master frames alike where the mezzanine frames differ), frame exactness (each body frame matches its
 //       own mezzanine frame better than the ones each side), the length against the sum of the clips, and the DRAFT
-//       stamp on 10 sampled frames
+//       stamp on 10 sampled frames; per seam (a planned pixel-matched join, not a cut) whether its two frames meet
 //   cutFrame(...) / departWeight(...)             the pure parts, tested on numbers
 //   stripSheet(master, plan, { title })           one row per clip: a frame every fps/10 frames plus the last
 //       before the next cut (yellow) and the first after it (red), each with its timeline frame number
@@ -15,8 +15,27 @@ import { weight, stripFrames } from './conform.mjs';
 export const SHEET_W = 1560;
 const SEARCH = 8; // frames each side of a planned cut that the measure looks at
 const MOVES = 0.003; // a mezzanine pair that differs less than this (mean abs, 0..1) is a still moment: not judged
+const SEAM_FLOOR = 0.02; // a seam may always step this much (mean abs grey, 0..1) between its two frames
+const SEAM_TIMES = 3; // ... or this many times the steps of the frames each side of it
 
-const analysisSize = (W, H) => {
+/**
+ * A seam on the master: the step from the outgoing clip's last frame to the incoming clip's first (mean abs grey,
+ * 0..1) against the steps of up to 3 frame pairs each side. It meets when the step is no bigger than
+ * max(SEAM_FLOOR, SEAM_TIMES x their median): a pixel-matched handover moves no more than the shot around it.
+ * steps: the grey steps of the master pairs (steps[f] = frame f against f - 1), at: the seam frame.
+ */
+export function seamStep(steps, at) {
+  const near = [];
+  for (let k = 1; k <= 3; k++) for (const f of [at - k, at + k]) if (f >= 1 && f < steps.length) near.push(steps[f]);
+  near.sort((a, b) => a - b);
+  const local = near.length ? near[Math.floor((near.length - 1) / 2)] : 0;
+  const limit = Math.max(SEAM_FLOOR, SEAM_TIMES * local);
+  const step = steps[at] ?? 0;
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  return { at, step: r3(step), local: r3(local), limit: r3(limit), meets: step <= limit };
+}
+
+export const analysisSize = (W, H) => {
   const aw = W >= H ? 64 : 36;
   return { aw, ah: 2 * Math.round((aw * H) / W / 2) };
 };
@@ -72,18 +91,27 @@ export function cutFrame(means, expected, from, to, threshold) {
 const decode = (file, w, h, mask) => readFrames(file, { width: w, height: h }).frames.map((b) => frameStats(b, mask));
 
 /** Every measure of the conform on the master. The stamp and the overlay boxes are left out of the picture measures:
- * they are on the master and not on the mezzanines. Under a full frame overlay nothing is left to measure. */
-export function measureMaster(master, plan, { mezz, stamp = null, overlays = [] }) {
+ * they are on the master and not on the mezzanines. Under a full frame overlay (a title card field) nothing would be
+ * left to measure, so the assembly hands in `clean`: the joined picture before any overlay, title or stamp, at the
+ * analysis size (joinGraph `clean`). With it the picture measures read the whole frame of the picture under the
+ * titles; the stamp is still measured on the master. A seam with no pixel left to read is `blind` and does not meet. */
+export function measureMaster(master, plan, { mezz, stamp = null, overlays = [], clean = null }) {
   const { W, H } = plan;
   const { aw, ah } = analysisSize(W, H);
-  const mask = analysisMask(aw, ah, W, H, [...(stamp ? [stamp] : []), ...overlays]);
+  const mask = clean ? new Uint8Array(aw * ah).fill(1) : analysisMask(aw, ah, W, H, [...(stamp ? [stamp] : []), ...overlays]);
   const kept = mask.reduce((a, b) => a + b, 0) / mask.length;
-  const M = decode(master, aw, ah, mask);
+  const M = decode(clean || master, aw, ah, mask);
   const Z = mezz.map((f) => decode(f, aw, ah, mask));
   const means = M.map((s) => s.mean);
   const cuts = [];
+  const seams = [];
+  const steps = plan.clips.some((c) => c.cut === 'seam') ? M.map((m, f) => (f ? greyDiff(m.grey, M[f - 1].grey) : 0)) : [];
   plan.clips.forEach((c, i) => {
     if (i === 0) return;
+    if (c.cut === 'seam') {
+      if (c.T < M.length) seams.push(kept > 0 ? { to: i, ...seamStep(steps, c.T) } : { to: i, at: c.T, step: null, local: null, limit: SEAM_FLOOR, meets: false, blind: true });
+      return;
+    }
     const o = plan.clips[i - 1];
     const zo = Z[i - 1];
     const expected = (f) => zo[Math.min(zo.length - 1, Math.max(0, f - o.T))].mean;
@@ -120,11 +148,11 @@ export function measureMaster(master, plan, { mezz, stamp = null, overlays = [] 
   const length = { frames: M.length, probed: probed.frames, duration_s: probed.duration_s, sum_of_clips: plan.length, off: M.length - plan.length };
   const measured = cuts.filter((c) => c.measurable);
   const result = {
-    cuts, cuts_on_frame: measured.filter((c) => c.off === 0).length, cuts_measured: measured.length,
+    cuts, seams, cuts_on_frame: measured.filter((c) => c.off === 0).length, cuts_measured: measured.length,
     max_off: measured.reduce((m, c) => Math.max(m, c.off === null ? Infinity : Math.abs(c.off)), 0),
     repeats: { count: repeats.length, pairs, frames: repeats },
     exact: { frames: exact, checked: exactChecked, off: offFrames },
-    length, analysed_share: Math.round(kept * 1000) / 1000,
+    length, analysed_share: Math.round(kept * 1000) / 1000, picture: clean ? 'clean' : 'master',
   };
   if (stamp) result.stamp = measureStamp(master, stamp, M.length);
   return result;

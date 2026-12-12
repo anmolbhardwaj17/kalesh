@@ -1,0 +1,105 @@
+{
+  "piece": "sat_to_street",
+  "fps": 30,
+  "loudness_lufs": -14,
+  "true_peak_db": -1,
+  "cues": [
+    {
+      "id": "music",
+      "kind": "music",
+      "source": "jalandhar",
+      "at": 0,
+      "frames": 400,
+      "from_beat": 102,
+      "gain_db": 0,
+      "fade_in": 3,
+      "fade_out": 2
+    },
+    {
+      "id": "wind_height",
+      "kind": "bed",
+      "source": "sfx_reel_wind_high",
+      "source_in": 15,
+      "at": 0,
+      "frames": 216,
+      "gain_db": -13,
+      "fade_in": 4,
+      "fade_out": 50
+    },
+    {
+      "id": "fall_whoosh",
+      "kind": "whoosh",
+      "source": "sfx_reel_whoosh",
+      "source_in": 3,
+      "at": 141,
+      "frames": 40,
+      "gain_db": -13,
+      "fade_out": 15
+    },
+    {
+      "id": "game_stem",
+      "kind": "stem",
+      "source": "../../../reports/film/plates/sat_to_street/final_1080x1920/fall_plate_audio.wav",
+      "source_in": 159,
+      "at": 191,
+      "frames": 208,
+      "gain_db": 3,
+      "fade_in": 6,
+      "fade_out": 8,
+      "lead": "L",
+      "lead_frames": 8
+    },
+    {
+      "id": "riser_to_drop",
+      "kind": "riser",
+      "source": "sfx_reel_riser",
+      "source_in": 30,
+      "at": 165,
+      "frames": 60,
+      "gain_db": -9,
+      "fade_out": 3
+    },
+    {
+      "id": "canopy_birds",
+      "kind": "bed",
+      "source": "sfx_reel_birds_morning",
+      "source_in": 30,
+      "at": 176,
+      "frames": 259,
+      "gain_db": -9,
+      "fade_in": 6
+    },
+    {
+      "id": "market_lead",
+      "kind": "sfx",
+      "source": "sfx_reel_city_ambience",
+      "source_in": 286,
+      "at": 222,
+      "frames": 177,
+      "gain_db": -7,
+      "fade_out": 3,
+      "lead": "J",
+      "lead_frames": 15
+    },
+    {
+      "id": "stopdown",
+      "kind": "silence",
+      "at": 216,
+      "frames": 6
+    },
+    {
+      "id": "card_impact",
+      "kind": "hit",
+      "source": "sfx_reel_impact",
+      "source_in": 5,
+      "at": 400,
+      "frames": 35,
+      "gain_db": -1,
+      "fade_out": 20,
+      "duck": {
+        "bed_db": -10,
+        "release": 6
+      }
+    }
+  ]
+}

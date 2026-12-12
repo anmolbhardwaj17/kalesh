@@ -9,9 +9,10 @@
 //                                              make the piece folder <pieces>/<id>/ with piece.json and print its stages
 //   cutroom cuts <edit file>                   print the cuts derived from an edit list's clips
 //   cutroom scout [--config <file>] [--piece <id> | --plan <file>]
-//                                              the adapter's scout: all subjects, or the clips of a piece's plan; with
-//                                              --piece it writes the piece's scout.json (the scout stage); --plan scouts
-//                                              a plan file outside the pieces folder (a fixture)
+//                                              the adapter's scout: all subjects, or with --piece before its plan the
+//                                              subjects its brief names (refused when it names none), after it the
+//                                              plan's clips; --piece writes the piece's scout.json (the scout stage);
+//                                              --plan scouts a plan file outside the pieces folder (a fixture)
 //   cutroom capture (--piece <id> | --plan <file>) --level <previs|final> --shape <WxH> [--config <file>]
 //                                              the adapter's plates for a piece (or a plan file: its piece id names the
 //                                              plates); writes <output>/plates/<piece>_<level>_<shape>.json
@@ -92,7 +93,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readConfig, checkConfig, openAdapter, CONFIG_NAME } from '../src/config.mjs';
 import { KINDS, validateFile, formatErrors, deriveCuts } from '../src/schemas.mjs';
-import { capture, checkCaptureOptions } from '../src/adapter.mjs';
+import { capture, checkCaptureOptions, pickSubjects, scoutClips } from '../src/adapter.mjs';
 import { loadFormats, validateBrief, BUILTIN_FORMATS } from '../src/formats.mjs';
 import { makePiece } from '../src/piece.mjs';
 import { readBoard, nextStep, roleBrief, statusLines } from '../src/board.mjs';
@@ -297,6 +298,7 @@ async function scoutCmd(flags) {
   if (!p) return 1;
   let plan = null;
   let shapes = [];
+  let opts;
   if (flags.plan) {
     plan = readPlanFile(path.resolve(flags.plan));
     if (!plan) return 1;
@@ -304,7 +306,8 @@ async function scoutCmd(flags) {
   } else if (flags.piece) {
     const dir = path.join(p.cfg.paths.pieces, flags.piece);
     if (!fs.existsSync(dir)) { console.error(`cutroom: no piece ${flags.piece} at ${dir}`); return 1; }
-    // before the plan (the scout stage) every subject is scouted in the piece's shapes; after it, the plan's clips
+    // before the plan (the scout stage) the subjects the brief names are scouted in the piece's shapes, into the
+    // piece's own scout folder; after it, the plan's clips
     if (fs.existsSync(path.join(dir, 'plan.json'))) {
       plan = readPlan(p.cfg, flags.piece);
       if (!plan) return 1;
@@ -312,15 +315,26 @@ async function scoutCmd(flags) {
     } else {
       const rec = path.join(dir, 'piece.json');
       shapes = fs.existsSync(rec) ? JSON.parse(fs.readFileSync(rec, 'utf8')).shapes || [] : [];
+      const briefFile = path.join(dir, 'brief.json');
+      if (!fs.existsSync(briefFile)) { console.error(`cutroom scout: no brief at ${briefFile} (the scout films what the brief names)`); return 1; }
+      const brief = JSON.parse(fs.readFileSync(briefFile, 'utf8'));
+      if (!shapes.length) shapes = brief.shapes || [];
+      let list;
+      try { list = await p.adapter.subjects(); } catch (e) { console.error(`cutroom scout: ${e.message}`); return 1; }
+      const pick = pickSubjects(brief, list);
+      if (pick.errors.length) { for (const e of pick.errors) console.error(`cutroom scout: ${e}`); return 1; }
+      console.log(`cutroom scout: ${flags.piece} names ${pick.ids.join(', ')} (by its ${pick.by === 'subjects' ? 'subjects list' : 'text'})`);
+      opts = { id: flags.piece, subjects: pick.ids, mood: brief.mood };
     }
   }
   let r;
-  try { r = await p.adapter.scout(plan, shapes); } catch (e) { console.error(`cutroom scout: ${e.message}`); return 1; }
+  try { r = await (opts ? p.adapter.scout(plan, shapes, opts) : p.adapter.scout(plan, shapes)); } catch (e) { console.error(`cutroom scout: ${e.message}`); return 1; }
   if (flags.piece && r && r.log) {
     const out = path.join(p.cfg.paths.pieces, flags.piece, 'scout.json');
-    const clips = Array.isArray(r.clips) ? r.clips.map((c) => c.id) : [];
+    const clips = scoutClips(r);
+    if (!clips.length) { console.error(`cutroom scout: the adapter's scout of ${flags.piece} returned no clips or stills; ${out} is not written`); return 1; }
     fs.writeFileSync(out, `${JSON.stringify({ kind: 'scout', piece: flags.piece, made: new Date().toISOString(), log: r.log, sheet: r.sheet, shapes, clips }, null, 2)}\n`);
-    console.log(`cutroom scout: the scout stage of ${flags.piece} is ${out}`);
+    console.log(`cutroom scout: the scout stage of ${flags.piece} is ${out} (${clips.length} clip${clips.length === 1 ? '' : 's'}: ${clips.join(', ')})`);
   }
   if (r && !Array.isArray(r.clips) && Array.isArray(r.stills)) {
     console.log(`cutroom scout: ${r.stills.length} still${r.stills.length === 1 ? '' : 's'}`);
@@ -556,6 +570,7 @@ async function assembleCmd([piece], flags) {
   console.log(`  mezzanines ${r.mezzanines.count} (${r.mezzanines.made} made, ${r.mezzanines.reused} reused); overlays ${r.overlays}`);
   const offs = c.cuts.map((x) => `${x.planned}${x.measured === x.planned ? '' : `->${x.measured}`}`).join(' ');
   console.log(`  check  cuts: ${c.cuts_on_frame} of ${c.cuts_measured} measured on their planned frame, worst ${c.max_off} frames off (${offs})${c.cuts.length > c.cuts_measured ? `; ${c.cuts.length - c.cuts_measured} too low in contrast to measure` : ''}`);
+  for (const m of c.seams || []) console.log(`         seam at ${m.at}: ${m.meets ? 'meets' : 'FAIL, the two clips do not meet'} (step ${m.step} against ${m.local} each side, limit ${m.limit})`);
   console.log(`         repeated frames: ${c.repeats.count} in ${c.repeats.pairs} moving pairs${c.repeats.count ? ` (${c.repeats.frames.slice(0, 10).join(', ')})` : ''}; frame exact: ${c.exact.frames} of ${c.exact.checked} body frames${c.exact.off.length ? ` (off at ${c.exact.off.slice(0, 10).join(', ')})` : ''}`);
   console.log(`         length: ${c.length.frames} frames decoded, ${c.length.probed} in the container (${c.length.duration_s} s), sum of clips ${c.length.sum_of_clips}: ${c.length.off === 0 ? 'equal' : `${c.length.off} off`}`);
   if (c.stamp) console.log(`         stamp: on ${c.stamp.carried} of ${c.stamp.sampled} sampled frames (mean difference ${c.stamp.mean_diff.join(' ')})`);
@@ -563,7 +578,7 @@ async function assembleCmd([piece], flags) {
   console.log(`  time   render ${s.render.toFixed(1)} s (mezzanines ${s.mezzanines.toFixed(1)}, join ${s.join.toFixed(1)}), check and strip ${s.check.toFixed(1)}, total ${s.total.toFixed(1)} s; load ${r.load.join(' ')} on ${r.cpus} cpus`);
   console.log(`  procs  ${Object.entries(r.processes).map(([k, v]) => `${k} ${v}`).join(', ')}`);
   for (const [k, f] of Object.entries(r.files)) if (f) console.log(`  ${k.padEnd(6)} ${short(f)}`);
-  const ok = c.cuts_on_frame === c.cuts_measured && c.repeats.count === 0 && Math.abs(c.length.off) <= 1 && (!c.stamp || c.stamp.carried === c.stamp.sampled)
+  const ok = c.cuts_on_frame === c.cuts_measured && (c.seams || []).every((m) => m.meets) && c.repeats.count === 0 && Math.abs(c.length.off) <= 1 && (!c.stamp || c.stamp.carried === c.stamp.sampled)
     && (T.status !== 'ok' || (T.composite.max < 1 && T.composite.changed_inside > 0));
   console.log(ok ? 'cutroom assemble: ok' : 'cutroom assemble: the master does not match its edit list');
   return ok ? 0 : 1;

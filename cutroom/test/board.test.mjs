@@ -334,18 +334,51 @@ describe('role briefs', () => {
 });
 
 describe('the scout stage', () => {
-  it('scout --piece before the plan scouts every subject and writes the piece\'s scout.json', () => {
+  it('scout --piece before the plan scouts the subjects its brief names and writes them as the piece\'s clips', () => {
     makeDemo();
     const p = project();
     makePiece(p.cfg.paths.pieces, 'p13', ROWS.get('short_vertical'));
     writer(p, 'p13')('treatment');
+    // the brief names two clips in its text (its never list is not read)
+    const bf = path.join(p.cfg.paths.pieces, 'p13', 'brief.json');
+    const b = read(bf);
+    b.structure[0].what = 'Roofs, slow fall (roof_dusk)';
+    b.structure[1].what = 'The street, fast and alive (street_day)';
+    b.never = ['never chase_night'];
+    fs.writeFileSync(bf, JSON.stringify(b));
     const cmd = step(p, 'p13');
     expect(cmd).toMatchObject({ kind: 'RUN', stage: 'scout' });
     const r = run('scout', '--piece', 'p13', '--config', p.file);
     expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toMatch(/p13 names roof_dusk, street_day \(by its text\)/);
     const s = read(path.join(p.cfg.paths.pieces, 'p13', 'scout.json'));
-    expect([s.kind, s.piece, s.clips.length, s.shapes]).toEqual(['scout', 'p13', 6, ['1080x1920', '1920x1080']]);
+    expect([s.kind, s.piece, s.clips, s.shapes]).toEqual(['scout', 'p13', ['roof_dusk', 'street_day'], ['1080x1920', '1920x1080']]);
+    expect(s.log).toBe(path.join(p.dir, 'out', 'scout', 'p13', 'shotlog.json'));
     expect(fs.existsSync(s.log)).toBe(true);
     expect(step(p, 'p13')).toMatchObject({ kind: 'SPAWN', role: 'dp', stage: 'plan' });
+  });
+  it('takes the brief\'s subjects list over its text, and refuses an unknown subject or a brief that names none', () => {
+    makeDemo();
+    const p = project();
+    const bf = path.join(p.cfg.paths.pieces, 'p14', 'brief.json');
+    makePiece(p.cfg.paths.pieces, 'p14', ROWS.get('short_vertical'));
+    writer(p, 'p14')('treatment');
+    const scoutFile = path.join(p.cfg.paths.pieces, 'p14', 'scout.json');
+    // names none: refused, no scout.json, the board stays at scout
+    const none = run('scout', '--piece', 'p14', '--config', p.file);
+    expect([none.status, none.stderr]).toEqual([1, expect.stringMatching(/brief p14 names no subject of the adapter: give "subjects"/)]);
+    expect(fs.existsSync(scoutFile)).toBe(false);
+    expect(step(p, 'p14')).toMatchObject({ kind: 'RUN', stage: 'scout' });
+    // an unknown subject in the list: refused by name
+    fs.writeFileSync(bf, JSON.stringify({ ...read(bf), subjects: ['roof_dusk', 'nope'] }));
+    expect(run('validate', 'brief', bf).status).toBe(0);
+    const bad = run('scout', '--piece', 'p14', '--config', p.file);
+    expect([bad.status, bad.stderr]).toEqual([1, expect.stringMatching(/subject nope is not a subject of the adapter/)]);
+    expect(fs.existsSync(scoutFile)).toBe(false);
+    // the list wins over the text
+    fs.writeFileSync(bf, JSON.stringify({ ...read(bf), idea: 'A quiet roof_dusk turns into a loud street.', subjects: ['temple_still'] }));
+    const ok = run('scout', '--piece', 'p14', '--config', p.file);
+    expect(ok.status, ok.stderr).toBe(0);
+    expect(read(scoutFile).clips).toEqual(['temple_still']);
   });
 });

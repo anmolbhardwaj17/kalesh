@@ -57,6 +57,7 @@
         "blocking": { "type": "string" },
         "speed": { "type": "number", "exclusiveMinimum": 0, "maximum": 4, "description": "Capture speed: under 1 is true slow motion." },
         "duration_s": { "type": "number", "exclusiveMinimum": 0, "maximum": 600 },
+        "join": { "enum": ["cut", "seam"], "description": "How this shot meets the one before (default cut). seam: a planned pixel-matched handover, the last frame of the shot before is this shot's first picture (a still that becomes the game); the editor joins it with the seam join, which is not a cut. Never on the first shot." },
         "capture": { "type": "object", "description": "Owned by the project adapter; the core never reads inside it." }
       }
     }

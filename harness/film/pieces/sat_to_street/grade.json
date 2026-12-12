@@ -1,0 +1,5 @@
+{
+  "piece": "sat_to_street",
+  "look": "clean",
+  "about": "Look clean for a golden hour place piece: a gentle S curve and a touch of warmth, colours kept, no vignette, no grain. Not crime: that is the dark story look, and its own file rules it out for a bright place reel. No trims: the piece is one continuous take (clip 0 the satellite, clip 1 the fall joined on a seam, clip 2 the bed under the end card). Satellite frame 43 and fall source 12 already match (mean difference 5 of 255, rgb 115 107 81 against 113 105 79), and a trim on only one side would open a jump at the handover the brief wants pixel for pixel. The fall darkens from the sunlit top view (median luma 99) to the shaded street (median 46) under a bright sky. That is the light of the place, not a mismatch, so it stays. No letterbox: the short vertical row has none."
+}

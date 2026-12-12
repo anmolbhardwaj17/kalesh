@@ -6,7 +6,8 @@
 // A plan shot's `capture` block (only this adapter reads it) is a reel storyboard shot (keys, time_of_day, subject,
 // ground_rel, stage, traffic, ease, ...) plus:
 //   view      a fixed view of harness/data/zone_views.json (PD-01 views[]: name, world x, world z, heading, eye height):
-//             one key at the view, looking 10 m ahead along its heading
+//             one key at the view, looking 10 m ahead along its heading; ground_rel true (the height is over the
+//             ground) and traffic null (the game's own life) unless the block names its own
 //   dolly_m   with view: a second key this many metres ahead along the heading at the end of the shot (a push)
 //   rise_m    with view: the end key this many metres higher (a crane)
 //   from      "<storyboard file>#<shot id>": the shot of a storyboard file (a fixture), the block's own fields win
@@ -17,11 +18,15 @@
 // ticket (VIDEO_ENGINE_PLAN.md stage 3).
 
 import { LIGHTS, validateStoryboard } from './reel_lib.mjs';
+import { drapeErrors } from './drape.mjs';
+import { fileURLToPath } from 'node:url';
 
 /** The film lane's scope: the golden corridor in final_network game km (x0, x1, y0, y1). */
 export const CORRIDOR_KM = Object.freeze([0.66, 0.74, 4.62, 4.8]);
 /** Handle frames kept before the shot's first frame and after its last, at every level. */
 export const HANDLES = 12;
+/** The repository root: capture.drape files are named from it. */
+const ROOT_DIR = fileURLToPath(new URL('../../../', import.meta.url));
 /** The delivered rate of every plate. */
 export const PLATE_FPS = 30;
 /** Hours of the light words a DP may write. */
@@ -89,7 +94,7 @@ export function lightOf(time) {
  * views record), box (corridorBox), readStoryboard(file) for `from`. Every camera key and stage point must stand in
  * the box; every shot needs a light.
  */
-export function planStoryboard(plan, { zone = null, box, readStoryboard = () => null } = {}) {
+export function planStoryboard(plan, { zone = null, box, readStoryboard = () => null, root = ROOT_DIR } = {}) {
   const errors = [];
   const shots = [];
   const expect = {};
@@ -111,7 +116,9 @@ export function planStoryboard(plan, { zone = null, box, readStoryboard = () => 
     if (cap.view) {
       const v = views.get(cap.view);
       if (!v) { errors.push(`shot ${id}: capture.view ${cap.view} is not a fixed view of the zone (${[...views.keys()].join(', ')})`); continue; }
-      base = { ...base, keys: viewKeys(v, { duration_s: ps.duration_s, dolly_m: Number(cap.dolly_m) || 0, rise_m: Number(cap.rise_m) || 0 }), stage: [v.x, v.z] };
+      // a view's height is over the ground (zone_views.json: eye height), so its keys are ground relative (the rig
+      // lifts them onto the loaded colliders), and the street's own traffic and people fill it (P2-489's fixture)
+      base = { ...base, keys: viewKeys(v, { duration_s: ps.duration_s, dolly_m: Number(cap.dolly_m) || 0, rise_m: Number(cap.rise_m) || 0 }), stage: [v.x, v.z], ground_rel: true, traffic: null };
     } else if (cap.dolly_m !== undefined || cap.rise_m !== undefined) errors.push(`shot ${id}: dolly_m and rise_m need a view`);
     const own = Object.fromEntries(Object.entries(cap).filter(([k]) => !ADAPTER_KEYS.includes(k)));
     const shot = { ...base, ...own, id, duration_s: ps.duration_s };
@@ -125,6 +132,8 @@ export function planStoryboard(plan, { zone = null, box, readStoryboard = () => 
       else lives.add(cap.life);
     }
     if (cap.expect) expect[id] = cap.expect;
+    // the satellite drape (P2X-014, drape.mjs): laid on the plate after the render, checked here, kept in the shot
+    if (shot.drape !== undefined) errors.push(...drapeErrors(shot.drape, id, root));
     for (const [k, key] of (shot.keys || []).entries()) {
       if (Array.isArray(key?.pos) && box && !inBox(key.pos, box)) errors.push(`shot ${id} key ${k}: camera at ${key.pos.map((x) => Number(x).toFixed(1)).join(', ')} is outside the golden corridor (the film lane's scope)`);
     }
@@ -135,6 +144,25 @@ export function planStoryboard(plan, { zone = null, box, readStoryboard = () => 
   const storyboard = { date: plan.piece, shots };
   if (!errors.length) errors.push(...validateStoryboard(storyboard).errors);
   return { storyboard: errors.length ? null : storyboard, life: lives.size ? [...lives][0] : null, expect, errors };
+}
+
+/**
+ * The scout plan of a piece before its own plan exists: { plan, errors }. One 2 s shot per subject view, in the view's
+ * order, ids as given (opts.subjects; null: every view inside the box), light from the brief's mood when it is a light
+ * word (golden: 17.5), else the afternoon. A subject that is not a view inside the box is refused by name.
+ */
+export function subjectPlan(zone, box, zoneId = 'PD-01', { subjects = null, id = 'all', mood = null } = {}) {
+  const inside = subjectsOf(zone, box, zoneId);
+  const ok = new Set(inside.subjects.map((x) => x.id));
+  const banned = new Map(inside.banned.map((b) => [b.id, b.why]));
+  const errors = [];
+  if (subjects !== null && (!Array.isArray(subjects) || !subjects.length)) errors.push('scout: the piece names no subject view');
+  for (const sid of subjects || []) if (!ok.has(sid)) errors.push(banned.has(sid) ? `scout: ${sid} is banned (${banned.get(sid)})` : `scout: ${sid} is not a fixed view of ${zoneId} (${[...ok].join(', ')})`);
+  if (errors.length) return { plan: null, errors };
+  const views = viewRows(zone).filter((v) => ok.has(v.id) && (subjects === null || subjects.includes(v.id)));
+  const time = lightOf(mood) === null ? 'afternoon' : String(mood);
+  const plan = { piece: id, shots: views.map((v) => ({ id: v.id, duration_s: 2, light: { time }, capture: { view: v.id, subject: { kind: 'place', id: zoneId } } })) };
+  return { plan, errors };
 }
 
 /** A capture level: previs is quarter size (half each side, even), 30 fps, no sub-frame blur and no stem; final is the

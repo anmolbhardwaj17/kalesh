@@ -122,6 +122,9 @@ describe('cuts on the beat', () => {
     console.log(`beat share: ${r.on} of ${r.total}, ${r.percent} percent, misses ${JSON.stringify(r.misses)}`);
     expect(r).toMatchObject({ total: 6, on: 5, percent: 83 });
     expect(r.misses).toEqual([{ t: 5.233, off_frames: 7 }]);
+    // the off-beat join made a seam (a planned handover, not a cut): 5 of 5 on the beat
+    clips[6].cut = 'seam';
+    expect(editBeatShare(edit, map)).toMatchObject({ total: 5, on: 5, percent: 100 });
   });
 
   it('a cut one frame from a beat counts, two frames does not; the track start offset moves the cuts', () => {
