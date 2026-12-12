@@ -356,6 +356,7 @@ The zones of `game/data/no_combat_zones.json` in play (`combat_protect.gd`; the 
 - `state().wanted`: `{level, state, circle, escapeLeft, pendingCalls}` (null with no runtime).
 - `combat('player', {weapon: 'pistol'|'fists'})` stages the weapon in hand (a full clip). With the pistol, `input('attack')` fires one shot with no target (aim is P2-1171's). `combat('spawn', {..., headingDeg})` sets a fighter's facing.
 - Events: `wanted:raised`, `wanted:seen`, `wanted:lost`, `wanted:cleared` (and the core's other `wanted:*`) go to GameEvents.
+- P2-1167 (the search on the HUD, `game/ui/hud/police_view.gd`, no new hook): `hud('minimap').value` adds `search` `{level, state, world [x, z] (the circle's centre in world metres), radiusM, centrePx, radiusPx (map px; radiusPx / pxPerM is the radius at the map's scale), ring (its colour now: e8333a red or 5c9bff blue), seenBy}` or null, and `police` `[{id, kind, pos (map px drawn), at (the unit's true map point), pushedPx (moved out from under the arrow disc)}]`, only the units that see the player; `value.why` reads `wanted` while the level keeps a Dynamic minimap up. `hud('compass').value` adds `tintColour` (the letters' police tint now, null with none; `tint` true while wanted) and `why` `wanted`. `hud('map').markers.search` `{level, world, radiusM, screen, radiusPx}` or null. `Hud.set_wanted` at level 0 clears the circle, the dots and the tint on the same tick.
 
 ## How each harness number is measured
 

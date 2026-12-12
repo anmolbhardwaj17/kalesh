@@ -28,8 +28,10 @@
 ##           small disc in the marker's colour with a flag (icon custom_flag), clamped to the edge when off the map
 ## hints   (P2-1076) the running objective's route hints (autoload Missions route_hints(): M01's gali and main road):
 ##           a small white dot (icon waypoint_dot) with its short name, clamped to the edge when off the map
-## Visibility Dynamic, On or Off (hud.json; minimap_model.gd). Hooks left for later: the search tint (tint()), police
-## blips and the turn card (refine rows of the wanted HUD and the route guidance).
+## police  (P2-1167, police_view.gd) while wanted: the search circle (a red fill and a red and blue ring at its edge,
+##           under the roads) and a red and blue dot on each police unit that sees the player now; Dynamic shows the map
+## Visibility Dynamic, On or Off (hud.json; minimap_model.gd). Hook left for later: the turn card (a refine row of the
+## route guidance).
 ## The logic is minimap_model.gd; this view steps it on the sim clock through hud.gd.
 extends Control
 
@@ -41,6 +43,7 @@ const GLASS := preload("res://ui/hud/minimap_glass.gdshader")
 const ROADS := preload("res://ui/hud/minimap_roads.gdshader")
 const ROUTE := preload("res://ui/hud/minimap_route.gdshader")
 const Layers := preload("res://ui/hud/minimap_layers.gd")
+const Police := preload("res://ui/hud/police_view.gd")
 
 ## The thin light edge by day and by night.
 const EDGE_DAY := Color(1.0, 1.0, 1.0, 0.34)
@@ -128,6 +131,8 @@ var glass := Style.TINT_DAY
 var arrow_px := Vector2.ZERO
 var north_px := Vector2.ZERO
 var north_bearing := 0.0
+## The police layer (P2-1167, police_view.gd Mini): hud.gd sets `police.read` (police_view.gd read()) each frame.
+var police := Police.Mini.new()
 
 var _glass: ColorRect
 var _frame: Panel
@@ -184,6 +189,7 @@ func _ready() -> void:
 	_world = Node2D.new()
 	_world.name = "World"
 	_frame.add_child(_world)
+	police.add_search(_world)
 	_roads = MeshInstance2D.new()
 	_roads.name = "Roads"
 	var rm := ShaderMaterial.new()
@@ -204,6 +210,7 @@ func _ready() -> void:
 	rtm.shader = ROUTE
 	_route.material = rtm
 	_world.add_child(_route)
+	police.add_dots(_frame)
 	_over = Layers.Overlay.new()
 	_over.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_over.font = Style.font("caption", 700)
@@ -235,6 +242,7 @@ func _ready() -> void:
 
 func step(dt: float) -> void:
 	model.step(dt)
+	police.t += dt
 
 
 ## One frame: the readings (hud.gd passes the player, its mode and whether a mission runs), then the view.
@@ -246,7 +254,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	in_vehicle = mode == "vehicle"
 	var has_target: bool = (gps != null and gps.target != Vector3.INF) or follow_target() != Vector3.INF
 	var kmh := absf(float(player.get("speed"))) * 3.6 if in_vehicle and "speed" in player else 0.0
-	model.seen(in_vehicle, on_mission, has_target, hurt, kmh)
+	model.seen(in_vehicle, on_mission, has_target, hurt, kmh, police.wanted())
 	wants = model.visible()
 	visible = wants or keep
 	if not visible:
@@ -265,6 +273,7 @@ func refresh(player: Node3D, mode: String, on_mission: bool, hurt: bool, scale_k
 	arrow_px = Model.arrow_point(size, model.arrow_at)
 	var xf := Model.frame(player_plan, up, scale_px, arrow_px)
 	_world.transform = xf
+	police.show(xf, scale_px, size, k, day, arrow_px, ARROW_DISC * k)
 	# the north disc on the edge along the ray from the arrow toward world north
 	var nd := Model.north_dir(xf)
 	# just inside the edge, as in the reference (the disc's rim touches the border)
@@ -539,7 +548,9 @@ func info(text_px: Callable) -> Dictionary:
 			"routeLook": _route_info(), "marks": marks_px, "markOverlap": mark_overlap,
 			"route": head, "configErrors": config_errors, "givers": giver_px, "custom": custom_px, "hints": hint_px,
 			"readoutRect": _rect_of(_readout) if _readout != null and _readout.visible else null, "readoutOverlap": snappedf(readout_overlap, 0.01),
+			"search": police.search_info(), "police": police.dots_info(),
 		}}
+
 
 
 ## The route line read back (P2-1120): its core and glow widths (px), the fade, the highest alpha within 30 px of the
