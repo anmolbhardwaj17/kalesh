@@ -66,6 +66,12 @@ func test_star_states_every_level() -> void:
 	var red := W.star_states(3, true, W.PULSE_S * 0.5, true)
 	t.ok(red.filter(func(x: Dictionary) -> bool: return x.lit).size() == 3 and absf(float(red[4].alpha) - W.PULSE_LOW) < 1e-4
 		and float(red[0].alpha) == 1.0, "reduced motion: the filled stars stay lit and pulse, the dim ones keep full alpha")
+	# P2-1166: searching never shows the seen look: blue on the lit beat, the dim beat darker than the unreached stars
+	var seen := W.star_states(3, false, 0.7, false)
+	t.ok(seen[4].tint == Color.WHITE and float(seen[4].alpha) == 1.0 and bool(seen[4].lit), "seen: the filled stars are solid white")
+	t.ok(on[4].tint == W.SEARCH_TINT and on[4].tint != Color.WHITE and float(on[4].alpha) == 1.0, "searching, lit beat: police blue")
+	t.ok(float(off[4].alpha) <= 0.35 and float(off[0].alpha) == 1.0, "searching, dim beat: %.2f alpha, under the unreached stars' 1.0" % float(off[4].alpha))
+	t.ok(red[4].tint == W.SEARCH_TINT, "reduced motion searching: blue too")
 
 
 func test_rects() -> void:

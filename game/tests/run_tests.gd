@@ -146,6 +146,7 @@ const SUITES := [
 	"res://tests/test_fighter_pool.gd",
 	"res://tests/test_zone_quiet.gd",
 	"res://tests/test_wanted_core.gd",
+	"res://tests/test_wanted_runtime.gd",
 	"res://tests/test_mission_runner.gd",
 	"res://tests/test_hud_frame.gd",
 	"res://tests/test_fight_camera.gd",
