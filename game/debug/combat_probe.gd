@@ -25,7 +25,9 @@
 ##   state            {player (player_fighter.gd info), dummies {id: state}, hits (the last 32 contacts: by, target,
 ##                    move, landed, reason, damage, blocked, knockdown, stagger, hitTick (ticks from the move's start),
 ##                    contactTick (combat.json), animTick (the striker's action slot tick), health, t, tick), tick, stepUs}
-##   player {shake}   the camera shake setting for this run (true, false, or null: the profile's setting)
+##   player {shake, weapon}   the camera shake setting for this run (true, false, or null: the profile's setting);
+##                    weapon (P2-1166) stages the weapon in hand, fists or pistol with a full clip (an attack press then
+##                    fires one shot with no target): {shake, weapon, rounds}
 ##   despawn {id}     takes a dummy away (every dummy without id)
 ## P2-1163, the enemy fighters (combat/fighter_pool.gd): spawn with kind thug, officer or suspect, and fighters, pilot,
 ## watch, where and reset are answered by game/debug/fighter_probe.gd (documented there); info adds `fighters` (the
@@ -177,7 +179,15 @@ func _melee(cmd: String, fp: Node, c: CharacterBody3D, o: Dictionary) -> Diction
 		"player":
 			if o.has("shake"):
 				fighter.shake_override = o.shake
-			return {"ok": true, "result": {"shake": fighter.shake_on()}}
+			if o.has("weapon"):
+				# P2-1166: stages the weapon in hand (fists or pistol, a full clip): what a pickup will give
+				var pf: Object = fighter.host.core.fighter("player")
+				pf.weapon = str(o.weapon)
+				pf.rounds = int(fighter.host.core._pistol().get("rounds", 0))
+				pf.reload_until = 0
+				fighter._card()
+			var pw: Object = fighter.host.core.fighter("player")
+			return {"ok": true, "result": {"shake": fighter.shake_on(), "weapon": str(pw.weapon), "rounds": int(pw.rounds)}}
 		"despawn":
 			for id: String in _dummies.keys():
 				if not o.has("id") or str(o.id) == id:

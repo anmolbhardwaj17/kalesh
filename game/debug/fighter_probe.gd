@@ -2,7 +2,7 @@
 ## reading the pool of combat/fighter_pool.gd in any scene with a PlayerMode (the city, the course). Staging only: a
 ## spawn puts fighters down, the player is never moved here (foot('stage') does that) and fights with the keys or the
 ## scripted player of combat('pilot') (game/debug/fight_pilot.gd), which presses them.
-##   spawn {kind: thug|officer|suspect, n: 1, place, distM: 6, spreadDeg: 80, seed, wanted, target: 'player'}
+##   spawn {kind: thug|officer|suspect, n: 1, place, distM: 6, spreadDeg: 80, seed, wanted, target: 'player', headingDeg (P2-1166: a set facing, compass degrees)}
 ##                    n fighters of kind. place: [x, z] (world metres) or {path: '<zone>:<path id>', s, lat} (a footpath
 ##                    of game/data/people/zones.json); without it they stand distM in front of the player, spread over
 ##                    spreadDeg; each next one at place stands 1.5 m further along. seed starts a new brain (the same
@@ -132,6 +132,8 @@ func _spawn(fp: Node, c: CharacterBody3D, host: Node, pool: Node, o: Dictionary)
 	for p: Vector3 in spots:
 		var to := face_to - p
 		var h := atan2(to.x, -to.z)
+		if o.has("headingDeg"): # P2-1166: a set facing (compass degrees) instead of facing the player
+			h = deg_to_rad(float(o.headingDeg))
 		var id: String = pool.spawn(kind, p.x, p.z, h, str(o.get("target", "player")))
 		ids.append(id)
 		pos.append([snappedf(p.x, 0.01), snappedf(p.z, 0.01)])

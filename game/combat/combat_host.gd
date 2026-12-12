@@ -12,6 +12,7 @@
 ## P2-1163: thinkers (the enemy fighters' pool, combat/fighter_pool.gd: think(dt)) run after the core's tick and before
 ## the strikes; a controller with only_target true strikes its own target or nothing (an enemy never hits an ally that
 ## stands in its arc); attach() joins a body whose core fighter exists already (the brain added it).
+## P2-1166: listeners get every core event after the controllers (the wanted runtime's crimes).
 ## In the group "combat_host"; of(tree, parent) finds it or makes it under parent.
 extends Node
 
@@ -36,6 +37,8 @@ var frame: RefCounted = null
 ## Nodes with think(dt), run each step after the core's tick (P2-1163).
 var thinkers: Array[Node] = []
 var step_us := 0
+## Callables(type, data) that get every core event too (P2-1166: the wanted runtime, police/wanted_runtime.gd).
+var listeners: Array[Callable] = []
 var _connected := false
 
 
@@ -234,6 +237,9 @@ func _on_core_event(type: String, d: Dictionary) -> void:
 		var a: Node = actors[id]
 		if is_instance_valid(a):
 			a.on_event(type, d)
+	for l: Callable in listeners:
+		if l.is_valid():
+			l.call(type, d)
 
 
 func info() -> Dictionary:

@@ -17,6 +17,9 @@
 ## "fists" (Hud.set_weapon) at the first fight move on foot and is put away in a vehicle.
 ## P2-1165, quiet ground (combat/zone_quiet.gd): in a no-combat zone the core refuses the attack; the first refused
 ## press of an entry plays the caption line 'Not here' and the weapon card shows the weapon lowered while inside.
+## P2-1166: setup() also makes the scene's wanted runtime (police/wanted_runtime.gd) and joins it to the host. With the
+## weapon pistol (staged by combat('player', {weapon})) an attack press fires one shot with no target (core fire(), a
+## miss: the shot the wanted runtime hears); aim, lock and the live card are the pistol task's (P2-1171).
 ## Made by player_mode.gd setup(); active only while the player is on foot.
 extends Node
 
@@ -28,6 +31,8 @@ const Quiet := preload("res://combat/zone_quiet.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
 const LinesModel := preload("res://missions/lines_model.gd")
 const ID := "player"
+## Shots fired with the staged pistol (P2-1166).
+var shots := 0
 ## Ticks of calm (no move, no lock, no block) before the guard is dropped back to the locomotion.
 const GUARD_CALM := 150
 ## The fight camera (P2-1164): a fighter engaged on the player within this many metres makes a fight; the locked
@@ -74,6 +79,9 @@ func setup(mode_node: Node, ch: CharacterBody3D, parent: Node) -> void:
 		int(host.rules.get("tickHz", 60)))
 	host.join(ID, "player", character, self)
 	character.fight = self
+	var wanted: Node = load("res://police/wanted_runtime.gd").of(get_tree(), parent) if is_inside_tree() else null
+	if wanted != null:
+		wanted.attach(host)
 	_mirror_health()
 
 
@@ -140,7 +148,12 @@ func before(_dt: float) -> void:
 		dodge_tick = host.core.tick_now
 		_arm()
 		Moves.act(character, "dodge_l" if _pressed("move_left") else "dodge_r")
-	if attack and host.core.press(ID, "attack", lock.target):
+	if attack and str(f.weapon) == "pistol":
+		var shot: Dictionary = host.core.fire(ID, "", 0.0)
+		if bool(shot.get("fired", false)):
+			shots += 1
+			_arm()
+	elif attack and host.core.press(ID, "attack", lock.target):
 		_arm()
 	if take:
 		_try_takedown()
@@ -343,7 +356,8 @@ func _arm() -> void:
 func _card() -> void:
 	var hud := get_node_or_null("/root/Hud")
 	if hud != null and hud.has_method("set_weapon"):
-		hud.set_weapon({"id": "fists", "lowered": quiet.lowered()})
+		var f: Object = host.core.fighter(ID)
+		hud.set_weapon({"id": str(f.weapon) if f != null else "fists", "lowered": quiet.lowered()})
 
 
 ## The zone the player stands in (the core's place of the last step): the card lowers and raises with it.
@@ -464,4 +478,5 @@ func info() -> Dictionary:
 		"armed": _armed, "quiet": quiet.info(), "shake": shake_on(), "takedown": last_takedown, "takingDown": not _td.is_empty(),
 		"dodgeTick": dodge_tick, "anim": acts.info() if acts != null else {}, "phase": str(f.phase) if f != null else "",
 		"health": character.health, "pos": [character.global_position.x, character.global_position.z],
-		"heading": float(character.motor.heading)}
+		"heading": float(character.motor.heading), "weapon": str(f.weapon) if f != null else "",
+		"rounds": int(f.rounds) if f != null else 0, "shots": shots}

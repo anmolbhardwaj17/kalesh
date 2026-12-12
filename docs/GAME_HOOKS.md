@@ -348,6 +348,15 @@ The zones of `game/data/no_combat_zones.json` in play (`combat_protect.gd`; the 
 - `combat('zonelanes', {id, ids})`: the lane pieces of the tiles under the zone, read from the tile files: `{tiles, pieces, inside, byCls, roads (traffic class pieces inside: id, of, kind, cls, tile), ringRoad (pieces inside of class trunk or whose lane or path id is in ids), named, bakeHash, ringNearestM}`. The Ring Road's ids round Raj Ghat: `harness/data/fixtures/ring_road_raj_ghat_q1210083.json` (`node tools/combat/ring_road_fixture.mjs`, one bake).
 - The weapon card takes `lowered` (`Hud.set_weapon({id, lowered})`); `hud('weapon')` reports `lowered`, `iconDeg` and `iconAlpha`.
 
+## Wanted in play (P2-1166)
+
+`game/police/wanted_runtime.gd` (made with the player's fighter, group `wanted_runtime`) steps the wanted core (`game/police/wanted_core.gd`, `game/data/wanted.json`) on the sim clock. Police units: fighters of kind `officer` (not down or out) and nodes in the group `police_unit` (the mission cars' police marks, `game/missions/actors/police_marks.gd`). A unit sees the player within 40 m, inside a 120 degree cone round its facing, with a clear ray (world and vehicle layers 1 and 2) from its eye to the player's head or vehicle roof. Crimes come from the combat host's events: a landed player hit on a fighter that did not attack first, or any fight while police see the player (`assault`, one per victim per 10 s incident), on an officer (`police_hurt`), the core's civilian `crime:report`, and a player shot (`shot_public`, heard at once, `near_police` with a unit within 40 m). The wanted corner gets `Hud.set_wanted({level, searching (state SEARCHING), known})`, known `face` and `clothes` once police saw the player at this level, `vehicle` when seen driving. Hook `wanted(cmd)` (`game/debug/wanted_probe.gd`):
+- `wanted('info')`: `{level, state (CLEAR, SEEN, SEARCHING), circle: {centre {block, x, z}, radius, unseen, clearLeft} or null, escapeLeft, pendingCalls, seenBy, units: [{id, kind (officer or car), d, sees, blocked, eye}], crimes: [{kind, t, seen, near, from, to, up, victim}], hud, known, t, tickUs, lockMarks (the lock brackets' `{shown, target, alpha, box}`)}`. The corner: SEEN draws the filled stars solid white; SEARCHING never white: police blue on the lit beat, the dim star at 0.3 alpha on the dim beat (`hud('wanted').stars[i].tint`, `alpha`).
+- `wanted('reset')`: staging between script parts: level 0, no crimes, calls or attackers.
+- `state().wanted`: `{level, state, circle, escapeLeft, pendingCalls}` (null with no runtime).
+- `combat('player', {weapon: 'pistol'|'fists'})` stages the weapon in hand (a full clip). With the pistol, `input('attack')` fires one shot with no target (aim is P2-1171's). `combat('spawn', {..., headingDeg})` sets a fighter's facing.
+- Events: `wanted:raised`, `wanted:seen`, `wanted:lost`, `wanted:cleared` (and the core's other `wanted:*`) go to GameEvents.
+
 ## How each harness number is measured
 
 | Number | Source |
