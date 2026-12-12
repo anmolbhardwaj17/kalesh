@@ -4468,6 +4468,42 @@
       "what": "the event list grows for the whole session (the zone counts read it)",
       "from": "P2-1165",
       "state": "open"
+    },
+    {
+      "id": "R-355",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "wanted corner",
+      "what": "the police blue #5C9BFF is our own pick, the spec names no searching colour; owner check at the next playtest",
+      "from": "P2-1166",
+      "state": "open"
+    },
+    {
+      "id": "R-356",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "wanted_runtime",
+      "what": "officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's",
+      "from": "P2-1166",
+      "state": "open"
+    },
+    {
+      "id": "R-357",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "10m",
+      "where": "player pistol",
+      "what": "the pistol is a stand-in until P2-1171",
+      "from": "P2-1166",
+      "state": "open"
     }
   ],
   "notes": [
