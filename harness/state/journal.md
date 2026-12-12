@@ -4334,3 +4334,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 15:04 mentor message mmxk7tfos handled (triage answer): My mistake: the window finished and I ended the turn instead of reading it. It was red on a stale demo file in the test checkout (not the game); cleared, the window is running again, then the world, gameplay and film work restart.
 - 2026-12-12 15:23 mentor message mmxk8lz2j handled (triage answer): Yes. The window test run is going now; when it finishes I read it and start the world, gameplay and film work in the same turn.
 - 2026-12-12 15:43 [P2-1192] start (attempt 1): Space ledger frame overlap fix merges from the P2-1191 branch: claim pad from the body front, drawn run-on, slide hold
+- 2026-12-12 15:43 [P2-1169] start (attempt 1): Mission objective kinds for fights: down the attackers, catch on foot, arrest, lose the wanted level
