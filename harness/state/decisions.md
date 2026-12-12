@@ -2117,3 +2117,7 @@ By: planner on Fable, replan RP-199.
 ## 2026-12-12 P2X-011 house skills, picture side
 - Decision: three house skills in cutroom/skills (trailer-structure, beat-sync, vertical-hooks). The stopdown length (1 to 4 beats) and the one-stopdown limit are our own call (no Lieu source found). The hyperframes safe-band numbers are left out on purpose: safe rectangles come only from the style pack.
 - Why: the plan section Skills; REELS.md stays the stricter house rule where the two differ (e.g. at most 2 styled transitions in 25 s).
+
+## 2026-12-12 P2X-012 house skills, finish side
+- Decision: house skills sound-pass, grade-game-footage and titles added to cutroom/skills, each under 6 KB with sources and 3 eval cases; the skills test now requires all six. Where REELS.md is stricter (a 2 to 3 s title hold, no box behind a title) the house rule wins, as each skill says.
+- Why: the film plan section 10 gives the finisher and sound designer roles short craft notes with numbers.
