@@ -1,6 +1,6 @@
 # Kalesh reels: the rulebook
 
-The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11-15 and replan RP-109). The director, the editor, the reel critic and the preflight read this file. It holds only what is true today. The reasons and the history live in harness/state/decisions.md and decisions_archive.md.
+The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11-15 and replan RP-109). The film crew (showrunner, DP, editor, sound designer, finisher), the critic and the preflight read this file; harness/film/PROJECT_NOTES.md holds the crew's other Kalesh lines. It holds only what is true today. The reasons and the history live in harness/state/decisions.md and decisions_archive.md.
 
 ## How this file is kept
 - One place: every reel rule lives in this file and as a row of harness/data/rules.json (scope reel). CINEMATOGRAPHY.md is only a pointer here.
@@ -20,20 +20,23 @@ The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11
 | Role | Who | Owns | Never does |
 |---|---|---|---|
 | Owner | Anmol | The weekly slate tick, the track, the one line, the final yes | Catch basics |
-| Producer | Orchestrator | Picks the slot, writes the brief from the slate, the ledger and what merged | Judge the reel |
-| Director | Agent (director.md, the director agent file) | The line through the reel and the shots, chosen from scout stills and measured framing | Score its own work |
-| Editor | Agent (editor.md, the editor agent file) | The cut to the track's beat map, sound layers, text placement | Add elements outside the brief |
+| Producer | Orchestrator | Picks the slot from the slate, the ledger and what merged; runs the board (`node harness/bin/film.mjs next <piece>`), spawns the role it names with its brief, runs the scout and capture commands | Create or judge the reel |
+| Showrunner | Agent (cutroom-showrunner) | The brief: the idea in one sentence, the hook, the structure on the track, what lands on the drop, the five lines; the fix list after a critic fail | Design shots, cuts or score |
+| DP | Agent (cutroom-dp) | The line through the reel and the shots, chosen from scout stills and measured framing | Plan from coordinates alone, or score |
+| Editor | Agent (cutroom-editor) | The animatic, then the cut to the track's beat map, with the brief's text placed; picture only | Add text or sound outside the brief, or score |
+| Sound designer | Agent (cutroom-sound) | The cue sheet: music edit, bed, stems, hits, the riser, the one silence | Change the picture |
+| Finisher | Agent (cutroom-finisher) | One look and trims, the titles, the end card, the masters, cover, caption with credits and sync note | Change the cut |
 | Preflight | Script (harness/bin/reelcheck.mjs) | Every rule that can be measured | Give opinions |
 | Critic | Separate agent (reel-critic.md, P2-499); sees only the cut, the brief, the never list and the reference board | Pass or fail with reasons against the owner's words | Pass a reel because the makers tried |
-- Makers never score. The director and the editor check their own work before handing it on, but a maker's check is never a verdict: only the preflight, the critic and the owner pass a reel.
+- Makers never score. The showrunner, DP, editor, sound designer and finisher check their own work before handing it on, but a maker's check is never a verdict: only the preflight, the critic and the owner pass a reel.
 
 ## The ten steps
 1. Slate: once a week, three one-line ideas with format and mood, from the ideas list, the reel-ready places and the ledger. The owner ticks or swaps; the defaults are used if he does not.
 2. Brief: harness/reels/<id>/brief.json: subject, format, mood, length, the one line, track, allowed asset kinds, platforms.
 3. Scout: a still at every camera key in 9:16 and 16:9, with numbers: subject height and margins, what moves in frame, whether the world edge shows.
-4. Plan: the director fixes the plan from the scout stills. Gate G1 is the plan lint.
+4. Plan: the DP fixes the plan from the scout stills. Gate G1 is the plan lint.
 5. Plates: rendered with motion blur at the delivery frame rate.
-6. Edit: the editor cuts to the beat map of the track, with sound layers and the text from the brief only.
+6. Edit: the editor cuts to the beat map of the track, picture and the text from the brief only; the sound designer then writes the cue sheet and the finisher the grade, titles and delivery.
 7. Preflight (G2): a script; any hard fail goes back to the maker with the number.
 8. Critic (G3): one pass, a written verdict, saved in harness/reels/<id>/critic.json.
 9. Owner (G4): the reel, the cover, the caption with credits, the sync note and a three-line report (what it is, what the checks found, the weakest moment). The owner approves each of the first five reels.
@@ -88,7 +91,7 @@ The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11
 - Motion carries across a cut (direction, speed, shape); a cut never lands on a still frame. A montage of 0.3 to 0.6 s shots is a deliberate run on the beat, never the whole reel.
 - At least 80 percent of cuts land within one frame of a beat of the track's beat map, unless the reel is one take.
 - Hold the big shot, snap through small ones, and end on the strongest picture, never the dimmest.
-- Every element on screen serves the reel's subject. The director and the editor ask of every layer: why is this here, for this subject? If there is no answer, cut it. Never a cutout of a landmark over the same landmark.
+- Every element on screen serves the reel's subject. The DP and the editor ask of every layer: why is this here, for this subject? If there is no answer, cut it. Never a cutout of a landmark over the same landmark.
 - Cutouts have clean mattes (despill, choke 1 to 2 px, soft edge) and no outline, border or shadow, or they are not used.
 - Poster art appears only as a cover or end card, never over game footage (owner decision 7). Story reels use the in-game characters. No collage reels until the art pieces are 2048 px or taller (owner decision 12).
 - One path makes a reel: reel.mjs renders plates and scout stills only; motion.mjs makes the cut, the cover and the caption.
@@ -97,7 +100,7 @@ The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11
 - Very little text, written like a person would say it, often none. At most one short line on screen at a time, at most 42 characters, at most three text events per reel, and never text across a cut.
 - The one line is written like a film title or a trailer line, not a status update: 1 to 5 words that name the place or the feeling, never the work. Examples of the register: "Rajpath. After dark." / "Purani Dilli never sleeps." / "This city keeps score." Hindi or Hinglish is fine when it hits harder.
 - Banned in any line: "I built", "I rebuilt", "my game", "devlog", "update", "progress", "check out", "made with", exclamation marks, emoji, questions to the viewer, anything that explains instead of evokes.
-- The editor writes five lines, the text lint drops the banned ones, the critic keeps three, the owner picks one; drafts use the first of the three.
+- The showrunner writes five lines, the text lint drops the banned ones, the critic keeps three, the owner picks one; drafts use the first of the three.
 - Every text appears whole (a cut or a 4 to 6 frame fade), holds 2 to 3 s, then cuts out. No shadow, no box behind a title, no dark patch; when needed, a gentle full-width darkening of the top third of the frame (at most about 35 percent).
 - The location title sits top right, right aligned: line 1 the place in Geist SemiBold 30 px, line 2 the area in Geist Medium, line 3 an optional data line (city, time or coordinates) in Geist Mono, lines 2 and 3 at 26 px, all near white, right edge at x 990, top at y 270 on a 1080x1920 frame.
 - Subtitles: one short line in Geist Medium 34 px, white or yellow, in a plain translucent black box with square corners, centred, its bottom edge above y 1440.
@@ -114,7 +117,7 @@ The one rulebook for the marketing reels (P2-486, from the reel audit of 2026-11
 
 ## Formats and moods
 - Formats: showcase (one place or one light, purely cinematic), detail (close details, then a zoom-out reveal or a fly-through), process (the best shot first, then the sketch, the research, how it came together, the payoff), before and after (the best shot now, the same path in an old build, now again), comparison (real or satellite vs game, snappy), depth (drawings, measured roads, flyover and tunnel models, area studies), behind the scenes (the tools, the map inspector), feature (a new thing in the game), story (characters, missions, night), and video postcards later.
-- The director picks the format from what was built; the engine has no default format, mood or grade.
+- The showrunner picks the format from what was built; the engine has no default format, mood or grade.
 - Never the same format two reels in a row. Before and after at most one reel in four (owner 2026-11-15: "not everything will be before and after").
 - Moods: day, golden, night, dark. The dark crime-thriller look is for the poster and the story and trailer reels; most progress reels are simple and bright (owner 2026-11-15: "the dark poster does not mean everything will be dark"). Rough mix: half simple daytime progress, a quarter cinematic showcase, a quarter dark story. Never a third dark reel in a row.
 - A place is not used again within the last four place reels, and a cover is never close to one of the last ten covers.
