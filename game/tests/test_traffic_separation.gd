@@ -137,6 +137,20 @@ static func queue_row(pin_id: String, stand_s: float, verdict: String) -> bool:
 	return QUEUE_CEIL.has(pin_id) and stand_s > stand_bar(pin_id) and stand_fail(pin_id, stand_s, "", verdict) == ""
 
 
+## (P2-1192) The frame's known residue, the lane drop lock P2-1193 root-causes and P2-1194 fixes: a failed stand or dead
+## lock row is marked "at the lane drop" when its own bodies stand on these pieces, "queued behind the lane drop" when
+## only its chain reaches them, else "not at the lane drop". `own` is the row's own text, `chain` its chain.
+const LANE_DROP := ["f:s1841.4:1", "f:s1841.5:2"]
+static func lane_drop_mark(own: String, chain: String) -> String:
+	for p: String in LANE_DROP:
+		if p in own:
+			return "at the lane drop"
+	for p: String in LANE_DROP:
+		if p in chain:
+			return "queued behind the lane drop"
+	return "not at the lane drop"
+
+
 ## (KALESH_SOAK_MAKE_STAND, seconds; 0 when unset) How long the made stand holds its body still.
 static func _make_s() -> float:
 	var e := OS.get_environment("KALESH_SOAK_MAKE_STAND")
@@ -251,6 +265,8 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int, pin_id 
 			# (P2-1191) every row, no cap: the soak's summary line keeps the count and the worst
 			out.overList.append("%s/%s %.2f m t %.1f on %s, %s (ids %s, %s)" % [A.kind, B.kind, float(hit[2]), k * DT, A.piece, B.piece, A.get("id", "-"), B.get("id", "-")])
 		_sight_look(traffic, lanes, out, eye, sight_m, k * DT)
+		if _space():
+			_dead_loops(traffic, out, k * DT)
 		if make_s > 0.0:
 			made = _make_stand(traffic, made, at, make_s, k * DT)
 		for a: Dictionary in traffic.agents:
@@ -364,6 +380,37 @@ func _sight_look(traffic: Node, lanes: RefCounted, out: Dictionary, eye: Vector3
 				out.age = {"s": ra, "at": "%s %s on %s asking %s, t %.1f" % [a.id, a.kind, a.piece, ((jn.reqs as Dictionary)[a.id] as Dictionary).get("path", ""), now], "on": true}
 	if jn != null:
 		out.age.on = true
+
+
+## (P2-1192) Each wait graph loop the moment it counts as a dead lock (traffic_waits.gd L.dead, in sight), once, with
+## its members' kinds and pieces and the first member's chain, into out.deadLoops (no cap).
+func _dead_loops(traffic: Node, out: Dictionary, now: float) -> void:
+	var wt: Variant = (traffic.opts.get("ls", {}) as Dictionary).get("wt")
+	if wt == null:
+		return
+	var seen: Dictionary = out.get("deadSeen", {})
+	out["deadSeen"] = seen
+	for key: String in (wt.loops as Dictionary):
+		var L: Dictionary = wt.loops[key]
+		var tag := "%s@%.1f" % [key, float(L.since)]
+		if not bool(L.dead) or seen.has(tag):
+			continue
+		seen[tag] = true
+		var who: Array[String] = []
+		var first := {}
+		for m: Variant in L.members:
+			var b := {}
+			for a: Dictionary in traffic.agents:
+				if str(a.id) == str(m):
+					b = a
+					break
+			if first.is_empty() and not b.is_empty():
+				first = b
+			who.append("%s %s on %s" % [m, b.get("kind", "-"), b.get("piece", "-")])
+		var chain := str(SpaceChain.chain(traffic, first.id, CHAIN_DEPTH).get("chain", [])) if not first.is_empty() else ""
+		if not out.has("deadLoops"):
+			out["deadLoops"] = []
+		(out.deadLoops as Array).append({"own": ", ".join(who), "chain": chain, "line": "t %.1f loop since %.1f: %s; chain %s" % [now, float(L.since), ", ".join(who), chain]})
 
 
 ## (P2-1134, KALESH_SOAK_MAKE_STAND) The made stand: from MAKE_T the first body rolling within MAKE_R of the pin has its
@@ -525,6 +572,7 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 	var behind := {"s": 0.0, "at": "", "chain": ""}
 	var age := {"s": 0.0, "at": "", "on": false}
 	var mades: Array[String] = []
+	var dead_loops: Array[String] = []
 	var spc := {"near": [], "rolling": [], "loops": 0, "rerouted": 0, "takenOut": 0, "deadLocks": 0, "noBlocker": 0, "queuedForeign": 0, "stuckOut": 0, "stepUs": 0, "steps": 0, "lists": [], "build": [], "stall": 0, "stallList": []}
 	for seed in _seeds():
 		var r := _soak(lanes, at, stand, seed0 + seed, pin_id)
@@ -538,6 +586,8 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 			sight.verdict = str(rg.get("verdict", ""))
 		for f: String in rg.get("fails", []):
 			(sight.fails as Array).append("seed %d %s" % [seed0 + seed, f])
+		for d: Dictionary in r.get("deadLoops", []):
+			dead_loops.append("seed %d %s [%s]" % [seed0 + seed, d.line, lane_drop_mark(str(d.own), str(d.chain))])
 		for q: Dictionary in rg.get("queues", []):
 			(sight.queues as Array).append({"s": float(q.s), "line": "seed %d stand %.1f s %s; chain %s" % [seed0 + seed, float(q.s), q.at, q.chain]})
 		if float(r.behind.s) > float(behind.s):
@@ -639,6 +689,14 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 			int(spc.loops), int(spc.rerouted), int(Waits.LOOP_S), int(spc.takenOut), int(spc.deadLocks), int(spc.noBlocker), int(spc.queuedForeign), int(spc.stuckOut), float(spc.stepUs) / 1000.0 / maxf(1.0, float(spc.steps)), spc.build])
 		for s5: String in spc.lists:
 			print("        " + s5)
+		# (P2-1192) every dead lock and failed stand with its seed, pieces and chain, marked at the lane drop or not
+		print("      dead locks by the wait graph, every one (%d): " % dead_loops.size())
+		for s6: String in dead_loops:
+			print("        dead lock: " + s6)
+		print("      failed stands in sight, every one (%d):" % fails.size())
+		for f6: String in fails:
+			var cut := f6.find("; chain ")
+			print("        failed stand: %s [%s]" % [f6, lane_drop_mark(f6.substr(0, cut) if cut >= 0 else f6, f6.substr(cut) if cut >= 0 else "")])
 		# (P2-1137) invariant A: a body whose speed reads over STAND_V (0.3 m/s) for 3 s advances 0.05 m or more
 		print("      invariant A (reads moving, advances): stalls %d%s" % [int(spc.stall), " %s" % [spc.stallList] if int(spc.stall) > 0 else ""])
 		t.ok(int(spc.stall) == 0, "%s (space): no body reads over %.1f m/s for %.0f s and advances under %.2f m (%d did: %s)" % [pin_id, SpaceRing.STAND_V, SpaceRing.STALL_S, SpaceRing.STALL_M, int(spc.stall), spc.stallList])
@@ -724,6 +782,9 @@ func test_the_frame_stand_is_judged_by_its_chain() -> void:
 		t.ok(q == (not bool(w[3]) and float(w[2]) > stand_bar(str(w[1]))), "%s stand %.1f s (%s) is %san R-253 queue row" % [w[1], float(w[2]), vd, "" if q else "not "])
 	print("    frame stand by chain [chain, site, stand s, verdict, fails, R-253 row] %s" % [rows])
 	t.ok(SpaceChain.verdict({"chain": [stand.merged({"next": "40"})], "loop": false}) == "depth reached", "a chain cut at its depth is not read as a queue")
+	# (P2-1192) the residue mark of a failed stand or dead lock row
+	var marks := [lane_drop_mark("59 car on f:s1841.4:1, t 120.0", ""), lane_drop_mark("12 car on f:s1840.1:0", "12 car on f:s1840.1:0 -> 25 two_wheeler on f:s1841.5:2"), lane_drop_mark("12 car on f:s1578.3:0", "40 bus on f:jf4962.0:0")]
+	t.ok(marks == ["at the lane drop", "queued behind the lane drop", "not at the lane drop"], "a row is marked at the lane drop, queued behind it or not (%s)" % [marks])
 
 static func _median(xs: Array) -> int:
 	if xs.is_empty():
