@@ -339,6 +339,7 @@ The full body action slot of the leads (`game/characters/anim_actions.gd`, built
 - `combat('watch', {on: true, reset: true})`: per tick, ticks with a fighter's capsule inside the world or a vehicle (`inside`) or its feet under the ground (`under`).
 - `combat('where', {path, s, lat})`: a footpath point `{x, z, heading (compass radians along the path), length, s, zone}`.
 - `combat('reset')`: every fighter away, the pilot stopped, the player's fighter at full health on its feet. `combat('despawn')` without `id` takes the fighters away too.
+- `combat('camwatch', {on, reset})` (P2-1164, `game/debug/fight_cam_watch.gd`, read only): per sim tick while the on-foot camera is current, `{ticks, fightTicks, lockTicks, playerOut, lockOut (fight ticks with the player or the locked enemy out of the frame: its chest at 1.0 m or head at 1.6 m behind the camera or off the screen), inside (camera in geometry, a 0.1 m sphere on layers 1 and 2), bracketOff (lock ticks whose brackets are not on the locked enemy), segments [{startT, reachS (s to 3.6 m), endT (the camera's fight end, 0.3 s after the last fight sign), walkS, walkWallM, minDist}], series [[t, dist, reach, fighting, free]] every 6 ticks, movedM {fighter: m walked in fight ticks}, worst, maxDist}`. The fight camera itself: `on_foot_camera.gd` `fighting`, `fight_k`, `reach`, `dist`; the brackets: `Hud.lock_marks.info()` `{shown, target, alpha, box}`.
 
 ## How each harness number is measured
 

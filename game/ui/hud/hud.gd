@@ -99,6 +99,8 @@ var _minimise_held := false
 var compass: Control
 ## The world objective pin over the mission marker (world_pin.gd, P2-1149).
 var pin: Control
+## The soft lock brackets on the locked enemy (lock_brackets.gd, P2-1164).
+var lock_marks: Control
 var wanted: Wanted
 var weapon: Weapon
 

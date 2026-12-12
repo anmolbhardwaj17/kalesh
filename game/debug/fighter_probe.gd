@@ -14,14 +14,18 @@
 ##   pilot {style: full|noblock|chase|off, limitS: 60, target}   the scripted player (off stops it)
 ##   watch {on, reset}   the per tick body checks (inside the world, feet under the ground)
 ##   where {path, s, lat}   a footpath point: {x, z, heading (compass radians along the path), zone, length}
+##   camwatch {on, reset}   the fight camera watch (P2-1164, fight_cam_watch.gd): per tick the player and the locked
+##                    enemy in the frame, the camera inside geometry, the brackets on the lock, the pull back by tick
 ##   reset            every fighter away, the pilot stopped, the player's fighter back to full health and on its feet
 extends Node
 
 const Pool := preload("res://combat/fighter_pool.gd")
 const Pilot := preload("res://debug/fight_pilot.gd")
+const CamWatch := preload("res://debug/fight_cam_watch.gd")
 const Moves := preload("res://combat/combat_moves.gd")
 
 var pilot: Node = null
+var camwatch: Node = null
 
 
 func hook(cmd: String, fp: Node, c: CharacterBody3D, o: Dictionary) -> Dictionary:
@@ -58,6 +62,17 @@ func hook(cmd: String, fp: Node, c: CharacterBody3D, o: Dictionary) -> Dictionar
 				pool.watch_reset()
 			pool.watching = bool(o.get("on", true))
 			return {"ok": true, "result": pool.watch}
+		"camwatch":
+			if camwatch == null:
+				camwatch = CamWatch.new()
+				camwatch.name = "FightCamWatch"
+				add_child(camwatch)
+			if bool(o.get("reset", false)):
+				camwatch.reset()
+			if o.has("on"):
+				camwatch.on = bool(o.on)
+			camwatch.attach()
+			return {"ok": true, "result": camwatch.out.duplicate(true)}
 		"where":
 			var w := _where(pool, o)
 			if w.has("error"):

@@ -25,6 +25,10 @@ const Prompt := preload("res://combat/takedown_prompt.gd")
 const ID := "player"
 ## Ticks of calm (no move, no lock, no block) before the guard is dropped back to the locomotion.
 const GUARD_CALM := 150
+## The fight camera (P2-1164): a fighter engaged on the player within this many metres makes a fight; the locked
+## enemy's framed point stands this high over its feet.
+const ENGAGED_M := 10.0
+const LOCK_UP_M := 1.2
 
 var pm: Node
 var character: CharacterBody3D
@@ -78,6 +82,30 @@ func active() -> bool:
 
 func target() -> String:
 	return lock.target
+
+
+## What the on-foot camera frames (P2-1164, camera/on_foot_camera.gd): on in a fight (a locked melee target, a fighter
+## engaged on the player within ENGAGED_M, or the player's own fight move under way), and the locked enemy's point
+## (LOCK_UP_M over its feet) or null.
+func camera_focus() -> Dictionary:
+	if not active():
+		return {"on": false, "lock": null}
+	var tb: Node3D = host.body(lock.target) if lock.target != "" else null
+	var on := tb != null
+	var f: Object = host.core.fighter(ID)
+	if not on and f != null and not (str(f.phase) in ["idle", "out"]):
+		on = true
+	if not on:
+		var at := character.global_position
+		for id: String in host.actors:
+			var a: Node = host.actors[id]
+			var b: Node3D = host.body(id)
+			if id == ID or a == null or b == null or not a.has_method("engaged_on"):
+				continue
+			if bool(a.engaged_on(ID)) and Vector2(b.global_position.x - at.x, b.global_position.z - at.z).length() <= ENGAGED_M:
+				on = true
+				break
+	return {"on": on, "lock": tb.global_position + Vector3.UP * LOCK_UP_M if tb != null else null}
 
 
 # ---- the tick ------------------------------------------------------------------------------------------------------
@@ -280,9 +308,17 @@ func _update_lock() -> void:
 			absf(wrapf(atan2(p.x - at.x, -(p.z - at.z)) - float(character.view_yaw), -PI, PI)) < PI * 0.5
 		var a: Node = host.actors.get(id)
 		cands.append({"id": id, "distance": Vector2(b.global_position.x - at.x, b.global_position.z - at.z).length(),
-			"in_view": seen, "threat": a == null or not a.has_method("threat") or bool(a.threat()),
+			"in_view": seen, "threat": _threat(a),
 			"out": f.phase == "out" or f.knocked_out})
 	lock.update(host.core.tick_now, cands)
+
+
+## A fighter to lock on: a threat, and not one out of the fight (P2-1164: a broken thug that fled kept the lock and with
+## it the fight camera; fighter_actor.gd beaten()).
+static func _threat(a: Node) -> bool:
+	if a == null or not a.has_method("threat"):
+		return true
+	return bool(a.threat()) and not (a.has_method("beaten") and bool(a.beaten()))
 
 
 func _arm() -> void:
