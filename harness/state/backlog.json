@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T10:17:34.028Z",
+  "updated": "2026-12-12T10:25:14.633Z",
   "phases": [
     {
       "id": "P0",
@@ -42674,7 +42674,8 @@
       "notes": [
         "Editor animatic: seam at the satellite handover steps 0.102 (limit 0.02), content mismatch; canopy pass at 6.0 to 6.6 s; pole accent 3 frames early. DP revising the plan. Tool fault for the builder: assemble checks go blind once titles are on (0 of 0 cuts, seam NaN).",
         "Final plates captured at 1080x1920 (fall 380 frames, 0 repeated). Editor's re-cut animatic seam 0.004. Next: editor edit stage, held until the window run ends.",
-        "Final cut on the final plates: seam 0.005, drop 0.000 s off, pole 1.1 frames before the beat, 435 frames, overlay inside the Reels safe area. Weak: hook line hard to read over bright roofs (finisher); drape fade shows plain ground for about 0.6 s; dim canopy pass; end on parked cars. Sound designer next."
+        "Final cut on the final plates: seam 0.005, drop 0.000 s off, pole 1.1 frames before the beat, 435 frames, overlay inside the Reels safe area. Weak: hook line hard to read over bright roofs (finisher); drape fade shows plain ground for about 0.6 s; dim canopy pass; end on parked cars. Sound designer next.",
+        "Sound: mix -14.1 LUFS, true peak -1.5 dBTP, 8 onsets on frame, J cut lead exactly 0.500 s. Tool gap: cutroom mix reads plate audio as 'stem' but the manifest writes 'audio' (worked round by pointing at the wav). Weak: stopdown dips only 2.4 dB; the 10.37 s accent has no sound. Finisher next."
       ],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "reel",
