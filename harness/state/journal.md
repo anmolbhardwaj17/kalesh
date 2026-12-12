@@ -4315,3 +4315,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 08:34 refine R-365 added from P2-1168 [check] police: the footpath search after losing sight is built but no scenario drives it
 - 2026-12-12 08:34 refine R-356 closed by P2-1168
 - 2026-12-12 08:34 refine R-248 closed by P2-1168
+- 2026-12-12 08:37 [P2-1191] failed attempt 2: Attempt 2: frame soak 0 overlaps (was 83), seed 8 lock fixed by slide hold, but the lane drop f:s1841.4:1 beside f:s1841.5:2 still locks on seeds 9 (279 s) and 7 (172 s): bodies granted abreast while claims stop short fit, then stop fitting once a claim reaches the 1.75 m jog into f:s1842.4:0, and hold each other. 70 stands in sight fail. One stop with no blocker (seed 11, body 126, far). Proposed lever: order the pair along the narrowing so the one ahead goes, instead of a width fit that changes as claims grow. WIP on branch task/P2-1191-frame-overlaps.
