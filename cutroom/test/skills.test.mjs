@@ -46,9 +46,9 @@ export function skillErrors(name, text) {
 }
 
 describe('house skills', () => {
-  it('has the picture side skills, each under 6 KB with sources and 3 eval cases', () => {
+  it('has the picture and finish side skills, each under 6 KB with sources and 3 eval cases', () => {
     const names = houseSkills();
-    for (const n of ['trailer-structure', 'beat-sync', 'vertical-hooks']) expect(names).toContain(n);
+    for (const n of ['trailer-structure', 'beat-sync', 'vertical-hooks', 'sound-pass', 'grade-game-footage', 'titles']) expect(names).toContain(n);
     const errs = [];
     for (const n of names) {
       const text = fs.readFileSync(path.join(DIR, n, 'SKILL.md'), 'utf8');
