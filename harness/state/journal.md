@@ -4268,3 +4268,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 05:36 refine R-341 added from P2X-009 [3m] film: frames 0 and 1 of a plate show far-LOD blob autos at pd01_stand; clean from frame 2, shot starts at frame 12
 - 2026-12-12 05:36 refine R-342 added from P2X-009 [check] film: Remotion packages are still root dependencies with no user left
 - 2026-12-12 05:36 refine R-343 added from P2X-009 [check] film: still name reel.mjs and motion.mjs in text
+- 2026-12-12 05:37 [P2X-010] start (attempt 1): Satellite plate: a sharp aligned satellite image of a world rectangle
