@@ -2685,7 +2685,12 @@
       "msg": "mmxkb2bav",
       "text": "Switch the game engine from Godot 4.7 to Unreal Engine (Anmol 2026-12-12: better atmosphere and feel, many ready-made assets, players on Windows, Blender bakes for the rest). Stop the Godot lanes. Write a full rebuild plan for Unreal: reuse the map data and bake, design docs, Blender assets and the film engine where it fits; rebuild the game code, the hook contract, the harness, tests and verification for Unreal; first tasks check Unreal runs and can be driven and tested unattended on this Mac.",
       "at": "2026-12-12T11:03:28.823Z",
-      "status": "open"
+      "status": "done",
+      "done": {
+        "at": "2026-12-12T11:09:34.432Z",
+        "by": "planner",
+        "note": "Plan written to harness/design/UNREAL_REBUILD_PLAN.md for the new private repo kalesh-unreal (phases U0 to U6, first 15 tasks, copy table, needs Anmol, risks). No task added or skipped here; the 431 open Godot tasks are parked with DEFERRED.md rows; P2-1192, P2-1170, P2-497 stay on their branches. Decision entry 2026-12-12 (planner, RP-203)."
+      }
     }
   ]
 }
