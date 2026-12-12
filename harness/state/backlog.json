@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T00:27:16.781Z",
+  "updated": "2026-12-12T00:40:31.615Z",
   "phases": [
     {
       "id": "P0",
@@ -42546,14 +42546,17 @@
       "agent": "planner",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "planner",
       "lane": "reel",
       "order": 140,
-      "started": "2026-12-12T00:27:16.781Z"
+      "started": "2026-12-12T00:27:16.781Z",
+      "done": "2026-12-12T00:40:31.597Z",
+      "summary": "Three house skills in cutroom/skills: trailer-structure 5,197 B, beat-sync 4,850 B, vertical-hooks 4,763 B, each with sources (MIT and Apache-2.0 skills paraphrased and credited, Derek Lieu posts) and 3 eval cases; skills.test.mjs guards size, sources, house-rule line, cases, no em dash. Guard: 0 project words in 109 files. Fresh readers (skill only, eval cut off): 3 of 3 reached the stated verdict (trailer FAIL rule 1, beat-sync FAIL rule 7 frame 552/551/550, vertical FAIL rules 7 and 8). check:merge OK ebf329f80.",
+      "commit": "31aaf86f5"
     },
     {
       "id": "P2X-012",
