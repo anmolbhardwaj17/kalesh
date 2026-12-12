@@ -4332,6 +4332,18 @@
       "what": "still name reel.mjs and motion.mjs in text",
       "from": "P2X-009",
       "state": "open"
+    },
+    {
+      "id": "R-344",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "satplate overlay",
+      "what": "marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable",
+      "from": "P2X-010",
+      "state": "open"
     }
   ],
   "notes": [

@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T00:07:14.326Z",
+  "updated": "2026-12-12T00:26:50.403Z",
   "phases": [
     {
       "id": "P0",
@@ -42516,14 +42516,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "tooling",
       "lane": "reel",
       "order": 130,
-      "started": "2026-12-12T00:07:14.326Z"
+      "started": "2026-12-12T00:07:14.326Z",
+      "done": "2026-12-12T00:26:50.375Z",
+      "summary": "harness/film/adapter/satplate.mjs (make, plan, overlay): Esri World Imagery zoom 19 mosaic cropped north up to a world rectangle, sidecar with source, zoom, fetch date and credit; flat grey no-data tiles detected. Corridor plate 1080x1920 at 0.262 m/px (zoom 19); camera key 691.6 m, fov 40; overlay marks L1 0.30, L2 0.51, R 0.87 percent of frame width (limit 2), sheet read. 17 vitest with a mocked tile service. Plate kept in gitignored harness/reports/film/satplate. check:merge OK 727c1bc5c.",
+      "commit": "31aaf86f5"
     },
     {
       "id": "P2X-011",
