@@ -4327,3 +4327,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 08:41 [P2-1191] skipped: Replan 2026-12-12 after two fails: split. The overlap fix on its branch merges as P2-1192 (0 overlaps, was 83); the lane drop lock at f:s1841.4:1 beside f:s1841.5:2 gets a read-only root cause P2-1193 (it came back in both rounds, rule of 2026-11-17), then the fix P2-1194.
 - 2026-12-12 08:41 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1157, P2-1192, P2-1194
 - 2026-12-12 08:41 [P2-1132] edited: desc+
+- 2026-12-12 08:41 order set: P2-1192, P2-1193, P2-1194, P2-1132
