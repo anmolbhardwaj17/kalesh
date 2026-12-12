@@ -4286,3 +4286,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 06:35 refine R-349 added from P2X-013 [check] film: text and card events live in edit.json; a finisher edit would mark the sound stage stale; settle the owner of title events in P2-491 or P2X-014
 - 2026-12-12 06:35 refine R-350 added from P2X-013 [check] film: whether a spawn errors on a missing skill in the skills front matter is unconfirmed; check on the first crew spawn
 - 2026-12-12 06:35 refine R-351 added from P2X-013 [check] harness: brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles
+- 2026-12-12 06:35 [P2X-014] start (attempt 1): Piece 1, draft: satellite to street in one move (short_vertical)
