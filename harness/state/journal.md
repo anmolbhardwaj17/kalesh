@@ -4331,3 +4331,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 08:41 [P2-1132] edited: accept
 - 2026-12-12 08:41 [P2-1192] edited: desc
 - 2026-12-12 15:04 refine R-366 added [check] cutroom: makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp)
+- 2026-12-12 15:04 mentor message mmxk7tfos handled (triage answer): My mistake: the window finished and I ended the turn instead of reading it. It was red on a stale demo file in the test checkout (not the game); cleared, the window is running again, then the world, gameplay and film work restart.
