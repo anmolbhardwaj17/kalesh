@@ -2117,3 +2117,7 @@ By: planner on Fable, replan RP-199.
 ## 2026-12-12 P2X-011 house skills, picture side
 - Decision: three house skills in cutroom/skills (trailer-structure, beat-sync, vertical-hooks). The stopdown length (1 to 4 beats) and the one-stopdown limit are our own call (no Lieu source found). The hyperframes safe-band numbers are left out on purpose: safe rectangles come only from the style pack.
 - Why: the plan section Skills; REELS.md stays the stricter house rule where the two differ (e.g. at most 2 styled transitions in 25 s).
+
+## 2026-12-12 P2-1165 no-combat zones in play
+- Decision: 'Not here' shows at the first attack the core refuses for a zone in each entry, not on walking in; the weapon card shows the fists lowered while the player stands inside (and wakes lowered on a refused press). Fighters in a zone, or at a target in one, ask no attack token and end an attack under way: they follow, and a cop does not arrest there. R-244: the Raj Ghat outline keeps the whole park; 0 Ring Road pieces lie inside (nearest 11.3 m), so no trim.
+- Why: a caption on every walk past a gurdwara would nag; the refused press is the moment the player needs the reason. Holding at the brain stops a per tick stream of refusals and keeps the respect rule for arrests too.

@@ -341,6 +341,13 @@ The full body action slot of the leads (`game/characters/anim_actions.gd`, built
 - `combat('reset')`: every fighter away, the pilot stopped, the player's fighter at full health on its feet. `combat('despawn')` without `id` takes the fighters away too.
 - `combat('camwatch', {on, reset})` (P2-1164, `game/debug/fight_cam_watch.gd`, read only): per sim tick while the on-foot camera is current, `{ticks, fightTicks, lockTicks, playerOut, lockOut (fight ticks with the player or the locked enemy out of the frame: its chest at 1.0 m or head at 1.6 m behind the camera or off the screen), inside (camera in geometry, a 0.1 m sphere on layers 1 and 2), bracketOff (lock ticks whose brackets are not on the locked enemy), segments [{startT, reachS (s to 3.6 m), endT (the camera's fight end, 0.3 s after the last fight sign), walkS, walkWallM, minDist}], series [[t, dist, reach, fighting, free]] every 6 ticks, movedM {fighter: m walked in fight ticks}, worst, maxDist}`. The fight camera itself: `on_foot_camera.gd` `fighting`, `fight_k`, `reach`, `dist`; the brackets: `Hud.lock_marks.info()` `{shown, target, alpha, box}`.
 
+### No-combat zones (P2-1165)
+
+The zones of `game/data/no_combat_zones.json` in play (`combat_protect.gd`; the player's side `game/combat/zone_quiet.gd`, the brain's `quiet()`), answered by `game/debug/zone_probe.gd`, read only:
+- `combat('zone', {id, from: [x, z], mark})`: the zone `id` (default the player's) in world metres `{id, name, centre, outline, box}`; with `from`, `edge` `{point, normalDeg (outward, compass), inside, outside (2 m either side), fromM}`. Always `player {zone, entries, refused, shown ('Not here' lines), lowered}`, `counts {id: {moves, refused}}` (combat:move and combat:refused per fighter since the last `mark: true`) and `lines {id, text, seq}` (the caption line player's current line).
+- `combat('zonelanes', {id, ids})`: the lane pieces of the tiles under the zone, read from the tile files: `{tiles, pieces, inside, byCls, roads (traffic class pieces inside: id, of, kind, cls, tile), ringRoad (pieces inside of class trunk or whose lane or path id is in ids), named, bakeHash, ringNearestM}`. The Ring Road's ids round Raj Ghat: `harness/data/fixtures/ring_road_raj_ghat_q1210083.json` (`node tools/combat/ring_road_fixture.mjs`, one bake).
+- The weapon card takes `lowered` (`Hud.set_weapon({id, lowered})`); `hud('weapon')` reports `lowered`, `iconDeg` and `iconAlpha`.
+
 ## How each harness number is measured
 
 | Number | Source |
