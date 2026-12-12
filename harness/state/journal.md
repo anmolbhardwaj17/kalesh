@@ -4278,3 +4278,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 06:15 refine R-345 added from P2-1164 [10m] camera: the locked enemy hides behind the player when they stand close in line (night 8 s); a side bias in the framing would fix it
 - 2026-12-12 06:15 refine R-346 added from P2-1164 [10m] camera: a thug between the camera and the player shows as a dark head at the bottom edge (day 5 s)
 - 2026-12-12 06:15 refine R-347 added from P2-1164 [3m] hud: box is a fixed 1.75 m standing height, too tall for a crouched or knocked down body; use the head bone
+- 2026-12-12 06:16 [P2-1165] start (attempt 1): No-combat zones in play: no attack starts inside, with the line 'Not here' at Gurdwara Sis Ganj Sahib
