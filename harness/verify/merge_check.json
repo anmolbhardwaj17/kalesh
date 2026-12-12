@@ -46,6 +46,7 @@
     { "path": "game/world/", "godot": ["test_streaming.gd", "test_tiles.gd"] },
     { "path": "game/world/streaming/", "godot": ["test_streaming.gd", "test_tiles.gd", "test_kit_residency.gd", "test_worker_safety.gd"], "scenarios": ["tiles_test_block_drive"] },
     { "path": "game/vehicles/", "godot": ["test_vehicle.gd", "test_drivetrain.gd", "test_suspension.gd"], "scenarios": ["drive_north"] },
+    { "path": "game/camera/", "godot": ["test_on_foot.gd", "test_fight_camera.gd"], "_note": "P2-1164: the on-foot camera and its fight framing" },
     { "path": "game/characters/", "godot": ["test_on_foot.gd", "test_locomotion.gd", "test_humanoid.gd"] },
     { "path": "game/ai/", "godot": ["test_traffic.gd", "test_people.gd"] },
     { "path": "game/render/", "godot": ["test_materials.gd", "test_style.gd"] }

@@ -11,6 +11,12 @@
 //   ground (combat('watch')).
 //   3. A suspect 8 m ahead on the lane flees along the footpaths with the player sprinting after it: it covers 100 m of
 //   footpath in under 25 s (routes[id].at100 ticks, the paths it took).
+// P2-1164, the fight camera (camera/on_foot_camera.gd, combat('camwatch')): in every fight the player and the locked
+// enemy stay inside the frame on every tick with every thug moving, the camera is inside geometry on 0 ticks, the lock
+// brackets sit on the locked enemy, the pull back reaches 3.6 m within 0.6 s of the fight starting and the walking
+// distance within 1.5 s after a won fight ends (2 s of sim are kept after each fight). A fifth fight (seed 2, full) is
+// played at night (22:00). Play camera shots melee_cam_<day|night>_<t>s at 2, 5 and 8 s of seed 1 by day and of the
+// night fight.
 // Shots: melee_three_thugs_<t>s (seed 1, from 10 m beside the fight at 3, 6, 10 and 15 s), melee_three_thugs_play
 // (the play camera), melee_suspect_<n>. Prints each fight's numbers and the pool's think cost.
 const S = window.__sim;
@@ -55,24 +61,54 @@ async function shoot10(name) {
   return f;
 }
 
-async function fight(seed, style, shots) {
+function camCheck(tag, cw, won) {
+  const segs = cw.segments || [];
+  const first = segs[0];
+  const last = segs[segs.length - 1];
+  const cam = {
+    fightTicks: cw.fightTicks, lockTicks: cw.lockTicks, playerOut: cw.playerOut, lockOut: cw.lockOut, inside: cw.inside,
+    bracketOff: cw.bracketOff, maxDist: cw.maxDist, segments: segs, movedM: cw.movedM, worst: cw.worst.slice(0, 5),
+    reachS: first ? first.reachS : null, walkS: last ? last.walkS : null,
+    // the distance by tick: the first second of the fight and the 2 s after it ([t, dist, reach, fighting])
+    startSeries: first ? cw.series.filter((p) => p[0] >= first.startT - 0.2 && p[0] <= first.startT + 1.0) : [],
+    endSeries: last && last.endT >= 0 ? cw.series.filter((p) => p[0] >= last.endT - 0.2 && p[0] <= last.endT + 2.0) : [],
+  };
+  if (!cw.fightTicks) problems.push(`${tag}: the camera saw no fight`);
+  if (cw.playerOut || cw.lockOut) problems.push(`${tag}: the player out of frame on ${cw.playerOut} ticks, the locked enemy on ${cw.lockOut} (${JSON.stringify(cw.worst.slice(0, 3))})`);
+  if (cw.inside) problems.push(`${tag}: the camera inside geometry on ${cw.inside} ticks`);
+  if (cw.bracketOff) problems.push(`${tag}: the lock brackets off the locked enemy on ${cw.bracketOff} ticks`);
+  if (!first || !(first.reachS >= 0 && first.reachS <= 0.6)) problems.push(`${tag}: the pull back reached 3.6 m after ${first && first.reachS} s (want within 0.6 s)`);
+  // endT is the camera's fight end, FIGHT_HOLD_S (0.3 s) after the last fight sign: counted from that sign
+  if (won && (!last || !(last.walkS >= 0 && last.walkS + 0.3 <= 1.5))) problems.push(`${tag}: back to the walking distance ${last && last.walkS} s after the camera's fight end, plus its 0.3 s hold (want within 1.5 s)`);
+  for (const [id, m] of Object.entries(cw.movedM || {})) if (!(m > 1.0)) problems.push(`${tag}: ${id} walked ${m} m in the fight (every thug moves)`);
+  return cam;
+}
+
+async function fight(seed, style, shots, night) {
   await D.combat('reset');
+  if (night) await D.timeOfDay({ hour: 22, pin: true });
   await D.foot('stage', { x: spot.x, z: spot.z, h: hDeg });
   await S.waitSim(0.5);
   await D.combat('watch', { on: true, reset: true });
   const sp = await D.combat('spawn', { kind: 'thug', n: 3, distM: 6, spreadDeg: 80, seed });
   if (sp.zone) problems.push(`seed ${seed}: the thugs stand in the no-combat zone ${sp.zone}`);
+  await D.combat('camwatch', { on: true, reset: true });
   await D.combat('pilot', { style, limitS: 60 });
   const t0 = now();
-  const marks = shots ? [3, 6, 10, 15] : [];
+  const marks = shots && !night ? [3, 6, 10, 15] : [];
+  const camMarks = shots ? [2, 5, 8] : [];
   let f;
-  let played = !shots;
+  let played = !shots || night;
   for (;;) {
     await S.waitSim(0.25);
     const t = now() - t0;
     if (marks.length && t >= marks[0]) {
       f = await shoot10(`melee_three_thugs_${marks[0]}s`);
       marks.shift();
+    }
+    if (camMarks.length && t >= camMarks[0]) {
+      await S.shot(`melee_cam_${night ? 'night' : 'day'}_${camMarks[0]}s`);
+      camMarks.shift();
     }
     if (!played && t >= 4.5) {
       await S.shot('melee_three_thugs_play');
@@ -82,13 +118,17 @@ async function fight(seed, style, shots) {
     if (f.pilot.result || t > 65) break;
   }
   await D.combat('pilot', { style: 'off' });
+  // the ease back to the walking distance after the fight
+  await S.waitSim(2.5);
+  const cw = await D.combat('camwatch', { on: false });
   const run = {
     seed, style, result: f.pilot.result, health: f.player.health, seconds: Number((f.pilot.ticks / 60).toFixed(2)),
     maxAttackers: f.maxAttackers, attackHist: f.attackHist, watch: f.watch, stats: f.pilot.stats,
     thinkUsMean: f.thinkUsMean, stepUs: f.stepUs,
     fighters: Object.fromEntries(Object.entries(f.fighters).map(([id, v]) => [id, { health: v.health, phase: v.phase, state: v.state }])),
   };
-  S.log(`fight seed ${seed} ${style}`, run);
+  run.cam = camCheck(`seed ${seed} ${style}${night ? ' night' : ''}`, cw, f.pilot.result === 'won');
+  S.log(`fight seed ${seed} ${style}${night ? ' night' : ''}`, run);
   out.runs.push(run);
   if (run.maxAttackers > 2) problems.push(`seed ${seed} ${style}: ${run.maxAttackers} thugs attacked in one tick`);
   if (run.watch.inside || run.watch.under) problems.push(`seed ${seed} ${style}: ${run.watch.inside} ticks inside geometry, ${run.watch.under} under the ground (${JSON.stringify(run.watch.worst.slice(0, 3))})`);
@@ -101,6 +141,10 @@ for (const seed of [1, 2, 3]) {
 }
 const nb = await fight(1, 'noblock', false);
 if (nb.result !== 'lost') problems.push(`the player who never blocks ${nb.result} with ${nb.health} health (want lost)`);
+// the fight camera at night (P2-1164)
+const nt = await fight(2, 'full', true, true);
+out.night = { result: nt.result, health: nt.health };
+await D.timeOfDay({ hour: 15, pin: true });
 
 // the suspect
 await D.combat('reset');

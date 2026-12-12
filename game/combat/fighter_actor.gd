@@ -95,6 +95,11 @@ func threat() -> bool:
 	return f != null and f.phase != "out" and _state() != "surrender"
 
 
+## Engaged on `who` (P2-1164, the fight camera): a threat whose brain is alert, circling or attacking it.
+func engaged_on(who: String) -> bool:
+	return threat() and target() == who and _state() in GUARD_STATES
+
+
 func target() -> String:
 	var m: Object = pool.brain.mind(id)
 	return str(m.target) if m != null else ""
