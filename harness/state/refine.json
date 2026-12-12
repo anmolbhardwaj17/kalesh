@@ -4728,6 +4728,54 @@
       "what": "sound-design-foley and title-kinetic-typography are named in briefs but in no skills folder",
       "from": "P2X-014",
       "state": "open"
+    },
+    {
+      "id": "R-376",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "car",
+      "where": "gp_fgt0_done",
+      "what": "the escape run ends against a kiosk on the walking lane; the level still cleared",
+      "from": "P2-1169",
+      "state": "open"
+    },
+    {
+      "id": "R-377",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gp_fgt0_retry_back",
+      "what": "the health bar may still be filling right after the retry while the fighter reads 100",
+      "from": "P2-1169",
+      "state": "open"
+    },
+    {
+      "id": "R-378",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "FGT0",
+      "what": "the drill is proven only with the foot police off; prove it with them on",
+      "from": "P2-1169",
+      "state": "open"
+    },
+    {
+      "id": "R-379",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "missions",
+      "class": "",
+      "sev": "check",
+      "where": "arrest kind",
+      "what": "no arrest move sends an arrest event yet; unit tests only until the cop arrest task",
+      "from": "P2-1169",
+      "state": "open"
     }
   ],
   "notes": [

@@ -4346,3 +4346,8 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 16:09 refine R-373 added from P2X-014 [check] film: no 1920x1080 plates, so no X master
 - 2026-12-12 16:09 refine R-374 added from P2X-014 [10m] film: the one silence dips only 2.4 dB and the 10.37 s accent has no sound of its own (no crossing vehicle in the picture)
 - 2026-12-12 16:09 refine R-375 added from P2X-014 [check] cutroom: sound-design-foley and title-kinetic-typography are named in briefs but in no skills folder
+- 2026-12-12 16:13 [P2-1169] done: Fight objective kinds (fight, catch, arrest, lose_wanted) and fail whens (player_down, busted, civilian_killed, actor_away_on_foot) in the mission system; drill FGT0. 48 unit checks at the tick edges. gp_fight_fgt0 passes 3 of 3 (fight won 23.6 s, level cleared, mission done); gp_fight_fgt0_down passes 2 of 2 ('You were beaten', retry back in 0.02 s sim with full health and the thugs reset; R-050 closed). Assault now counts once per fight (GAME.md 'Assault +1'). check:merge OK 41b396a55, 0 console errors, shots read.
+- 2026-12-12 16:13 refine R-376 added from P2-1169 [car] missions: the escape run ends against a kiosk on the walking lane; the level still cleared
+- 2026-12-12 16:13 refine R-377 added from P2-1169 [10m] hud: the health bar may still be filling right after the retry while the fighter reads 100
+- 2026-12-12 16:13 refine R-378 added from P2-1169 [check] missions: the drill is proven only with the foot police off; prove it with them on
+- 2026-12-12 16:13 refine R-379 added from P2-1169 [check] missions: no arrest move sends an arrest event yet; unit tests only until the cop arrest task

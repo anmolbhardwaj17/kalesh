@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 375 (open 327, closed 48). Open by sev: car 35, 10m 82, 3m 48, perf 29, check 133.
+Rows: 379 (open 331, closed 48). Open by sev: car 36, 10m 83, 3m 48, perf 29, check 135.
 
 ## How to use it
 
@@ -19,10 +19,10 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 51 (10m 32, 3m 10, perf 1, check 8)
+- hud: 52 (10m 33, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
+- missions: 17 (car 2, 10m 3, 3m 4, check 8)
 - film: 14 (10m 5, 3m 1, check 8)
-- missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 11 (check 11)
 - cutroom: 8 (check 8)
 - map screen: 8 (10m 6, check 2)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (327)
+## Open rows (331)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -441,6 +441,10 @@ None: no system has 2 open rows of one class.
 | R-373 | 12-12 | self | film | - | check | sat_to_street 16:9 | no 1920x1080 plates, so no X master | P2X-014 |
 | R-374 | 12-12 | self | film | - | 10m | sat_to_street sound | the one silence dips only 2.4 dB and the 10.37 s accent has no sound of its own (no crossing vehicle in the picture) | P2X-014 |
 | R-375 | 12-12 | self | cutroom | - | check | skills | sound-design-foley and title-kinetic-typography are named in briefs but in no skills folder | P2X-014 |
+| R-376 | 12-12 | self | missions | - | car | gp_fgt0_done | the escape run ends against a kiosk on the walking lane; the level still cleared | P2-1169 |
+| R-377 | 12-12 | self | hud | - | 10m | gp_fgt0_retry_back | the health bar may still be filling right after the retry while the fighter reads 100 | P2-1169 |
+| R-378 | 12-12 | self | missions | - | check | FGT0 | the drill is proven only with the foot police off; prove it with them on | P2-1169 |
+| R-379 | 12-12 | self | missions | - | check | arrest kind | no arrest move sends an arrest event yet; unit tests only until the cop arrest task | P2-1169 |
 
 ## Closed rows (48)
 
