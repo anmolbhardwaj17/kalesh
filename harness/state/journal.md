@@ -4306,3 +4306,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 07:55 refine R-358 added from P2-1167 [10m] hud: the officer dot has no glow and touches the arrow disc, so it reads as a blip more than as police
 - 2026-12-12 07:55 refine R-359 added from P2-1167 [10m] hud: the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest
 - 2026-12-12 07:55 refine R-360 added from P2-1167 [10m] hud: the police tint on the small faint letters is hard to see in a still
+- 2026-12-12 07:55 [P2-1168] start (attempt 1): Foot police at wanted level 1: officers run to the player, whistle, and arrest when they hold him
