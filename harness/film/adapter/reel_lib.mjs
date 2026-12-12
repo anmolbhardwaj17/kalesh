@@ -1,7 +1,6 @@
-// Pure logic of the plate renderer (P2-107, P2-488: harness/cine/plates.mjs renders, harness/bin/reel.mjs is its CLI):
+// Pure logic of the plate renderer (P2-107, P2-488; P2X-009: plates.mjs beside it renders, harness/bin/film.mjs is the CLI):
 // storyboard checks, the frames of each plate, the game args of a shot, marker detection, the scout still frames, the
-// render passes (mattes) and the reel hook of old builds. reel.mjs no longer cuts, titles or mixes reels: motion.mjs
-// is the one path to a finished cut (REELS.md "Edit rules"), and the sound plan moved to the film package (cutroom/src/sound.mjs, P2-494).
+// render passes (mattes) and the reel hook of old builds. Cuts, titles and the mix are the film package's (cutroom/).
 // No processes, no files: tested by reel_lib.test.mjs.
 
 export const FPS = 60;
@@ -106,7 +105,7 @@ export function scoutFrames(shot, frames, fps = FPS) {
 /**
  * The render passes of one storyboard shot (P2-119): the shot itself, then one holdout matte pass per entry of its
  * `mattes` [{id, keep: [node name prefixes]}] on the identical camera path (reel_rig.gd `matte`), written as
- * <shot>__matte_<id>.mp4 for the motion engine's cutouts (harness/bin/motion.mjs).
+ * <shot>__matte_<id>.mp4 for cutouts in the cut.
  */
 export function shotPasses(shot) {
   const out = [{ id: shot.id, shot, matte: null }];

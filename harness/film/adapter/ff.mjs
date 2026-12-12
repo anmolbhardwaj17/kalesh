@@ -1,4 +1,4 @@
-// ffmpeg helpers of the offline production library (harness/cine, P2-488): the binaries, one call with its error, one
+// ffmpeg helpers of the offline production library (P2-488; the Kalesh film adapter since P2X-009): the binaries, one call with its error, one
 // frame of a movie as raw pixels, and one tiny average colour per frame (the marker search of the plate render).
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';

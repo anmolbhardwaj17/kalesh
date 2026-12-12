@@ -4296,6 +4296,54 @@
       "what": "fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest",
       "from": "P2-1163",
       "state": "open"
+    },
+    {
+      "id": "R-341",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "3m",
+      "where": "plates head handle",
+      "what": "frames 0 and 1 of a plate show far-LOD blob autos at pd01_stand; clean from frame 2, shot starts at frame 12",
+      "from": "P2X-009",
+      "state": "open"
+    },
+    {
+      "id": "R-342",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "package.json",
+      "what": "Remotion packages are still root dependencies with no user left",
+      "from": "P2X-009",
+      "state": "open"
+    },
+    {
+      "id": "R-343",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "REELS.md, director.md, editor.md, brief_digest.json",
+      "what": "still name reel.mjs and motion.mjs in text",
+      "from": "P2X-009",
+      "state": "open"
+    },
+    {
+      "id": "R-344",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "film",
+      "class": "",
+      "sev": "check",
+      "where": "satplate overlay",
+      "what": "marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable",
+      "from": "P2X-010",
+      "state": "open"
     }
   ],
   "notes": [

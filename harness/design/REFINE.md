@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 340 (open 295, closed 45). Open by sev: car 35, 10m 68, 3m 45, perf 29, check 118.
+Rows: 344 (open 299, closed 45). Open by sev: car 35, 10m 68, 3m 46, perf 29, check 121.
 
 ## How to use it
 
@@ -29,6 +29,7 @@ None: no system has 2 open rows of one class.
 - combat: 6 (3m 1, check 5)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat anim: 5 (10m 3, 3m 2)
+- film: 5 (10m 1, 3m 1, check 3)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
 - cutroom: 4 (check 4)
@@ -73,7 +74,6 @@ None: no system has 2 open rows of one class.
 - far city: 1 (perf 1)
 - far ring: 1 (car 1)
 - far_ring_edge check: 1 (check 1)
-- film: 1 (10m 1)
 - film end card: 1 (3m 1)
 - ground bench: 1 (3m 1)
 - harness task tool: 1 (check 1)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (295)
+## Open rows (299)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -409,6 +409,10 @@ None: no system has 2 open rows of one class.
 | R-338 | 12-11 | self | combat anim | - | 3m | fighter_actor | circling in guard slides sideways with no strafe clips; the officer lathi swing plays the fist hook clip | P2-1163 |
 | R-339 | 12-11 | self | combat | - | check | fighter_brain.gd | 578 of 600 lines again after the suspect and attack gap; split before the next addition | P2-1163 |
 | R-340 | 12-11 | self | combat | - | check | pacing | fights end in about 20 s (thugs give up at 30 percent health); the noblock player loses in about 12 s, worth an owner playtest | P2-1163 |
+| R-341 | 12-12 | self | film | - | 3m | plates head handle | frames 0 and 1 of a plate show far-LOD blob autos at pd01_stand; clean from frame 2, shot starts at frame 12 | P2X-009 |
+| R-342 | 12-12 | self | film | - | check | package.json | Remotion packages are still root dependencies with no user left | P2X-009 |
+| R-343 | 12-12 | self | film | - | check | REELS.md, director.md, editor.md, brief_digest.json | still name reel.mjs and motion.mjs in text | P2X-009 |
+| R-344 | 12-12 | self | film | - | check | satplate overlay | marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable | P2X-010 |
 
 ## Closed rows (45)
 

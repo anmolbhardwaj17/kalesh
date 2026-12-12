@@ -4256,3 +4256,21 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 05:10 refine R-246 closed by P2-1163
 - 2026-12-12 05:10 refine R-247 closed by P2-1163
 - 2026-12-12 05:11 [P2-1132] failed attempt 1: Full soak (KALESH_SOAK=full) fails at the frame Ring Road with space on: 83 overlap checks over 0.05 m (worst 0.26 m; seeds 11 and 13 rows at f:s1841.5/1841.4 side by side lanes and f:jf4962.0 against f:s1578.3), 19 stands in sight over 40 s (longest 52.6 s, seed 9, two_wheeler at f:s1842.2 behind a cross at f:jf4963.6). CP and ITO pass (0 overlaps, stands 18.9 s and 14.0 s). Next attempt: root cause the frame overlaps first with KALESH_SOAK_SITE=frame_ring_road_isbt, seeds 11 and 13, KALESH_SOAK_TRACE=1, and print every overlap row with its seed; then flip. WIP on branch task/P2-1132-space-ring-default.
+- 2026-12-12 05:11 [P2-1164] start (attempt 1): Fight camera on foot: the player and the locked enemy kept in frame at a 3.6 m pull back
+- 2026-12-12 05:11 [P2X-009] start (attempt 1): Kalesh capture adapter: scout and plates behind the contract
+- 2026-12-12 05:15 added 1 tasks: P2-1191
+- 2026-12-12 05:15 [P2-1191] tagged: lane world, look auto
+- 2026-12-12 05:15 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1157, P2-1191
+- 2026-12-12 05:15 order set: P2-1191, P2-1132, P2-1113, P2-1086
+- 2026-12-12 05:15 [P2-1132] edited: desc+, accept
+- 2026-12-12 05:16 [P2-1191] start (attempt 1): Frame ring overlaps on the space ledger: side by side lanes on f:s1841 and the f:jf4962.0 merge onto f:s1578.3
+- 2026-12-12 05:36 [P2X-009] done: Kalesh capture adapter: harness/film/adapter (index contract, shots, lock per shot) with the Godot capture code moved by git mv, harness/bin/film.mjs CLI, harness/film/cutroom.config.json; reel.mjs, motion.mjs, compose.mjs, harness/motion removed. Scout through the contract: movers 20 and 26 at pd01_market_fp_n, sheet read. 5 s push at pd01_stand: previs render 6.47 s vs final 95.08 s (0.068); final 174 frames with 12 handles each side, 0 repeated. One lock pair per shot. 339 vitest. check:merge OK 94a8fef26.
+- 2026-12-12 05:36 refine R-341 added from P2X-009 [3m] film: frames 0 and 1 of a plate show far-LOD blob autos at pd01_stand; clean from frame 2, shot starts at frame 12
+- 2026-12-12 05:36 refine R-342 added from P2X-009 [check] film: Remotion packages are still root dependencies with no user left
+- 2026-12-12 05:36 refine R-343 added from P2X-009 [check] film: still name reel.mjs and motion.mjs in text
+- 2026-12-12 05:37 [P2X-010] start (attempt 1): Satellite plate: a sharp aligned satellite image of a world rectangle
+- 2026-12-12 05:56 [P2X-010] done: harness/film/adapter/satplate.mjs (make, plan, overlay): Esri World Imagery zoom 19 mosaic cropped north up to a world rectangle, sidecar with source, zoom, fetch date and credit; flat grey no-data tiles detected. Corridor plate 1080x1920 at 0.262 m/px (zoom 19); camera key 691.6 m, fov 40; overlay marks L1 0.30, L2 0.51, R 0.87 percent of frame width (limit 2), sheet read. 17 vitest with a mocked tile service. Plate kept in gitignored harness/reports/film/satplate. check:merge OK 727c1bc5c.
+- 2026-12-12 05:56 refine R-344 added from P2X-010 [check] film: marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable
+- 2026-12-12 05:57 [P2X-011] start (attempt 1): House skills, picture side: structure, beat sync, vertical hooks
+- 2026-12-12 06:10 [P2X-011] done: Three house skills in cutroom/skills: trailer-structure 5,197 B, beat-sync 4,850 B, vertical-hooks 4,763 B, each with sources (MIT and Apache-2.0 skills paraphrased and credited, Derek Lieu posts) and 3 eval cases; skills.test.mjs guards size, sources, house-rule line, cases, no em dash. Guard: 0 project words in 109 files. Fresh readers (skill only, eval cut off): 3 of 3 reached the stated verdict (trailer FAIL rule 1, beat-sync FAIL rule 7 frame 552/551/550, vertical FAIL rules 7 and 8). check:merge OK ebf329f80.
+- 2026-12-12 06:10 [P2X-012] start (attempt 1): House skills, finish side: sound pass, grade for game footage, titles

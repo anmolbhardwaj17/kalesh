@@ -80,6 +80,17 @@ describe('cutroom CLI', () => {
       const none = run('capture', '--config', cfg, '--piece', 'nope', '--level', 'final', '--shape', '1080x1920');
       expect([none.status, none.stderr]).toEqual([1, expect.stringMatching(/no plan at/)]);
       expect(run('scout', '--config', path.join(tmp, 'missing.json')).status).toBe(1);
+      // --plan: a plan file outside the pieces folder names its own piece; with --piece too, or neither, a usage error
+      const planFile = path.join(DEMO, 'pieces', 'demo01', 'plan.json');
+      const cp = run('capture', '--config', cfg, '--plan', planFile, '--level', 'previs', '--shape', '1080x1920');
+      expect(cp.status, cp.stderr).toBe(0);
+      expect(fs.existsSync(path.join(tmp, 'out', 'plates', 'demo01_previs_1080x1920.json'))).toBe(true);
+      expect(run('capture', '--config', cfg, '--plan', planFile, '--piece', 'demo01', '--level', 'final', '--shape', '1080x1920').status).toBe(2);
+      expect(run('capture', '--config', cfg, '--level', 'final', '--shape', '1080x1920').status).toBe(2);
+      expect(run('scout', '--config', cfg, '--plan', planFile, '--piece', 'demo01').status).toBe(2);
+      const sp = run('scout', '--config', cfg, '--plan', planFile);
+      expect(sp.status, sp.stderr).toBe(0);
+      expect(run('capture', '--config', cfg, '--plan', path.join(tmp, 'nope.json'), '--level', 'final', '--shape', '1080x1920').status).toBe(1);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }
