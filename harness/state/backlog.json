@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T00:50:58.127Z",
+  "updated": "2026-12-12T01:05:02.990Z",
   "phases": [
     {
       "id": "P0",
@@ -42611,14 +42611,17 @@
       "agent": "planner",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "planner",
       "lane": "reel",
       "order": 160,
-      "started": "2026-12-12T00:50:58.127Z"
+      "started": "2026-12-12T00:50:58.127Z",
+      "done": "2026-12-12T01:05:02.969Z",
+      "summary": "Five crew maker files in cutroom/agents (showrunner, dp, editor, sound, finisher; 3.4 to 4.4 KB; six headings tested), sync-agents.mjs to .claude/agents/cutroom-*.md (sync test, --check catches hand edits), director.md and editor.md removed with every line (16 + 13) placed in harness/film/PROJECT_NOTES.md (a config house rule file). cutroom brief names each maker's agent file (test). REELS.md roles, 4 rule rows, 25 judged_by and digest rl_process renamed; rules validate ok, REELS 124/124 mapped. Guard 0 project words in 119 files. check:merge OK adc70d7ce.",
+      "commit": "31aaf86f5"
     },
     {
       "id": "P2X-014",

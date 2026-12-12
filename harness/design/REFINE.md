@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 347 (open 302, closed 45). Open by sev: car 35, 10m 70, 3m 47, perf 29, check 121.
+Rows: 351 (open 306, closed 45). Open by sev: car 35, 10m 70, 3m 47, perf 29, check 125.
 
 ## How to use it
 
@@ -22,14 +22,14 @@ None: no system has 2 open rows of one class.
 - hud: 46 (10m 27, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
-- harness: 10 (check 10)
+- harness: 11 (check 11)
+- film: 8 (10m 1, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
 - combat: 6 (3m 1, check 5)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat anim: 5 (10m 3, 3m 2)
-- film: 5 (10m 1, 3m 1, check 3)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
 - camera: 4 (car 1, 10m 3)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (302)
+## Open rows (306)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -416,6 +416,10 @@ None: no system has 2 open rows of one class.
 | R-345 | 12-12 | self | camera | - | 10m | melee clinch | the locked enemy hides behind the player when they stand close in line (night 8 s); a side bias in the framing would fix it | P2-1164 |
 | R-346 | 12-12 | self | camera | - | 10m | melee | a thug between the camera and the player shows as a dark head at the bottom edge (day 5 s) | P2-1164 |
 | R-347 | 12-12 | self | hud | - | 3m | lock brackets | box is a fixed 1.75 m standing height, too tall for a crouched or knocked down body; use the head bone | P2-1164 |
+| R-348 | 12-12 | self | film | - | check | crew skills | the six house skills are not installed in .claude/skills and four public skills the crew lists exist nowhere yet (P2X-017, P2X-018) | P2X-013 |
+| R-349 | 12-12 | self | film | - | check | title events | text and card events live in edit.json; a finisher edit would mark the sound stage stale; settle the owner of title events in P2-491 or P2X-014 | P2X-013 |
+| R-350 | 12-12 | self | film | - | check | agent skills field | whether a spawn errors on a missing skill in the skills front matter is unconfirmed; check on the first crew spawn | P2X-013 |
+| R-351 | 12-12 | self | harness | - | check | brief roles | brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles | P2X-013 |
 
 ## Closed rows (45)
 
