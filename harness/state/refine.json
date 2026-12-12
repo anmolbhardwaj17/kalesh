@@ -3135,7 +3135,11 @@
       "where": "Raj Ghat zone",
       "what": "the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road",
       "from": "P2-1145",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-12T01:18:33.172Z",
+        "by": "P2-1165"
+      }
     },
     {
       "id": "R-245",

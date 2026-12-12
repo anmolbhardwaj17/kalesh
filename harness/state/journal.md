@@ -4291,3 +4291,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 06:48 refine R-352 added from P2-1165 [3m] combat: the outline is the bare footprint so its edge sits mid step; P2-371 quiet ground keeps a 6 m forecourt margin; align the two
 - 2026-12-12 06:48 refine R-353 added from P2-1165 [10m] hud: stray world letters float on the wall (an F prompt in the thug shot, N and E on the building face in the inside shot)
 - 2026-12-12 06:48 refine R-354 added from P2-1165 [check] combat: the event list grows for the whole session (the zone counts read it)
+- 2026-12-12 06:48 refine R-244 closed by P2-1165
