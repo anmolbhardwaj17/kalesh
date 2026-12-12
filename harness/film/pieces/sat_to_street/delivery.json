@@ -1,0 +1,30 @@
+{
+  "piece": "sat_to_street",
+  "masters": [
+    {
+      "platform": "instagram_reels",
+      "shape": "1080x1920",
+      "fps": 30,
+      "codec": "h264",
+      "container": "mp4",
+      "loudness_lufs": -14,
+      "file": "../../../reports/film/cuts/sat_to_street/delivery/sat_to_street_1080x1920_draft_instagram_reels.mp4"
+    },
+    {
+      "platform": "youtube_shorts",
+      "shape": "1080x1920",
+      "fps": 30,
+      "codec": "h264",
+      "container": "mp4",
+      "loudness_lufs": -14,
+      "file": "../../../reports/film/cuts/sat_to_street/delivery/sat_to_street_1080x1920_draft_youtube_shorts.mp4"
+    }
+  ],
+  "cover": {
+    "shape": "1080x1920",
+    "file": "../../../reports/film/cuts/sat_to_street/delivery/sat_to_street_1080x1920_draft.cover.jpg",
+    "frame": 51
+  },
+  "caption": "DRAFT, NOT FOR POSTING: the music is a stand-in.\n\nDown into Purani Dilli. From the satellite to the street on Netaji Subhash Marg, golden hour, in one move.\n\nKalesh, an open-world game set in Delhi.\n\nSatellite: Esri World Imagery (Esri, Maxar, Earthstar Geographics, and the GIS User Community).\nMusic: \"Jalandhar\" Kevin MacLeod (incompetech.com). Licensed under Creative Commons: By Attribution 4.0 License. http://creativecommons.org/licenses/by/4.0/",
+  "sync_note": "DRAFT, NOT FOR POSTING. The track is the stand-in \"Jalandhar\" (Kevin MacLeod, CC-BY 4.0), and the owner has not said yes. The music is baked into both masters. If it were posted as an in-app sound: pick Jalandhar and start it at 1:15.6 (track 75.58 s, the thin build with the bass out). The bass comes back on the drop at 1:23.0 (track 82.99 s, piece 7.41 s), and the music ends under the end card at piece 13.33 s. When the owner's track arrives the piece is cut again to its beat map, and this note is rewritten. No X master yet: the 16:9 cut needs 1920x1080 plates, which have not been captured."
+}

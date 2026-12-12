@@ -1,8 +1,11 @@
 // P2X-009: the pure logic of the Kalesh film adapter (shots.mjs): the corridor, the subjects, a plan as a storyboard
-// with its refusals, the capture levels, the handles and the scout's saved-number check. No game, no files.
+// with its refusals, the capture levels, the handles and the scout's saved-number check. No game; temp files only.
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import {
-  corridorBox, inBox, subjectsOf, viewKeys, lightOf, planStoryboard, levelSpec, withHandles, handleRange, checkExpect,
+  corridorBox, inBox, subjectsOf, subjectPlan, viewKeys, lightOf, planStoryboard, levelSpec, withHandles, handleRange, checkExpect,
   scoutShape, easeT, easeInverse, HANDLES,
 } from './shots.mjs';
 
@@ -39,6 +42,28 @@ describe('a plan as a storyboard', () => {
     expect(s.keys[0].look[2]).toBeLessThan(-4168.8);
     expect(Math.hypot(s.keys[1].pos[0] - 1323.5, s.keys[1].pos[2] + 4168.8)).toBeCloseTo(6, 3);
     expect(s.keys[1].t).toBe(5);
+    // the view height is over the ground and the street's own life fills it
+    expect([s.ground_rel, s.traffic]).toEqual([true, null]);
+  });
+  it('lets a view block name its own traffic and ground_rel', () => {
+    const r = planStoryboard(plan([shot({ capture: { view: 'pd01_stand', traffic: { count: 10 }, ground_rel: false } })]), { zone: ZONE, box: BOX });
+    expect(r.errors).toEqual([]);
+    expect([r.storyboard.shots[0].ground_rel, r.storyboard.shots[0].traffic]).toEqual([false, { count: 10 }]);
+  });
+  it('makes a piece\'s scout plan from its subject views, in the light of its mood, and refuses a bad subject by name', () => {
+    const r = subjectPlan(ZONE, BOX, 'PD-01', { subjects: ['pd01_market_fp_n', 'pd01_top'], id: 'sat_to_street', mood: 'golden' });
+    expect(r.errors).toEqual([]);
+    expect(r.plan.piece).toBe('sat_to_street');
+    expect(r.plan.shots.map((x) => [x.id, x.light.time, x.capture.view])).toEqual([['pd01_market_fp_n', 'golden', 'pd01_market_fp_n'], ['pd01_top', 'golden', 'pd01_top']]);
+    const sb = planStoryboard(r.plan, { zone: ZONE, box: BOX });
+    expect(sb.errors).toEqual([]);
+    expect(sb.storyboard.shots.map((x) => [x.id, x.ground_rel, x.keys[0].pos[1]])).toEqual([['pd01_market_fp_n', true, 1.7], ['pd01_top', true, 320]]);
+    // a mood that is no light word scouts in the afternoon; no list: every view inside
+    expect(subjectPlan(ZONE, BOX, 'PD-01', { mood: 'hiphop' }).plan.shots.map((x) => [x.id, x.light.time])).toEqual([['pd01_stand', 'afternoon'], ['pd01_market_fp_n', 'afternoon'], ['pd01_top', 'afternoon']]);
+    expect(subjectPlan(ZONE, BOX, 'PD-01', { subjects: [] }).errors).toEqual(['scout: the piece names no subject view']);
+    const bad = subjectPlan(ZONE, BOX, 'PD-01', { subjects: ['pd01_south_drive', 'pd99'] });
+    expect(bad.plan).toBe(null);
+    expect(bad.errors).toEqual([expect.stringMatching(/^scout: pd01_south_drive is banned \(outside the golden corridor/), expect.stringMatching(/^scout: pd99 is not a fixed view of PD-01/)]);
   });
   it('reads a fixture shot through capture.from, with the block winning and the adapter keys left out', () => {
     const sb = { shots: [{ id: 'fx', time_of_day: 15, duration_s: 2, keys: [{ t: 0, pos: [1306.5, 1.7, -4187.8] }], traffic: null }] };
@@ -71,6 +96,19 @@ describe('a plan as a storyboard', () => {
     expect(planStoryboard({ shots: [] }, { box: BOX }).errors).toEqual(['plan: no shots']);
     expect([lightOf('15'), lightOf('17.5'), lightOf('night'), lightOf('dusk'), lightOf('99'), lightOf(3)]).toEqual([15, 17.5, 'night', 18.75, null, null]);
   });
+  it('checks a satellite drape and passes a good one into the storyboard unchanged (P2X-014)', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kalesh-drape-sb-'));
+    const img = path.join(dir, 'plate.png');
+    fs.writeFileSync(img, 'x');
+    const drape = { image: img, plate: img, box_world: [1165.845, 1477.355, -4519.698, -3965.902], fade_h: [250, 690], ease: 'smoothstep', match: 'note' };
+    const good = planStoryboard(plan([shot({ capture: { view: 'pd01_stand', drape } })]), { zone: ZONE, box: BOX });
+    expect(good.errors).toEqual([]);
+    expect(good.storyboard.shots[0].drape).toEqual(drape);
+    const bad = planStoryboard(plan([shot({ id: 'fall', capture: { view: 'pd01_stand', drape: { ...drape, image: path.join(dir, 'none.png'), fade_h: [690, 250] } } })]), { zone: ZONE, box: BOX });
+    expect(bad.storyboard).toBe(null);
+    expect(bad.errors).toEqual([expect.stringMatching(/^shot fall: capture\.drape\.image no file at /), expect.stringMatching(/^shot fall: capture\.drape\.fade_h needs low < high/)]);
+  });
+
   it('looks straight down from a top view', () => {
     const k = viewKeys({ id: 't', x: 10, z: -20, heading: -1, h: 320 }, { duration_s: 2 });
     expect(k).toEqual([{ t: 0, pos: [10, 320, -20], look: [10, 0, -20.01], fov: 60 }]);

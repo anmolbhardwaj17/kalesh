@@ -1,0 +1,29 @@
+{
+  "id": "sat_to_street",
+  "format": "short_vertical",
+  "format_title": "Short vertical (reels, shorts)",
+  "untested": false,
+  "made": "2026-12-12T01:05:51.174Z",
+  "stages": [
+    "treatment",
+    "scout",
+    "plan",
+    "previs",
+    "animatic",
+    "plates",
+    "edit",
+    "sound",
+    "finish",
+    "preflight",
+    "critic"
+  ],
+  "shapes": [
+    "1080x1920",
+    "1920x1080"
+  ],
+  "length_s": {
+    "min": 12,
+    "max": 30
+  },
+  "brief": "brief.json"
+}

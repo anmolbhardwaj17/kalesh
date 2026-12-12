@@ -1,0 +1,67 @@
+{
+  "id": "sat_to_street",
+  "format": "short_vertical",
+  "subject": "The Red Fort crossing on Netaji Subhash Marg, from satellite down to its market street",
+  "mood": "golden",
+  "length_s": 14.815,
+  "shapes": ["1080x1920", "1920x1080"],
+  "fps": 30,
+  "idea": "One unbroken fall from a sharp satellite view of the Red Fort crossing into the living market street of Netaji Subhash Marg at golden hour.",
+  "hook": {
+    "frame0": "The sharp north-up satellite plate of the Red Fort crossing (satplate.mjs, Esri zoom 18 to 19, native size), Netaji Subhash Marg running up the middle of the vertical frame, bright and readable as a map from the air. Already pushing in from frame 1.",
+    "first2s": "The satellite pushes in (at most 10 percent) while the line is on screen by 0.4 s. On the 1.481 s downbeat, at the plate's matching camera key (about 100 m up, the street filling the vertical frame), the satellite becomes the game at golden hour in the same place, pixel for pixel, and the fall begins. Premise clear by 2 s: this real place is the game."
+  },
+  "track": {
+    "id": "jalandhar",
+    "mood": "hiphop",
+    "standin": true
+  },
+  "structure": [
+    {
+      "section": "hook",
+      "from_s": 0,
+      "to_s": 1.481,
+      "what": "Satellite plate, the line on screen by 0.4 s, a short push in. Two beats, the most a still may hold. Music enters inside the track's thin build (track time 75.580 s, bass out)."
+    },
+    {
+      "section": "build",
+      "from_s": 1.481,
+      "to_s": 7.407,
+      "what": "Handover on the 1.481 s downbeat: the satellite becomes the game at the matching key (pd01_top). One continuous fall toward Netaji Subhash Marg, through the stand height (pd01_stand) by about the 4.444 s downbeat. The line cuts out by about 3.4 s. The market's sound (crowd, horns, an auto) leads the picture by about 0.5 s from about 6.9 s, a J cut."
+    },
+    {
+      "section": "drop",
+      "from_s": 7.407,
+      "to_s": 13.333,
+      "drop": true,
+      "what": "The street arrives on the drop (track 82.987 s, bass back in): the camera levels out low on Netaji Subhash Marg and runs into the market side (pd01_market_fp_n) with traffic and people moving past in the foreground. An accent near the 10.370 s downbeat: a vehicle crosses close to the lens. Ends on the strongest street picture, still moving."
+    },
+    {
+      "section": "end",
+      "from_s": 13.333,
+      "to_s": 14.815,
+      "what": "Hard cut on the 13.333 s downbeat to the owner's KALESH wordmark on a clean dark field, held 1.48 s, an impact on the card. Nothing after it."
+    }
+  ],
+  "lines": [
+    "Down into Purani Dilli.",
+    "Purani Dilli. Ground level.",
+    "Netaji Subhash Marg. Shaam.",
+    "Lal Qila crossing. Golden hour.",
+    "Purani Dilli, from the sky down."
+  ],
+  "line": "Down into Purani Dilli.",
+  "layers": ["footage", "text", "card", "music", "sfx"],
+  "platforms": ["instagram_reels", "youtube_shorts", "x"],
+  "never": [
+    "Never a cut inside the move: satellite to street is one continuous camera move, the end card is the only cut.",
+    "Never the satellite held over two beats, pushed over 10 percent, shown above native size, or blurry.",
+    "Never ground outside the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km) or any blockout once in the game; only views pd01_top, pd01_stand and pd01_market_fp_n.",
+    "Never a cross dissolve or flash at the handover: the satellite and the game match pixel for pixel, so the change reads as the world filling in.",
+    "Never more than the one line and the wordmark card: no title block, no location lower third, no second line.",
+    "Never the HUD, a debug overlay, a camera inside geometry, or playback under 1x.",
+    "Never the KALESH name typed in a font; the end card is the owner's uploaded wordmark.",
+    "Never posted while the track is the Jalandhar stand-in: the draft stays stamped DRAFT and goes to nobody.",
+    "Never a promise the footage cannot show: the Red Fort itself is named only if it is inside the plate and the game frames."
+  ]
+}

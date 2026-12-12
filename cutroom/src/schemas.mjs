@@ -5,7 +5,7 @@
 // that points a part of the pack elsewhere, src/stylepack.mjs).
 // validate(kind, doc) runs the JSON schema in schemas/<kind>.schema.json, then the rules a schema cannot say
 // (an out after its in, unique ids, a silence with no source). Every error names its field.
-// deriveCuts(edit) turns the clips into the cut list: cuts are never typed in an edit file.
+// deriveCuts(edit) turns the clips into the cut list: cuts are never typed in an edit file. A seam (SEAM) is a join, not a cut.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +17,12 @@ export const KINDS = ['brief', 'plan', 'edit', 'sound', 'look', 'delivery', 'for
 
 /** The cuts with no length: the incoming clip simply starts. The rest (dissolve, dips, flash, whip) take cut_frames. */
 export const HARD_CUTS = ['cut', 'smash', 'match'];
+/** The join that is not a cut: a planned pixel-matched handover (the outgoing clip's last frame is the incoming clip's
+ * first picture, e.g. a still that becomes the game). It has no length, deriveCuts leaves it out (so the beat check,
+ * the cut counts and the text rule never see it) and text may run across it; assemble joins the two sources on its frame. */
+export const SEAM = 'seam';
+/** Every join with no length: the hard cuts and the seam. */
+export const NO_LENGTH = [...HARD_CUTS, SEAM];
 /** A clip source that is a still image, shown with a designed move. */
 export const IMAGE_SOURCE = /\.(png|jpe?g|webp)$/i;
 const EPS = 1e-9;
@@ -60,14 +66,15 @@ const dupes = (list, key, at) => {
 /** Rules past the schema, run only on a doc that passed it. */
 const RULES = {
   brief: (d) => (d.structure || []).flatMap((s, i) => (s.to_s <= s.from_s ? [{ path: `structure[${i}].to_s`, message: `must be after from_s (${s.from_s}), got ${s.to_s}` }] : [])),
-  plan: (d) => dupes(d.shots, 'id', 'shots'),
+  plan: (d) => [...dupes(d.shots, 'id', 'shots'), ...(d.shots[0]?.join === SEAM ? [{ path: 'shots[0].join', message: 'a seam joins a shot to the one before it; the first shot has none' }] : [])],
   edit: (d) => {
     const errors = [];
     d.clips.forEach((c, i) => {
       const at = `clips[${i}]`;
       if (c.out <= c.in) errors.push({ path: `${at}.out`, message: `must be after in (${c.in}), got ${c.out}` });
-      if (HARD_CUTS.includes(c.cut) && c.cut_frames > 0) errors.push({ path: `${at}.cut_frames`, message: `a ${c.cut} has no length, got ${c.cut_frames}` });
-      if (!HARD_CUTS.includes(c.cut) && !(c.cut_frames > 0)) errors.push({ path: `${at}.cut_frames`, message: `a ${c.cut} needs its length in frames (1 to 48)` });
+      if (NO_LENGTH.includes(c.cut) && c.cut_frames > 0) errors.push({ path: `${at}.cut_frames`, message: `a ${c.cut} has no length, got ${c.cut_frames}` });
+      if (c.cut === SEAM && i === 0) errors.push({ path: `${at}.cut`, message: 'a seam joins a clip to the one before it; the first clip has none' });
+      if (!NO_LENGTH.includes(c.cut) && !(c.cut_frames > 0)) errors.push({ path: `${at}.cut_frames`, message: `a ${c.cut} needs its length in frames (1 to 48)` });
       const still = IMAGE_SOURCE.test(c.source);
       if (c.move && !still) errors.push({ path: `${at}.move`, message: `only a still image moves; ${c.source} is not one (png, jpg, webp)` });
       if (still && c.rate !== undefined) errors.push({ path: `${at}.rate`, message: 'a still has no playback rate: its move sets the speed' });
@@ -200,7 +207,7 @@ export function deriveCuts(edit) {
   const cuts = [];
   let t = 0;
   edit.clips.forEach((c, i) => {
-    if (i > 0 || c.cut !== 'cut') cuts.push({ at: t, type: c.cut, frames: c.cut_frames || 0, from: i - 1, to: i });
+    if ((i > 0 || c.cut !== 'cut') && c.cut !== SEAM) cuts.push({ at: t, type: c.cut, frames: c.cut_frames || 0, from: i - 1, to: i });
     t += clipFrames(c);
   });
   return cuts;

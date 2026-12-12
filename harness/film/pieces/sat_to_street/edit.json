@@ -1,0 +1,58 @@
+{
+  "piece": "sat_to_street",
+  "stage": "cut",
+  "fps": 30,
+  "shape": "1080x1920",
+  "clips": [
+    {
+      "source": "sat",
+      "in": 0,
+      "out": 44,
+      "cut": "cut",
+      "note": "Hook. The satellite push on the final plate (1080x1920, native, 44 frames, 0 repeated), file frames 0 to 43, timeline 0 to 43. Two beats at most: the game takes over on frame 44, 0.43 frame before the 1.481 s downbeat (track 77.061 s, frame 44.43; track time 75.580 s is frame 0). Same frames as the animatic: the final plate matches the previs plate frame for frame."
+    },
+    {
+      "source": "fall",
+      "in": 12,
+      "out": 367,
+      "cut": "seam",
+      "note": "The plan seam on the final fall plate (380 frames, head 12, tail 12, drape on: 76 draped frames, gone by source 88, timeline 120, 0 repeated). The satellite last frame is the game first (source 12). Not a cut, so the line runs across it. One take, timeline 44 to 398, source 12 to 366. Eye height (source 189.8) lands on timeline 221.8, 0.4 frame before the drop transient at 222.2 (7.407 s). The kerb pole is gone from source 278 (timeline 310), 1.1 frames before the 10.370 s downbeat (311.1), picture leading the beat. Ends still moving at source 366, timeline 398; the plate keeps a 13 frame tail."
+    },
+    {
+      "source": "../../style/cards/kalesh_wordmark.png",
+      "in": 0,
+      "out": 36,
+      "cut": "cut",
+      "move": {
+        "from": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1
+        },
+        "to": {
+          "x": 0.5,
+          "y": 0.5,
+          "zoom": 1
+        }
+      },
+      "note": "Bed under the end card only, timeline 399 to 434: the card full-frame dark field covers it, it is never seen. The end card cut the brief allows, on frame 399, 0.99 frame before the 13.333 s downbeat (frame 399.99)."
+    }
+  ],
+  "text": [
+    {
+      "text": "Down into Purani Dilli.",
+      "at": 7,
+      "out": 96,
+      "style": "hook",
+      "note": "The brief's chosen line. 5 frame fade in from frame 7, whole by frame 12 (0.4 s), held whole 2.8 s and cut out at frame 96 (3.2 s), inside the brief's 3.4 s and the rulebook's 2 to 3 s hold. It runs across the satellite to game seam on frame 44, which the seam join allows. Gone before the stand pass on the 4.444 s downbeat (frame 133)."
+    }
+  ],
+  "cards": [
+    {
+      "card": "end",
+      "at": 399,
+      "out": 435,
+      "note": "The owner's KALESH wordmark on its dark field, hard in on the 13.333 s downbeat, held 36 frames (1.2 s, the style pack's card hold) to the end at 14.5 s. The brief's 14.815 s end is longer than the card may hold, so the piece ends 0.315 s early. Nothing after it."
+    }
+  ]
+}

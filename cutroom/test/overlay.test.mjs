@@ -109,6 +109,18 @@ describe('text styles: the pack read for a frame', () => {
     expect(crossedCuts(150, 173, cuts).map((c) => c.at)).toEqual([172]);
   });
 
+  it('lets text run across a seam but still refuses it across a real cut', () => {
+    const edit = readEdit('edit');
+    edit.text = [{ text: 'across', at: 80, out: 100, style: 'location' }];
+    edit.cards = [];
+    const f = frameOf(info().pack, 1080, 1920);
+    expect(titleEvents(edit, info(), f).errors).toEqual(['text[0] (frames 80..99) crosses the smash at frame 90: text never runs across a cut']);
+    edit.clips[1].cut = 'seam';
+    expect(titleEvents(edit, info(), f).errors).toEqual([]);
+    edit.text = [{ text: 'across', at: 160, out: 190, style: 'location' }];
+    expect(titleEvents(edit, info(), f).errors).toEqual(['text[0] (frames 160..189) crosses the dissolve at frame 172 (8 frames): text never runs across a cut']);
+  });
+
   it('refuses unknown styles and cards, line limits, cuts, short fades and empty lines, each naming its event', () => {
     const edit = readEdit('edit');
     edit.text = [
@@ -298,6 +310,10 @@ describe('cutroom overlay on the demo project', () => {
       expect(C.max).toBeLessThan(1);
       expect(C.changed_inside).toBeGreaterThan(1000);
       expect(r.check.cuts_on_frame).toBe(r.check.cuts_measured);
+      // P2X-014: the measures read the picture under the titles, not a frame the card field masks to nothing
+      expect(r.check).toMatchObject({ picture: 'clean', analysed_share: 1 });
+      expect(r.check.cuts_measured).toBeGreaterThan(0);
+      expect(fs.existsSync(r.files.clean)).toBe(true);
       expect(pngSize(fs.readFileSync(r.titles.sheet.file)).w).toBeLessThanOrEqual(1600);
     }
   }, LONG);

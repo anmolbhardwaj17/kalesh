@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { validate, deriveCuts, clipFrames, editFrames } from '../src/schemas.mjs';
 import { planConform, sourceOffset, selectKeeps, selectExpr, weight, maskExpr, fitGeometry, moveView, moveExprs, viewShare, stripFrames, num } from '../src/conform.mjs';
-import { cutFrame, departWeight, analysisMask, frameStats } from '../src/conform_check.mjs';
+import { cutFrame, departWeight, analysisMask, frameStats, seamStep } from '../src/conform_check.mjs';
 import { mezzArgs, joinGraph, draftStamp } from '../src/assemble.mjs';
 import { parseArgv } from '../bin/cutroom.mjs';
 
@@ -210,6 +210,22 @@ describe('the measures', () => {
     const means = [[10, 10, 10], [10, 10, 10], [11, 10, 10], [40, 10, 10], [80, 10, 10]];
     expect(cutFrame(means, () => [10, 10, 10], 0, 4, 6)).toBe(3);
     expect(cutFrame(means, () => [10, 10, 10], 0, 2, 6)).toBe(null);
+  });
+
+  it('a seam meets when its step is no bigger than the shot around it, and joins with no length', () => {
+    // a still pushing in (steps 0.005) handed to the game on frame 6: matched, then a colour jump of 0.149
+    const steps = [0, 0.005, 0.004, 0.005, 0.006, 0.004, 0.006, 0.002, 0.002, 0.001];
+    expect(seamStep(steps, 6)).toEqual({ at: 6, step: 0.006, local: 0.002, limit: 0.02, meets: true });
+    const jump = [...steps];
+    jump[6] = 0.149;
+    expect(seamStep(jump, 6)).toMatchObject({ step: 0.149, meets: false });
+    // a fast move each side raises the limit: 3 x the median step
+    expect(seamStep([0, 0.03, 0.03, 0.03, 0.08, 0.03, 0.03, 0.03], 4)).toMatchObject({ local: 0.03, limit: 0.09, meets: true });
+    const e = edit([{ source: 'a', in: 0, out: 30, cut: 'cut' }, { source: 'b', in: 0, out: 30, cut: 'seam' }]);
+    expect(validate('edit', e).ok).toBe(true);
+    const plan = planConform(e, [video(), video()]);
+    expect(plan.clips.map((c) => [c.T, c.n, c.cut])).toEqual([[0, 0, 'cut'], [30, 0, 'seam']]);
+    expect(plan.cuts).toEqual([]);
   });
 
   it('the analysis mask leaves out the stamp and overlay boxes', () => {

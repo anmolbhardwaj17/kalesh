@@ -10,6 +10,7 @@ A house rule file of the film package (P2X-013). `harness/film/cutroom.config.js
 - Write in plain English, no em dashes, for anything the owner reads.
 - No crew role launches Godot. Scout stills and plates come only from the producer through `node harness/bin/film.mjs scout` and `capture` (one heavy slot, held per shot).
 - Film only what the brief allows and the adapter's subjects list permits (`subjects()` of harness/film/adapter/: today the golden corridor's fixed views; the subjects list ticket P2-502 widens it).
+- DP: the wires overhead and the street poles have no collider, so the plate render's geometry check cannot see them. Before handing on a plan with game shots run `node harness/film/adapter/clearance.mjs <piece folder>/plan.json`: 0 REFUSED lines (the camera stays 0.3 m clear of every wire bay and pole on every shot frame; scout and capture refuse the plan otherwise). A still that becomes the game is planned as `"join": "seam"` on the game shot, and the editor joins it with the `seam` join (not a cut).
 - The editor exists to prevent the slideshow. The owner's verdict on the first test reel (2026-11-15): "the shots are fine but the editor made it look like a slideshow: one angle, another angle, someone waiting".
 
 ## Where each line of the old director.md and editor.md went
