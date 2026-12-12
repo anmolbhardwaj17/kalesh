@@ -5,5 +5,6 @@
   "style": "./style",
   "pieces": "./pieces",
   "output": "./out",
-  "rules": ["./rules/house.md"]
+  "rules": ["./rules/house.md"],
+  "calibration": "./calibration"
 }

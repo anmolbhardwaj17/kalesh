@@ -5,5 +5,6 @@
   "style": "./style",
   "pieces": "./pieces",
   "output": "../reports/film",
-  "rules": ["../design/REELS.md", "./PROJECT_NOTES.md"]
+  "rules": ["../design/REELS.md", "./PROJECT_NOTES.md"],
+  "calibration": "./calibration"
 }

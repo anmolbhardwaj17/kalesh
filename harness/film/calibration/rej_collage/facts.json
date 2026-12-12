@@ -1,0 +1,191 @@
+{
+  "$schema": "../../../../cutroom/schemas/facts.schema.json",
+  "piece": "rej_collage",
+  "fps": 60,
+  "frames": 900,
+  "shape": "1080x1920",
+  "bpm": 96,
+  "source": "harness/reports/reels/2026-11-15-motion: storyboard.json (keys), edit_dark_v1_rejected.json (beats, rates, art layers), motion_dark_v1_rejected_sheet.jpg; subject heights from the keys (audit R5 method)",
+  "shots": [
+    {
+      "id": "p_hook",
+      "at": 0,
+      "frames": 150,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          13.5,
+          22.8
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 77.6,
+      "subject_m": 202.8,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [420,217,451] to [512,231,455], fov 75 to 72"
+    },
+    {
+      "id": "p_gate",
+      "at": 150,
+      "frames": 225,
+      "cut": "tear",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          19.9,
+          22
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 17.6,
+      "subject_m": 182.6,
+      "movers": 0,
+      "cut_frames": 15,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [440,213.6,463] to [458,214,463], fov 60 to 60, rate 0.78"
+    },
+    {
+      "id": "p_aerial",
+      "at": 375,
+      "frames": 150,
+      "cut": "flash",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          18,
+          32.2
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 75.1,
+      "subject_m": 166.2,
+      "movers": 0,
+      "cut_frames": 15,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [470,300,463] to [545,250,463], fov 70 to 70"
+    },
+    {
+      "id": "p_arch",
+      "at": 525,
+      "frames": 150,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          55,
+          58.8
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 8.2,
+      "subject_m": 54.5,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [571,212.2,472] to [575,212.2,464], fov 70 to 70, rate 0.95"
+    },
+    {
+      "id": "p_top",
+      "at": 675,
+      "frames": 75,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "margin_pct": null
+      },
+      "horizon_deg": null,
+      "travel_m": 76.9,
+      "subject_m": 128.1,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [626.2,360,463.5] to [626.2,600,463.5], fov 70 to 70, rate 0.82, top view: no height"
+    },
+    {
+      "id": "title",
+      "at": 750,
+      "frames": 150,
+      "cut": "flash",
+      "cut_frames": 11,
+      "kind": "card",
+      "subject": null,
+      "note": "impact flash, then KALESH over the dimmed top shot."
+    }
+  ],
+  "stills": [
+    {
+      "id": "skyline_low",
+      "at": 0,
+      "frames": 158,
+      "scale": null,
+      "note": "keyart_cut_skyline, painted skyline cut-out over the hook."
+    },
+    {
+      "id": "bittu",
+      "at": 263,
+      "frames": 112,
+      "scale": null,
+      "note": "keyart_cut_bittu, painted character cut-out with an 8 px paper border."
+    },
+    {
+      "id": "meera",
+      "at": 300,
+      "frames": 75,
+      "scale": null,
+      "note": "keyart_cut_meera, painted character cut-out with an 8 px paper border."
+    },
+    {
+      "id": "props",
+      "at": 394,
+      "frames": 131,
+      "scale": null,
+      "note": "keyart_cut_props, cash bag and props cut-out with an 8 px paper border."
+    },
+    {
+      "id": "danny",
+      "at": 450,
+      "frames": 75,
+      "scale": null,
+      "note": "keyart_cut_danny, painted character cut-out with an 8 px paper border."
+    },
+    {
+      "id": "sethi",
+      "at": 525,
+      "frames": 150,
+      "scale": null,
+      "note": "keyart_cut_sethi, painted portrait over the arch."
+    },
+    {
+      "id": "strip",
+      "at": 563,
+      "frames": 112,
+      "scale": null,
+      "note": "torn red paper strip under the subtitle."
+    },
+    {
+      "id": "skyline_end",
+      "at": 750,
+      "frames": 150,
+      "scale": null,
+      "note": "keyart_cut_skyline under the title."
+    }
+  ],
+  "text": [
+    {
+      "text": "INDIA GATE / Kartavya Path, New Delhi",
+      "at": 15,
+      "out": 171,
+      "role": "title"
+    },
+    {
+      "text": "I rebuilt India Gate for my game",
+      "at": 544,
+      "out": 666,
+      "role": "line"
+    }
+  ]
+}

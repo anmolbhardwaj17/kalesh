@@ -1,0 +1,228 @@
+{
+  "$schema": "../../../../cutroom/schemas/facts.schema.json",
+  "piece": "rej_test",
+  "fps": 60,
+  "frames": 1263,
+  "shape": "1080x1920",
+  "bpm": 100,
+  "source": "harness/reports/reels/2026-11-15-test: storyboard.json, render.json (shot frames), contact_sheet.jpg; game subject heights from the keys (audit R5 method), still subject heights read off the contact sheet",
+  "shots": [
+    {
+      "id": "kp_hook",
+      "at": 0,
+      "frames": 144,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          13.5,
+          23.6
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 81.1,
+      "subject_m": 202.8,
+      "movers": 0,
+      "note": "no mover on the contact sheet. keys [420,217,451] to [500,230,455], fov 75 to 72"
+    },
+    {
+      "id": "sat",
+      "at": 144,
+      "frames": 108,
+      "cut": "cut",
+      "kind": "still",
+      "scale": 0.89,
+      "subject": null,
+      "note": "sat_india_gate_z19.png 1290x2294, cover 0.84x then zoom 1.06. A top view of the hexagon."
+    },
+    {
+      "id": "plan",
+      "at": 252,
+      "frames": 108,
+      "cut": "cut",
+      "kind": "still",
+      "scale": 1.05,
+      "subject": null,
+      "note": "plan_lawns_after_crop.png 1080x1564, contain 1.0x then zoom 1.05."
+    },
+    {
+      "id": "before_13",
+      "at": 360,
+      "frames": 72,
+      "cut": "cut",
+      "kind": "still",
+      "scale": 1.03,
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          11
+        ],
+        "margin_pct": null
+      },
+      "note": "before_2026-11-13_crop.jpg 1080x900, contain 1.0x then zoom 1.03; India Gate about 11 percent high on the contact sheet."
+    },
+    {
+      "id": "before_14",
+      "at": 432,
+      "frames": 72,
+      "cut": "jump",
+      "kind": "still",
+      "scale": 1.06,
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          10
+        ],
+        "margin_pct": null
+      },
+      "note": "before_2026-11-14_crop.jpg 1080x900, zoom 1.03 to 1.06; India Gate about 10 percent high on the contact sheet."
+    },
+    {
+      "id": "photo",
+      "at": 504,
+      "frames": 108,
+      "cut": "cut",
+      "kind": "still",
+      "scale": 0.95,
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          29
+        ],
+        "margin_pct": null
+      },
+      "note": "real_india_gate_evening.jpg 1200x1600, contain 0.9x then zoom 1.05; India Gate about 29 percent high on the contact sheet."
+    },
+    {
+      "id": "ig_today",
+      "at": 612,
+      "frames": 144,
+      "cut": "match",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          19.9,
+          21.3
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 12,
+      "subject_m": 182.6,
+      "movers": 0,
+      "note": "keys [440,213.6,463] to [452,214,463], fov 60 to 60"
+    },
+    {
+      "id": "ig_arch",
+      "at": 756,
+      "frames": 72,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          55,
+          57.1
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 4.5,
+      "subject_m": 54.5,
+      "movers": 0,
+      "note": "keys [571,212.2,472] to [573,212.2,468], fov 70 to 70"
+    },
+    {
+      "id": "kp_aerial",
+      "at": 828,
+      "frames": 144,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          18,
+          33.4
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 79.1,
+      "subject_m": 166.2,
+      "movers": 0,
+      "note": "keys [470,300,463] to [535,255,463], fov 70 to 70"
+    },
+    {
+      "id": "ig_top",
+      "at": 972,
+      "frames": 180,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "margin_pct": null
+      },
+      "horizon_deg": null,
+      "travel_m": 279.6,
+      "subject_m": 128.1,
+      "movers": 0,
+      "note": "keys [626.2,360,463.5] to [626.2,639.6,463.5], fov 70 to 70, top view: no height"
+    },
+    {
+      "id": "title",
+      "at": 1152,
+      "frames": 111,
+      "cut": "cut",
+      "kind": "card",
+      "subject": null,
+      "note": "black, then the KALESH title card."
+    }
+  ],
+  "text": [
+    {
+      "text": "I built this for my game",
+      "at": 54,
+      "out": 144,
+      "role": "line"
+    },
+    {
+      "text": "I started with the satellite view",
+      "at": 144,
+      "out": 252,
+      "role": "label"
+    },
+    {
+      "text": "Then the plan",
+      "at": 252,
+      "out": 360,
+      "role": "label"
+    },
+    {
+      "text": "Nov 13",
+      "at": 360,
+      "out": 432,
+      "role": "label"
+    },
+    {
+      "text": "Nov 14",
+      "at": 432,
+      "out": 504,
+      "role": "label"
+    },
+    {
+      "text": "The real thing",
+      "at": 504,
+      "out": 612,
+      "role": "label"
+    },
+    {
+      "text": "Mine, today",
+      "at": 612,
+      "out": 756,
+      "role": "label"
+    }
+  ]
+}

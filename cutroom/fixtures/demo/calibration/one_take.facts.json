@@ -1,0 +1,9 @@
+{
+  "piece": "one_take", "fps": 30, "frames": 420, "shape": "1080x1920", "bpm": 100,
+  "source": "made up for the demo",
+  "shots": [
+    { "id": "street", "at": 0, "frames": 384, "cut": "cut", "kind": "footage", "subject": { "id": "ball", "height_pct": [28, 42], "margin_pct": 12 }, "horizon_deg": 0.2, "travel_m": 60, "subject_m": 30, "movers": 4 },
+    { "id": "end", "at": 384, "frames": 36, "cut": "cut", "kind": "card", "subject": null }
+  ],
+  "text": [ { "text": "One street, one take", "at": 6, "out": 90, "role": "line" } ]
+}

@@ -1,0 +1,70 @@
+{
+  "about": "The house rules data of the picture preflight (cutroom check). Every number a picture check uses lives here or in the piece's format row (length_s, pacing.slideshow_within_pct, pacing.hook.line_by_s), never in code. A project may lay its own file over this one (config: checks). No check runs without a case: the calibration set (config: calibration) names the real draft each check was tuned on.",
+  "checks": {
+    "length": {
+      "stage": "edit",
+      "what": "The cut's length is inside the format row's length_s."
+    },
+    "equal_shots": {
+      "stage": "edit",
+      "what": "Equal shot lengths, the slideshow rhythm: every shot within the row's slideshow_within_pct of the median shot (end cards and holds left out). One take never fails.",
+      "within_pct": 15,
+      "min_shots": 3
+    },
+    "same_subject": {
+      "stage": "plan",
+      "what": "The same subject at a similar size in over half the shots: one angle, then another angle of it.",
+      "share_over": 0.5,
+      "size_ratio_max": 2,
+      "min_shots": 3
+    },
+    "dead_shots": {
+      "stage": "plan",
+      "what": "Dead shots: camera travel under travel_pct_max of the subject distance and no more than movers_max movers in view. One held over hold_s_max fails, and so does more than count_max of them.",
+      "travel_pct_max": 5,
+      "movers_max": 0,
+      "hold_s_max": 1.5,
+      "count_max": 1
+    },
+    "repeated_frames": {
+      "stage": "edit",
+      "what": "Repeated frames outside a declared hold (a card, or a shot marked hold): a frame whose difference from the one before is under rel_max of the local median difference (a window of window frames), or under abs_max on its own, on a grey copy width px wide. Fails above max_pct of the frames outside holds.",
+      "width": 192,
+      "window": 31,
+      "rel_max": 0.12,
+      "abs_max": 0.02,
+      "max_pct": 2
+    },
+    "subject_frame": {
+      "stage": "plan",
+      "what": "Subject size and margins from the scout: the subject's height between height_pct.min and height_pct.max of the frame height somewhere in the shot, at least margin_pct from every edge, the horizon tilted under horizon_deg_max.",
+      "height_pct": { "min": 30, "max": 55 },
+      "margin_pct": 6,
+      "horizon_deg_max": 1
+    },
+    "first_frame": {
+      "stage": "edit",
+      "what": "A dark or empty first frame: mean luma under luma_min or a spread under std_min (0 to 255), on the grey copy.",
+      "luma_min": 40,
+      "std_min": 12
+    },
+    "hook_line": {
+      "stage": "edit",
+      "what": "The hook line (the text event whose role is line) is on screen by the format row's pacing.hook.line_by_s. A row with no hook time does not check it."
+    },
+    "stills": {
+      "stage": "edit",
+      "what": "A still image (a still shot or a still layer over the picture) held over beats_max beats of the track, or shown above scale_max of its native size. With no track tempo, a beat is beat_s_default seconds.",
+      "beats_max": 2,
+      "beat_s_default": 0.5,
+      "scale_max": 1
+    },
+    "transitions": {
+      "stage": "edit",
+      "what": "Over max styled transitions (anything but a hard cut or a seam) inside any window_s seconds.",
+      "max": 2,
+      "window_s": 25,
+      "plain": ["cut", "smash", "match", "jump", "seam"]
+    }
+  }
+}

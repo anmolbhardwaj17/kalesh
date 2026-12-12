@@ -1,0 +1,13 @@
+{
+  "piece": "slideshow", "fps": 30, "frames": 450, "shape": "1080x1920", "bpm": 120,
+  "source": "made up for the demo",
+  "shots": [
+    { "id": "a", "at": 0, "frames": 75, "cut": "cut", "kind": "footage", "subject": { "id": "ball", "height_pct": [20, 22] }, "travel_m": 1, "subject_m": 50, "movers": 0 },
+    { "id": "b", "at": 75, "frames": 75, "cut": "dissolve", "cut_frames": 10, "kind": "footage", "subject": { "id": "ball", "height_pct": [24] }, "travel_m": 20, "subject_m": 50, "movers": 0 },
+    { "id": "photo", "at": 150, "frames": 75, "cut": "flash", "cut_frames": 4, "kind": "still", "scale": 1.6, "subject": null },
+    { "id": "c", "at": 225, "frames": 75, "cut": "whip", "cut_frames": 6, "kind": "footage", "subject": { "id": "ball", "height_pct": [21] }, "travel_m": 15, "subject_m": 40, "movers": 2 },
+    { "id": "d", "at": 300, "frames": 80, "cut": "cut", "kind": "footage", "subject": { "id": "ball", "height_pct": [40] }, "travel_m": 10, "subject_m": 20, "movers": 1 },
+    { "id": "end", "at": 380, "frames": 70, "cut": "cut", "kind": "card", "subject": null }
+  ],
+  "text": [ { "text": "The red ball", "at": 60, "out": 140, "role": "line" } ]
+}

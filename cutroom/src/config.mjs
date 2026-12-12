@@ -10,6 +10,9 @@
 //     "formats": "./film/formats"        optional: the project's own format rows, added to the package's formats/
 //     "music":   "./assets/music"        optional: the music folder, tracks by mood with sidecars (default the style
 //                                        pack's: <style>/music, or the music folder its pack.json names)
+//     "calibration": "./film/calibration" optional: the preflight's calibration set (cases.json, src/checks/index.mjs);
+//                                        cutroom check refuses to run without it: no check without a case
+//     "checks":  "./film/checks.json"    optional: the project's house rules data, laid over the package's checks/
 //   }
 // readConfig parses and resolves; checkConfig checks every part and returns one row per part for doctor.
 import fs from 'node:fs';
@@ -20,7 +23,7 @@ import { stylePack } from './stylepack.mjs';
 
 export const CONFIG_NAME = 'cutroom.config.json';
 export const PARTS = ['adapter', 'style', 'pieces', 'output', 'rules'];
-const KNOWN = new Set([...PARTS, 'adapter_options', 'formats', 'music', '$schema', 'about']);
+const KNOWN = new Set([...PARTS, 'adapter_options', 'formats', 'music', 'calibration', 'checks', '$schema', 'about']);
 
 /** Reads a config file: { file, dir, raw, paths: { adapter, style, pieces, output, rules[] }, errors }. */
 export function readConfig(file) {
@@ -50,6 +53,7 @@ export function readConfig(file) {
   }
   if (raw.formats !== undefined && (typeof raw.formats !== 'string' || !raw.formats)) out.errors.push('config: formats must be a path');
   if (raw.music !== undefined && (typeof raw.music !== 'string' || !raw.music)) out.errors.push('config: music must be a path');
+  for (const k of ['calibration', 'checks']) if (raw[k] !== undefined && (typeof raw[k] !== 'string' || !raw[k])) out.errors.push(`config: ${k} must be a path`);
   const at = (p) => (typeof p === 'string' && p ? path.resolve(out.dir, p) : null);
   out.builtin = isBuiltin(raw.adapter) ? raw.adapter : null;
   out.paths = {
@@ -59,6 +63,8 @@ export function readConfig(file) {
     output: at(raw.output),
     rules: Array.isArray(raw.rules) ? raw.rules.map(at).filter(Boolean) : [],
     formats: at(raw.formats),
+    calibration: at(raw.calibration),
+    checks: at(raw.checks),
     music: raw.music !== undefined ? at(raw.music) : at(raw.style) && stylePack(at(raw.style)).music,
   };
   return out;

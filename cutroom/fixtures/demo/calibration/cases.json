@@ -1,0 +1,49 @@
+{
+  "about": "The demo project's calibration set: two made-up cuts of the demo clips, so the picture preflight runs with no engine. A real project tunes each check on its own rejected and approved cuts.",
+  "checks": {
+    "length": "slideshow",
+    "equal_shots": "slideshow",
+    "same_subject": "slideshow",
+    "dead_shots": "slideshow",
+    "repeated_frames": "one_take",
+    "subject_frame": "slideshow",
+    "first_frame": "one_take",
+    "hook_line": "slideshow",
+    "stills": "slideshow",
+    "transitions": "slideshow"
+  },
+  "cases": [
+    {
+      "id": "slideshow",
+      "title": "Five equal shots of the red ball, a still held long and blown up, the line late",
+      "verdict": "rejected",
+      "format": "short_vertical",
+      "facts": "slideshow.facts.json",
+      "words": [
+        {
+          "text": "every shot is the same length, it feels like slides",
+          "from": "demo owner",
+          "checks": [
+            "equal_shots"
+          ]
+        },
+        {
+          "text": "the photo is soft and sits there too long",
+          "from": "demo owner",
+          "checks": [
+            "stills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one_take",
+      "title": "One moving take of the street clip (clips/street_day.mp4, made by cutroom demo) with an end card",
+      "verdict": "approved",
+      "format": "short_vertical",
+      "facts": "one_take.facts.json",
+      "words": [],
+      "video": "../clips/street_day.mp4"
+    }
+  ]
+}

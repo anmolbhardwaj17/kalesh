@@ -1,0 +1,137 @@
+{
+  "about": "P2-497: the picture preflight's calibration set. No check without a case: each check names the real cut it was tuned on. The first four cases are the cuts the owner rejected on 2026-11-15 (proxies of the main checkout's harness/reports/reels cuts, made by make.mjs), with his words from harness/design/audits/2026-11-15_REEL_AUDIT.md section A and the inbox lines it quotes. The piece 1 draft (sat_to_street) is the fifth. A rejected case passes calibration when a failed check is one its words name. When the owner says yes or no to a new piece, it is added here as a case.",
+  "checks": {
+    "length": "rej_sample1",
+    "equal_shots": "rej_motion",
+    "same_subject": "rej_motion",
+    "dead_shots": "rej_sample1",
+    "repeated_frames": "rej_motion",
+    "subject_frame": "rej_motion",
+    "first_frame": "draft_sat_to_street",
+    "hook_line": "rej_test",
+    "stills": "rej_test",
+    "transitions": "rej_sample1"
+  },
+  "cases": [
+    {
+      "id": "rej_sample1",
+      "title": "Sample 1 (2026-11-15/reel.mp4): India Gate drone, CP bumper, Middle Circle satellite and game, India Gate rack, KALESH",
+      "verdict": "rejected",
+      "format": "short_vertical",
+      "facts": "rej_sample1/facts.json",
+      "video": "rej_sample1/proxy.mp4",
+      "words": [
+        {
+          "text": "a lot of transitions are happening",
+          "from": "inbox mmwhv10ev 2026-11-15 13:18; audit A: Sample 1, too many transitions",
+          "checks": [
+            "transitions"
+          ]
+        },
+        {
+          "text": "the satellite shot you showed it's too blurry",
+          "from": "inbox mmwhv10ev 2026-11-15 13:18; audit A: Sample 1, satellite blurry",
+          "checks": [
+            "stills"
+          ]
+        },
+        {
+          "text": "shorts are too zoomed in ... the India Gate is too crammed in, should be a wider frame",
+          "from": "inbox mmwhv10ev 2026-11-15 13:18; audit A: Sample 1, too zoomed in, India Gate crammed. No picture check says this yet: the old cut has no measured margins, and its India Gate is 33 to 52 percent high by the keys",
+          "checks": []
+        },
+        {
+          "text": "A small movie clip, 20 to 30 seconds",
+          "from": "audit A: What a Kalesh reel is",
+          "checks": [
+            "length"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rej_test",
+      "title": "The test reel (2026-11-15-test/reel.mp4): Kartavya Path hook, satellite, plan, Nov 13 and Nov 14 builds, a real photo, India Gate today, KALESH",
+      "verdict": "rejected",
+      "format": "short_vertical",
+      "facts": "rej_test/facts.json",
+      "video": "rej_test/proxy.mp4",
+      "words": [
+        {
+          "text": "this is one angle, this is another angle of India Gate, this is one angle this was before, after ... They look like just four slides left and right, and someone is just waiting",
+          "from": "inbox mmwhwkika 2026-11-15 14:01; audit A: The test reel, shots fine, edit a slideshow",
+          "checks": [
+            "stills",
+            "same_subject",
+            "equal_shots"
+          ]
+        },
+        {
+          "text": "the animation video u make is like a image with slideshow",
+          "from": "inbox mmwhw2h5p 2026-11-15 13:47; audit A: Stills with a slow zoom",
+          "checks": [
+            "stills"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rej_collage",
+      "title": "The collage version (2026-11-15-motion/motion_dark_v1_rejected.mp4): the five India Gate plates with the poster's painted cut-outs landing on the beat",
+      "verdict": "rejected",
+      "format": "short_vertical",
+      "facts": "rej_collage/facts.json",
+      "video": "rej_collage/proxy.mp4",
+      "words": [
+        {
+          "text": "if you're gonna put cutouts like this, then it's better to just not put them at all. Why do we need those cutouts here? When we are talking about India Gate",
+          "from": "inbox mmwhzbw45 2026-11-15 15:18; audit A: Character cutouts on the India Gate reel, irrelevant to the subject, and white outlines",
+          "checks": [
+            "stills"
+          ]
+        },
+        {
+          "text": "this is one angle, this is another angle of India Gate",
+          "from": "inbox mmwhwkika 2026-11-15 14:01, on the same five India Gate shots (audit R1, R8)",
+          "checks": [
+            "same_subject",
+            "equal_shots"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rej_motion",
+      "title": "The motion sample (2026-11-15-motion/motion.mp4): the five India Gate plates on equal 2.5 s beats, a location title, one subtitle, KALESH",
+      "verdict": "rejected",
+      "format": "short_vertical",
+      "facts": "rej_motion/facts.json",
+      "video": "rej_motion/proxy.mp4",
+      "words": [
+        {
+          "text": "Never \"four slides left and right, and someone is just waiting.\"",
+          "from": "audit A: Edit (inbox mmwhwkika 2026-11-15 14:01)",
+          "checks": [
+            "equal_shots"
+          ]
+        },
+        {
+          "text": "this is one angle, this is another angle of India Gate",
+          "from": "inbox mmwhwkika 2026-11-15 14:01, on the same five India Gate shots (audit R1, R8)",
+          "checks": [
+            "same_subject"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "draft_sat_to_street",
+      "title": "Piece 1 draft (sat_to_street, P2X-014): one fall from the satellite into Netaji Subhash Marg, the KALESH wordmark card; not yet seen by the owner",
+      "verdict": "draft",
+      "format": "short_vertical",
+      "facts": "draft_sat_to_street/facts.json",
+      "video": "draft_sat_to_street/proxy.mp4",
+      "words": []
+    }
+  ]
+}

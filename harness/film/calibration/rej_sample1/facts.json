@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../../cutroom/schemas/facts.schema.json",
+  "piece": "rej_sample1",
+  "fps": 60,
+  "frames": 615,
+  "shape": "1080x1920",
+  "bpm": 120,
+  "source": "harness/reports/reels/2026-11-15: storyboard.json (keys, cuts, text), render.json (615 frames), contact_sheet.jpg (shot times); subject heights from the keys (audit R5 method)",
+  "shots": [
+    {
+      "id": "ig_drone",
+      "at": 0,
+      "frames": 116,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          39.6,
+          32.9
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 35.7,
+      "subject_m": 145.7,
+      "movers": null,
+      "note": "traffic 30 in the storyboard, none counted. keys [476,227,466] to [452,262,468], fov 40 to 42"
+    },
+    {
+      "id": "cp_bumper",
+      "at": 116,
+      "frames": 94,
+      "cut": "whip",
+      "kind": "footage",
+      "subject": null,
+      "horizon_deg": 1.2,
+      "travel_m": 9,
+      "subject_m": 50.9,
+      "movers": 3,
+      "cut_frames": 7,
+      "note": "three autos on the contact sheet at 2.5 to 3.0 s. keys [-372,217.4,-1411.9] to [-381.5,217.4,-1414.1], fov 50 to 50"
+    },
+    {
+      "id": "mc_sat",
+      "at": 210,
+      "frames": 78,
+      "cut": "flash",
+      "cut_frames": 6,
+      "kind": "still",
+      "scale": 2.62,
+      "subject": null,
+      "note": "widths_middle_circle_before_after.png is 2300x790: cover on 1080x1920 is 2.43x, then zoom 1.08: 2.62x its native pixels (the blurry satellite)."
+    },
+    {
+      "id": "mc_game",
+      "at": 288,
+      "frames": 102,
+      "cut": "wipe",
+      "kind": "footage",
+      "subject": null,
+      "horizon_deg": null,
+      "travel_m": 20,
+      "subject_m": 175,
+      "movers": null,
+      "cut_frames": 23,
+      "note": "keys [-190,392,-1923.5] to [-190,372,-1923.5], fov 62 to 62, top view: no height"
+    },
+    {
+      "id": "ig_rack",
+      "at": 390,
+      "frames": 125,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          51,
+          51.7
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 2.2,
+      "subject_m": 153.7,
+      "movers": null,
+      "note": "a rack focus: the camera slides 2.2 m. keys [468,226.5,466.2] to [470.2,226.7,466.2], fov 30 to 30"
+    },
+    {
+      "id": "title",
+      "at": 515,
+      "frames": 100,
+      "cut": "cut",
+      "kind": "card",
+      "subject": null,
+      "note": "black, then the KALESH title card to the end."
+    }
+  ],
+  "text": [
+    {
+      "text": "Real Delhi. Rebuilt.",
+      "at": 30,
+      "out": 116,
+      "role": "line"
+    },
+    {
+      "text": "Every road measured from satellite",
+      "at": 240,
+      "out": 300,
+      "role": "label"
+    },
+    {
+      "text": "Same corner, in game",
+      "at": 300,
+      "out": 390,
+      "role": "label"
+    },
+    {
+      "text": "India Gate",
+      "at": 420,
+      "out": 515,
+      "role": "title"
+    }
+  ]
+}

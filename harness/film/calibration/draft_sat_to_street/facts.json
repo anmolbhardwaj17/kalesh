@@ -1,0 +1,81 @@
+{
+  "piece": "sat_to_street",
+  "fps": 30,
+  "frames": 435,
+  "shape": "1080x1920",
+  "bpm": 81,
+  "source": "cutroom check: the piece's edit list, plan, brief, scout log and track",
+  "shots": [
+    {
+      "id": "sat",
+      "at": 0,
+      "frames": 44,
+      "cut": "cut",
+      "kind": "still",
+      "subject": null,
+      "scale": 1,
+      "note": "clip 1, source sat 0 to 44"
+    },
+    {
+      "id": "fall",
+      "at": 44,
+      "frames": 355,
+      "cut": "seam",
+      "kind": "footage",
+      "subject": null,
+      "travel_m": 710.4,
+      "subject_m": 691.6,
+      "movers": null,
+      "note": "clip 2, source fall 12 to 367"
+    },
+    {
+      "id": "clip3",
+      "at": 399,
+      "frames": 36,
+      "cut": "cut",
+      "kind": "card",
+      "subject": null,
+      "note": "clip 3, source ../../style/cards/kalesh_wordmark.png 0 to 36, under a card"
+    }
+  ],
+  "text": [
+    {
+      "text": "Down into Purani Dilli.",
+      "at": 12,
+      "out": 96,
+      "role": "line"
+    }
+  ],
+  "scout": [
+    {
+      "shot": "pd01_top",
+      "label": "k0",
+      "shape": "vertical",
+      "subject": null,
+      "height_pct": null,
+      "margin_pct": null,
+      "horizon_deg": null,
+      "movers": 0
+    },
+    {
+      "shot": "pd01_market_fp_n",
+      "label": "k0",
+      "shape": "vertical",
+      "subject": null,
+      "height_pct": null,
+      "margin_pct": null,
+      "horizon_deg": 0,
+      "movers": 20
+    },
+    {
+      "shot": "pd01_stand",
+      "label": "k0",
+      "shape": "vertical",
+      "subject": null,
+      "height_pct": null,
+      "margin_pct": null,
+      "horizon_deg": 0,
+      "movers": 3
+    }
+  ]
+}

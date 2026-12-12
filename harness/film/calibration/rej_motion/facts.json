@@ -1,0 +1,130 @@
+{
+  "$schema": "../../../../cutroom/schemas/facts.schema.json",
+  "piece": "rej_motion",
+  "fps": 60,
+  "frames": 900,
+  "shape": "1080x1920",
+  "bpm": 96,
+  "source": "harness/reports/reels/2026-11-15-motion: storyboard.json (keys), edit.json (beats, rates, layers), motion_sheet.jpg; subject heights from the keys (audit R5 method)",
+  "shots": [
+    {
+      "id": "p_hook",
+      "at": 0,
+      "frames": 150,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          13.5,
+          22.8
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 77.6,
+      "subject_m": 202.8,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [420,217,451] to [512,231,455], fov 75 to 72"
+    },
+    {
+      "id": "p_gate",
+      "at": 150,
+      "frames": 150,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          19.9,
+          21.7
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 15,
+      "subject_m": 182.6,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [440,213.6,463] to [458,214,463], fov 60 to 60"
+    },
+    {
+      "id": "p_aerial",
+      "at": 300,
+      "frames": 150,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          18,
+          32.2
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 75.1,
+      "subject_m": 166.2,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [470,300,463] to [545,250,463], fov 70 to 70"
+    },
+    {
+      "id": "p_arch",
+      "at": 450,
+      "frames": 150,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "height_pct": [
+          55,
+          58.8
+        ],
+        "margin_pct": null
+      },
+      "horizon_deg": 0,
+      "travel_m": 8.2,
+      "subject_m": 54.5,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [571,212.2,472] to [575,212.2,464], fov 70 to 70, rate 0.95"
+    },
+    {
+      "id": "p_top",
+      "at": 600,
+      "frames": 169,
+      "cut": "cut",
+      "kind": "footage",
+      "subject": {
+        "id": "india_gate",
+        "margin_pct": null
+      },
+      "horizon_deg": null,
+      "travel_m": 131,
+      "subject_m": 128.1,
+      "movers": 0,
+      "note": "audit R9: no vehicle, person, bird or flag moves in any frame of the sample. keys [626.2,360,463.5] to [626.2,600,463.5], fov 70 to 70, rate 0.62, top view: no height"
+    },
+    {
+      "id": "title",
+      "at": 769,
+      "frames": 131,
+      "cut": "cut",
+      "kind": "card",
+      "subject": null,
+      "note": "KALESH over the dimmed top shot from b20.5 to the end."
+    }
+  ],
+  "text": [
+    {
+      "text": "INDIA GATE / Kartavya Path, New Delhi",
+      "at": 15,
+      "out": 171,
+      "role": "title"
+    },
+    {
+      "text": "I rebuilt India Gate for my game",
+      "at": 319,
+      "out": 450,
+      "role": "line"
+    }
+  ]
+}

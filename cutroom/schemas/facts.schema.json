@@ -1,0 +1,105 @@
+{
+  "$id": "cutroom/facts",
+  "title": "Picture facts of a cut",
+  "description": "What the picture preflight reads besides the frames: the shots in timeline order with the cut into each, the stills and their size against native, the text events, and per shot the scout's numbers (subject height and margins, horizon tilt, camera travel against the subject distance, movers in view). Made by cutroom check from a piece's edit list, plan and scout, or written by hand for a calibration case from the cut's own files. Every number says where it came from in source or a shot's note.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["piece", "fps", "frames", "shots"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "piece": { "type": "string", "minLength": 1 },
+    "fps": { "type": "number", "exclusiveMinimum": 0 },
+    "frames": { "type": "integer", "minimum": 1, "description": "The cut's length in frames." },
+    "shape": { "type": "string", "pattern": "^[1-9][0-9]{1,4}x[1-9][0-9]{1,4}$" },
+    "bpm": { "anyOf": [{ "type": "null" }, { "type": "number", "exclusiveMinimum": 0 }], "description": "The track tempo the cut is cut to; a beat is 60 / bpm seconds." },
+    "source": { "type": "string", "description": "Where the facts came from." },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "at", "frames", "cut", "kind"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "at": { "type": "integer", "minimum": 0, "description": "First timeline frame." },
+          "frames": { "type": "integer", "minimum": 1 },
+          "cut": { "enum": ["cut", "smash", "match", "jump", "seam", "dissolve", "dip_black", "dip_white", "flash", "whip", "wipe", "tear"], "description": "How the shot comes in. A seam joins two parts of one take." },
+          "cut_frames": { "type": "integer", "minimum": 0 },
+          "kind": { "enum": ["footage", "still", "card"], "description": "A card (title or end card) is a declared hold and is no shot of the rhythm." },
+          "hold": { "type": "boolean", "description": "A declared hold: repeated frames inside it are allowed." },
+          "scale": { "anyOf": [{ "type": "null" }, { "type": "number", "exclusiveMinimum": 0 }], "description": "A still: its largest display scale against its native pixels (1 = native)." },
+          "subject": {
+            "anyOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "height_pct": { "type": "array", "minItems": 1, "maxItems": 2, "items": { "type": "number", "minimum": 0 }, "description": "The subject's height as a share of the frame height, at the shot's first and last key." },
+                  "margin_pct": { "anyOf": [{ "type": "null" }, { "type": "number" }], "description": "The smallest distance from the subject's box to a frame edge, as a share of the frame." }
+                }
+              }
+            ]
+          },
+          "horizon_deg": { "anyOf": [{ "type": "null" }, { "type": "number" }] },
+          "travel_m": { "anyOf": [{ "type": "null" }, { "type": "number", "minimum": 0 }], "description": "Camera path length over the shot." },
+          "subject_m": { "anyOf": [{ "type": "null" }, { "type": "number", "exclusiveMinimum": 0 }], "description": "Distance from the camera to its subject (or aim point) at the first key." },
+          "movers": { "anyOf": [{ "type": "null" }, { "type": "integer", "minimum": 0 }], "description": "Moving agents in view (null: not measured)." },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "stills": {
+      "type": "array",
+      "description": "Still images laid over the picture (cutouts, stickers, art): each is a still on screen.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "at", "frames"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "at": { "type": "integer", "minimum": 0 },
+          "frames": { "type": "integer", "minimum": 1 },
+          "scale": { "anyOf": [{ "type": "null" }, { "type": "number", "exclusiveMinimum": 0 }] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "scout": {
+      "type": "array",
+      "description": "Scout stills of the cut's camera keys not tied to one shot: subject numbers and horizon.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["shot"],
+        "properties": {
+          "shot": { "type": "string" },
+          "label": { "type": "string" },
+          "shape": { "type": "string" },
+          "subject": { "anyOf": [{ "type": "null" }, { "type": "string" }] },
+          "height_pct": { "anyOf": [{ "type": "null" }, { "type": "number" }] },
+          "margin_pct": { "anyOf": [{ "type": "null" }, { "type": "number" }] },
+          "horizon_deg": { "anyOf": [{ "type": "null" }, { "type": "number" }] },
+          "movers": { "anyOf": [{ "type": "null" }, { "type": "integer" }] }
+        }
+      }
+    },
+    "text": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "at", "out", "role"],
+        "properties": {
+          "text": { "type": "string" },
+          "at": { "type": "integer", "minimum": 0, "description": "First frame the text is whole on screen." },
+          "out": { "type": "integer", "minimum": 1 },
+          "role": { "enum": ["line", "title", "label", "card"], "description": "line: the piece's hook line. title: a location or name title. label: a caption on a picture. card: text of a card." }
+        }
+      }
+    }
+  }
+}

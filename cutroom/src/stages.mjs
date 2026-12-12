@@ -31,7 +31,7 @@ export const STAGE_DEFS = {
   edit: { who: 'editor', file: 'edit.json', kind: 'edit', inputs: ['treatment', 'plan', 'animatic', 'plates'], job: 'Write edit.json, the cut on the final plates, from the animatic. Picture only.' },
   sound: { who: 'sound', file: 'sound.json', kind: 'sound', inputs: ['treatment', 'edit'], job: 'Write sound.json, the cue sheet: the music edit, the bed, hits on cuts, whooshes, the riser into the drop, the one silence.' },
   finish: { who: 'finisher', file: 'delivery.json', kind: 'delivery', inputs: ['treatment', 'scout', 'edit', 'sound'], job: 'Write delivery.json: one look, the titles, the end card, the masters per platform, the cover and the caption.' },
-  preflight: { who: PRODUCER, file: 'preflight.json', kind: 'preflight', inputs: ['treatment', 'finish'], run: (c) => ['preflight', '--piece', c.id] },
+  preflight: { who: PRODUCER, file: 'preflight.json', kind: 'preflight', inputs: ['treatment', 'finish'], run: (c) => ['check', c.id, '--write'] },
   critic: { who: 'critic', file: 'critic.json', kind: 'critic', inputs: ['treatment', 'finish', 'preflight'], job: 'Write critic.json: judge only the output; a time or frame on every fault, then pass or fail.' },
   fix: { who: 'showrunner', file: 'fix.json', kind: 'fix', inputs: ['treatment', 'preflight', 'critic'], job: 'Write fix.json from the critic\'s notes: each line names the stage to redo and what to change. The fix round runs once; a second critic fail shelves the piece.' },
 };
@@ -88,7 +88,7 @@ const SMALL = {
           type: 'object',
           additionalProperties: false,
           required: ['id', 'pass'],
-          properties: { id: { type: 'string', minLength: 1 }, pass: { type: 'boolean' }, stage: { type: 'string' }, value: {}, limit: {}, note: { type: 'string' } },
+          properties: { id: { type: 'string', minLength: 1 }, pass: { type: 'boolean' }, stage: { type: 'string' }, value: {}, limit: {}, note: { type: 'string' }, case: { type: 'string', minLength: 1 } },
         },
       },
     },

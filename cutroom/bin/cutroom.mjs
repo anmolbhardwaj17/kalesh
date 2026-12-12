@@ -84,6 +84,17 @@
 //                                              Writes the PNG and <png>.key.json; prints the box and the fringe (edge
 //                                              pixels still the old background's colour), refused at or over
 //                                              --max-fringe percent (default 0.5)
+//   cutroom check <piece> [--video <file>] [--write] [--save-facts <file>] [--config <file>]
+//                                              the picture preflight: the piece's facts from its edit list, plan, brief,
+//                                              scout log and track tempo, the frames of its first master (or --video),
+//                                              then each check with its number, its limit (the format row and the
+//                                              house rules data, never code) and the case it was tuned on. Refused when
+//                                              the config's calibration set names no case for a check. --write writes
+//                                              the piece's preflight.json; --save-facts writes the facts it read.
+//                                              Prints the run time and the machine load
+//   cutroom check --cases [--config <file>]    the calibration set: every case checked, each rejected cut's failed
+//                                              checks beside its owner words; fails unless every rejected cut fails
+//                                              for a reason its owner gave and every approved cut passes
 //   cutroom demo                               make the demo project's media (clips, stills and sounds) from test sources
 //   cutroom --help                             this text
 // --config defaults to ./cutroom.config.json. Exit 0 when all is ok, 1 when a check fails, 2 on a wrong flag or command.
@@ -106,6 +117,11 @@ import { mix } from '../src/mix.mjs';
 import { finish } from '../src/finish.mjs';
 import { renderTitles, OverlayRefusal, fmtBox } from '../src/overlay.mjs';
 import { keyFile, KeyRefusal, MAX_FRINGE_PCT } from '../src/key.mjs';
+import { loadRules } from '../src/checks/picture.mjs';
+import { readCalibration, checkCut, calibrate, reportLines, calibrationLines } from '../src/checks/index.mjs';
+import { factsFromPiece } from '../src/checks/facts.mjs';
+import { stylePack } from '../src/stylepack.mjs';
+import os from 'node:os';
 
 const USAGE = fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1)
   .filter((l, i, all) => all.slice(0, i + 1).every((x) => x.startsWith('//')))
@@ -130,9 +146,10 @@ const COMMANDS = {
   finish: { flags: ['config', 'draft', 'grade', 'edit'], positional: 1 },
   overlay: { flags: ['config', 'edit', 'platform'], positional: 1 },
   key: { flags: ['out', 'max-fringe'], positional: 1, required: ['out'] },
+  check: { flags: ['config', 'video', 'write', 'cases', 'save-facts'], positional: -1 },
 };
 /** Flags that take no value. */
-const SWITCHES = new Set(['draft']);
+const SWITCHES = new Set(['draft', 'write', 'cases']);
 const ALL_FLAGS = new Set(Object.values(COMMANDS).flatMap((c) => c.flags));
 
 /** Splits argv into { cmd, flags, rest }; returns { error } on an unknown flag or a flag with no value. */
@@ -702,6 +719,81 @@ function keyCmd([input], flags) {
   return 0;
 }
 
+const loadText = () => `load ${os.loadavg().map((v) => v.toFixed(2)).join(' ')} on ${os.cpus().length} cores`;
+const readJson = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
+
+/** Config, format rows, rules and the calibration set for check; prints the refusal and returns null when any fails. */
+function checkSetup(flags) {
+  const cfg = readConfig(path.resolve(flags.config || CONFIG_NAME));
+  if (cfg.errors.length) { for (const e of cfg.errors) console.error(`cutroom: ${e}`); return null; }
+  if (!cfg.paths.calibration) { console.error('cutroom check: the config names no calibration set (calibration): no check without a case'); return null; }
+  const cal = readCalibration(cfg.paths.calibration);
+  if (cal.errors.length) { for (const e of cal.errors) console.error(`cutroom check: ${e}`); return null; }
+  const dirs = cfg.paths.formats ? [BUILTIN_FORMATS, cfg.paths.formats] : [BUILTIN_FORMATS];
+  return { cfg, cal, rows: loadFormats(dirs).rows, rules: loadRules(cfg.paths.checks ? [cfg.paths.checks] : []) };
+}
+
+async function checkCmd(rest, flags) {
+  if (flags.cases ? rest.length !== 0 : rest.length !== 1) { console.error(`cutroom check: give one piece, or --cases alone\n\n${USAGE}`); return 2; }
+  const p = checkSetup(flags);
+  if (!p) return 1;
+  const t0 = Date.now();
+  if (flags.cases) {
+    let rows;
+    try { rows = await calibrate({ cal: p.cal, rows: p.rows, rules: p.rules }); } catch (e) { console.error(`cutroom check: ${e.message}`); return 1; }
+    console.log(`cutroom check --cases: ${rows.length} case${rows.length === 1 ? '' : 's'} in ${short(p.cal.file)}`);
+    for (const l of calibrationLines(rows)) console.log(l);
+    console.log(`time ${((Date.now() - t0) / 1000).toFixed(1)} s, ${loadText()}`);
+    return rows.every((r) => r.ok) ? 0 : 1;
+  }
+  const [id] = rest;
+  const dir = path.join(p.cfg.paths.pieces, id);
+  const edit = readJson(path.join(dir, 'edit.json'));
+  if (!edit) { console.error(`cutroom check: no edit list at ${path.join(dir, 'edit.json')} (the picture is checked on the cut)`); return 1; }
+  const rec = readJson(path.join(dir, 'piece.json')) || {};
+  const brief = readJson(path.join(dir, 'brief.json'));
+  const row = p.rows.get(rec.format || brief?.format);
+  if (!row) { console.error(`cutroom check: piece ${id} names no format row (${rec.format || brief?.format || 'none'})`); return 1; }
+  const scoutRec = readJson(path.join(dir, 'scout.json'));
+  const scoutLog = scoutRec?.log ? readJson(path.resolve(dir, scoutRec.log)) : null;
+  let bpm = null;
+  if (brief?.track?.id && p.cfg.paths.music) {
+    // the track's sidecar by mood folder (no loudness scan: only the tempo is read)
+    const moods = fs.existsSync(p.cfg.paths.music) ? fs.readdirSync(p.cfg.paths.music) : [];
+    const side = moods.map((m) => path.join(p.cfg.paths.music, m, `${brief.track.id}.json`)).find((f) => fs.existsSync(f));
+    bpm = side ? readJson(side).bpm ?? null : null;
+  }
+  const pack = stylePack(p.cfg.paths.style);
+  const roots = [dir, p.cfg.dir, path.dirname(p.cfg.dir), path.dirname(path.dirname(p.cfg.dir))];
+  const findFile = (f) => (path.isAbsolute(f) ? f : roots.map((r) => path.resolve(r, f)).find((x) => fs.existsSync(x)) || null);
+  const facts = factsFromPiece({ id, edit, plan: readJson(path.join(dir, 'plan.json')), brief, scoutLog, bpm, textStyles: readJson(pack.text), findFile });
+  let video = flags.video ? path.resolve(flags.video) : null;
+  if (!video) {
+    const del = readJson(path.join(dir, 'delivery.json'));
+    const m = (del?.masters || []).find((x) => x.shape === edit.shape) || del?.masters?.[0];
+    if (m?.file) video = path.resolve(dir, m.file);
+  }
+  if (video && !fs.existsSync(video)) { console.error(`cutroom check: no video at ${video}`); return 1; }
+  let r;
+  try { r = await checkCut({ facts, video, row, rules: p.rules, cal: p.cal }); } catch (e) { console.error(`cutroom check: ${e.message}`); return 1; }
+  console.log(`cutroom check: ${id}, format ${row.id}, ${facts.shots.length} shots, ${(facts.frames / facts.fps).toFixed(2)} s at ${facts.fps} fps${bpm ? `, ${bpm} bpm` : ''}`);
+  console.log(`  video: ${video ? short(video) : 'none (no master in delivery.json)'}`);
+  for (const l of reportLines(r)) console.log(l);
+  if (flags['save-facts']) {
+    const out = path.resolve(flags['save-facts']);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, `${JSON.stringify(facts, null, 2)}\n`);
+    console.log(`  facts: ${short(out)}`);
+  }
+  if (flags.write) {
+    const out = path.join(dir, 'preflight.json');
+    fs.writeFileSync(out, `${JSON.stringify({ kind: 'preflight', piece: id, made: new Date().toISOString(), verdict: r.verdict, checks: r.checks.map(({ id: cid, pass, stage, value, limit, note, case: c }) => ({ id: cid, pass, stage, ...(value !== undefined ? { value } : {}), ...(limit !== undefined ? { limit } : {}), note, case: c })) }, null, 2)}\n`);
+    console.log(`  preflight: ${short(out)}`);
+  }
+  console.log(`time ${((Date.now() - t0) / 1000).toFixed(1)} s for a ${(facts.frames / facts.fps).toFixed(1)} s cut, ${loadText()}`);
+  return r.verdict === 'pass' ? 0 : 1;
+}
+
 export async function main(argv) {
   const a = parseArgv(argv);
   if (a.error) { console.error(`cutroom: ${a.error}\n\n${USAGE}`); return 2; }
@@ -724,6 +816,7 @@ export async function main(argv) {
   if (a.cmd === 'finish') return finishCmd(a.rest, a.flags);
   if (a.cmd === 'overlay') return overlayCmd(a.rest, a.flags);
   if (a.cmd === 'key') return keyCmd(a.rest, a.flags);
+  if (a.cmd === 'check') return checkCmd(a.rest, a.flags);
   return 2;
 }
 
