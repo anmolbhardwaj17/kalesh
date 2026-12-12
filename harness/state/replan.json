@@ -2679,6 +2679,13 @@
         "by": "orchestrator",
         "note": "FILM LANE mode on; 37 film tickets moved P2X to P2; dedicated builder in .worktrees/reel"
       }
+    },
+    {
+      "id": "RP-203",
+      "msg": "mmxkb2bav",
+      "text": "Switch the game engine from Godot 4.7 to Unreal Engine (Anmol 2026-12-12: better atmosphere and feel, many ready-made assets, players on Windows, Blender bakes for the rest). Stop the Godot lanes. Write a full rebuild plan for Unreal: reuse the map data and bake, design docs, Blender assets and the film engine where it fits; rebuild the game code, the hook contract, the harness, tests and verification for Unreal; first tasks check Unreal runs and can be driven and tested unattended on this Mac.",
+      "at": "2026-12-12T11:03:28.823Z",
+      "status": "open"
     }
   ]
 }
