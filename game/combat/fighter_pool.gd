@@ -1,7 +1,8 @@
 ## The enemy fighters in the city (P2-1163, GAME.md "Combat and on foot"): one fighter brain (combat/fighter_brain.gd)
 ## and a small pool of bodies (combat/fighter_actor.gd) on the scene's combat host (combat_host.gd). Kinds:
 ##   thug      fists, 100 health, staggers, can be taken down (brain kind melee_thug)
-##   officer   the lathi (brain kind foot_cop: hostile at wanted 1 and up or once hit; the foot police task drives it)
+##   officer   the lathi (brain kind foot_cop: hostile at wanted 1 and up or once hit; police/foot_police.gd sends them
+##             and steers them on the footpaths through `guide`, P2-1168)
 ##   suspect   flees its target on foot and fights when cornered (brain kind suspect)
 ## The host calls think() each step after the core's tick: every body the host knows is placed into the brain (the
 ## player too: an unplaced brain idles), the brain thinks (it presses, the host strikes at each move's contact tick),
@@ -49,6 +50,9 @@ var ticks := 0
 var think_us := 0
 var _us_sum := 0
 var watching := false
+## P2-1168: an Object with guide(id, body, steer, face, state) -> [steer, face] or null, asked for each officer's steer
+## after the brain's (the foot police, police/foot_police.gd, walk the footpaths and search).
+var guide: Object = null
 var watch := {}
 var _n := 0
 
@@ -154,6 +158,11 @@ func think(_dt: float) -> void:
 			face = steer
 		elif routes.has(id):
 			routes[id]["done"] = true
+		if guide != null and is_instance_valid(guide) and str(a.kind) == "officer":
+			var g: Variant = guide.guide(id, a.body, steer, face, str(m.state))
+			if g is Array:
+				steer = g[0]
+				face = g[1]
 		a.drive(steer, face, str(m.state))
 	if watching:
 		_watch()

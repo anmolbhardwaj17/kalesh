@@ -415,6 +415,15 @@ func _release(m: Mind) -> void:
 		_emit("brain:arrest", {"id": m.id, "target": m.target, "hold": false})
 
 
+## Ends every open arrest (P2-1168, R-248: the wanted core's busted closes it): brain:arrest {hold false, ended true}.
+func end_arrests() -> void:
+	for id: String in minds:
+		var m := minds[id] as Mind
+		if m.arresting:
+			m.arresting = false
+			_emit("brain:arrest", {"id": m.id, "target": m.target, "hold": false, "ended": true})
+
+
 ## Who attacks target now (the token holders).
 func attackers(target: String) -> Array:
 	return (tokens.get(target, []) as Array).duplicate()
