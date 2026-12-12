@@ -10,6 +10,9 @@
 ## The card follows the calm rule with the vitals: the group "weapon" of the motion module (Hud.motion) fades out after
 ## its calmS (8 s) with no fire, switch or reload, and a fire or a switch wakes it at once (the 120 ms wake fade, never
 ## queued). The numbers ease over EASE_S (rule 8). Under the wanted group, over the money (hud_wanted.gd top_right()).
+## P2-1165, quiet ground: {lowered: true} (the player stands in a no-combat zone) draws the side view lowered: tipped
+## LOWER_DEG nose down about its centre, LOWER_DOWN px lower and at LOWER_A alpha, the numbers dimmed the same; a
+## change of lowered alone is the change "lower" or "raise" and wakes the card.
 ## Pure parts (parse, the change kind, the ease, the card layout, the weapons table) are tested in
 ## game/tests/test_hud_weapon.gd.
 extends Control
@@ -28,6 +31,10 @@ const DEFAULT_WEAPONS := {
 const ICON := Vector2(92, 40)
 const NUM_GAP := 26.0
 const ROW_GAP := 12.0
+## The lowered weapon (P2-1165): degrees nose down (clockwise on screen), px down at 1080p, alpha.
+const LOWER_DEG := 28.0
+const LOWER_DOWN := 6.0
+const LOWER_A := 0.55
 ## The numbers' ease (s, rule 8: a readout eases like the speed).
 const EASE_S := 0.12
 ## The side view's soft shadow: px down at 1080p and its alpha.
@@ -43,6 +50,8 @@ var config_errors: Array[String] = []
 var id := ""
 var clip := 0
 var reserve := 0
+## The weapon is lowered (the player stands in a no-combat zone, P2-1165).
+var lowered := false
 ## The weapon drawn: it stays while the card fades out after a switch to unarmed.
 var shown_id := ""
 ## The numbers' ease: from, to and the time into it.
@@ -160,7 +169,11 @@ static func parse(d: Dictionary, table: Dictionary) -> Dictionary:
 		elif d.has(key):
 			errors.append("%s %s is not a number" % [key, v])
 		nums[key] = n if ammo else 0
-	return {"id": wid, "clip": nums.clip, "reserve": nums.reserve, "ammo": ammo, "errors": errors}
+	var low: Variant = d.get("lowered", false)
+	if not (low is bool):
+		errors.append("lowered %s is not true or false" % [low])
+	return {"id": wid, "clip": nums.clip, "reserve": nums.reserve, "ammo": ammo, "lowered": low is bool and low and wid != "",
+		"errors": errors}
 
 
 ## What a new state is next to the old one: "switch" (another weapon, or armed from unarmed), "fire" (the same weapon,
@@ -210,7 +223,14 @@ static func layout(kk: float, ammo: bool, clip_w: float, reserve_w: float, num_h
 func set_state(d: Dictionary) -> Dictionary:
 	var p := parse(d, weapons)
 	var ch := change(id, clip, reserve, str(p.id), int(p.clip), int(p.reserve))
-	if ch != "":
+	if ch == "" and bool(p.lowered) != lowered:
+		ch = "lower" if bool(p.lowered) else "raise"
+	lowered = bool(p.lowered)
+	if ch == "lower" or ch == "raise":
+		last = ch
+		wake_frame = Engine.get_process_frames()
+		wake_frames = -1
+	elif ch != "":
 		var shown_c := shown_clip()
 		var shown_r := shown_reserve()
 		id = str(p.id)
@@ -278,16 +298,26 @@ func draw_frame(kk: float, delta: float) -> void:
 	_icon.texture = tex
 	_shadow.texture = tex
 	var ir: Rect2 = lay.icon
-	_icon.position = ir.position
+	var low := lowered and id != ""
+	var drop := Vector2(0.0, LOWER_DOWN * kk if low else 0.0)
+	var a := LOWER_A if low else 1.0
+	_icon.position = ir.position + drop
 	_icon.size = ir.size
-	_shadow.position = ir.position + Vector2(0.0, SHADOW_DOWN * kk)
+	_icon.modulate = Color(1, 1, 1, a)
+	_shadow.position = ir.position + drop + Vector2(0.0, SHADOW_DOWN * kk)
 	_shadow.size = ir.size
-	_shadow.modulate = Color(0, 0, 0, SHADOW_A)
+	_shadow.modulate = Color(0, 0, 0, SHADOW_A * a)
 	var g := float(Style.ICON_RIM[0]) * kk
 	_rim.texture = tex
-	_rim.position = ir.position - Vector2(g, g) + Vector2(0.0, float(Style.ICON_RIM[2]) * kk)
+	_rim.position = ir.position + drop - Vector2(g, g) + Vector2(0.0, float(Style.ICON_RIM[2]) * kk)
 	_rim.size = ir.size + Vector2(g, g) * 2.0
-	_rim.modulate = Style.ICON_RIM[1]
+	var rc: Color = Style.ICON_RIM[1]
+	_rim.modulate = Color(rc.r, rc.g, rc.b, rc.a * a)
+	for r: TextureRect in [_icon, _shadow, _rim]:
+		r.pivot_offset = r.size * 0.5
+		r.rotation = deg_to_rad(LOWER_DEG) if low else 0.0
+	_clip.modulate.a = a
+	_reserve.modulate.a = a
 	var goal := (lay.size as Vector2).y / maxf(kk, 1e-6)
 	# a taller card takes its room at once (nothing under it ever overlaps it); a shorter one gives it back eased
 	stack_h = goal if goal >= stack_h else lerpf(stack_h, goal, 1.0 - exp(-maxf(0.0, delta) / HEIGHT_S))
@@ -358,7 +388,8 @@ func info(group: Dictionary) -> Dictionary:
 	return {"visible": drawn and modulate.a > 0.01, "drawn": drawn, "alpha": snappedf(modulate.a if drawn else 0.0, 0.001),
 		"id": id, "shownId": shown_id, "clip": clip, "reserve": reserve, "numbers": drawn and _clip.visible,
 		"clipText": _clip.text if drawn and _clip.visible else "", "reserveText": _reserve.text if drawn and _reserve.visible else "",
-		"icon": icon_id if drawn else "", "iconLoaded": _icon.texture != null, "last": last, "wakeFrames": wake_frames,
+		"icon": icon_id if drawn else "", "iconLoaded": _icon.texture != null, "lowered": lowered, "iconDeg": snappedf(rad_to_deg(_icon.rotation), 0.1),
+		"iconAlpha": snappedf(_icon.modulate.a, 0.01), "last": last, "wakeFrames": wake_frames,
 		"easing": ease_t < EASE_S, "calmS": group.get("calmS", 0.0), "phase": group.get("phase", ""), "rects": ra,
 		"rect": _arr(drawn_rect()), "numeralPx": Style.px("numerals", k), "clipColour": Style.TEXT.to_html(false),
 		"reserveColour": Style.TEXT_DIM.to_html(false), "weapons": weapons.keys(), "panels": 0}

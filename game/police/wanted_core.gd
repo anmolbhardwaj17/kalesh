@@ -3,7 +3,8 @@
 ## the city; melee P3-029 and pistol P3-030 send crimes) steps it once per sim tick with what the world sees.
 ##
 ## Crimes arrive as events, the format the combat core sends (game/combat/combat_protect.gd): report_crime({kind,
-## place {block, x, z}, seen_by_police, witnesses (ids), near_police (shots only), by, victim}). Kinds and what they do
+## place {block, x, z}, seen_by_police, witnesses (ids), near_police (shots only), heard, by, victim}). P2-1166: heard
+## (a shot in public) raises at once like a seen crime but leaves the state SEARCHING unless a unit sees the player. Kinds and what they do
 ## are wanted.json `crimes`: assault +1, civilian_hurt +1, civilian_killed at least 2, shot_public +1 (+2 with
 ## near_police, read as shot_near_police), police_hurt at least 3, red_light and wrong_side +1 only when a police unit
 ## saw it. The level stops at maxLevel (3 in the slice; rows 4 and 5 wait for RELEASE).
@@ -118,6 +119,17 @@ func response() -> Dictionary:
 	return (_row(_level).get("response", {}) as Dictionary).duplicate() if _level > 0 else {}
 
 
+## The seconds the busted count holds now (P2-1168: the foot police's report).
+func hold() -> float:
+	return _hold
+
+
+## A place {block, x, z} (or plain x, z) as world metres Vector2(x, z) (P2-1168: the posts of the foot police).
+func world_of(p: Dictionary) -> Vector2:
+	var f := _flat(p)
+	return Vector2(float(f[0]), float(f[1]))
+
+
 ## The pending end: {kind busted or wasted, place, wake {id, name, kind, block, x, z, distance}}; empty while none.
 func outcome() -> Dictionary:
 	return _outcome.duplicate(true)
@@ -140,6 +152,8 @@ func report_crime(ev: Dictionary) -> int:
 		return _raise(kind, row, place, "police")
 	if bool(row.get("policeOnly", false)):
 		return 0
+	if bool(ev.get("heard", false)):
+		return _raise(kind, row, place, "heard")
 	var ids: Array = []
 	for w: Variant in ev.get("witnesses", []):
 		ids.append(String(w))

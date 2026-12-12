@@ -32,6 +32,8 @@
 ##   caller's corner(id) (a path that ends). The caller may steer the flight along footpaths (combat/fighter_pool.gd).
 ## - Civilian: never attacks (the attack state is refused for the role). A hit on it, a hit within panicM or a shot
 ##   within hearM makes it flee or cower for a rolled time, then it calms down.
+## - Quiet ground (P2-1165): while it or its target stands in a no-combat zone (quiet()) a fighter asks no token and an
+##   attack under way ends: it only follows (a cop does not arrest there either).
 ## Same seed, same places, same result: every roll comes from `rng`, seeded at _init, in fighter order.
 ## The reactions to the core's events are in game/combat/fighter_events.gd (split for size, R-246). In play the combat
 ## host strikes at each move's contact tick (strikes false); the tests leave the brain to strike itself.
@@ -242,13 +244,15 @@ func _fighter(m: Mind, f: Core.Fighter) -> void:
 			if core.tick_now >= m.until:
 				_to(m, "approach")
 		"attack":
-			if m.ranged:
+			if quiet(m.id, m.target):
+				_end_attack(m)
+			elif m.ranged:
 				_shoot(m, f, d)
 			else:
 				_swing(m, f, t, d)
 		_:
 			_keep(m, d)
-			if core.tick_now >= m.rest_until and _may_attack(m, d):
+			if core.tick_now >= m.rest_until and _may_attack(m, d) and not quiet(m.id, m.target):
 				_asks.append(m)
 
 
@@ -344,6 +348,15 @@ func _may_attack(m: Mind, d: float) -> bool:
 
 # ---- tokens ------------------------------------------------------------------------------------------------------
 
+## Quiet ground (P2-1165): id or its target stands in a no-combat zone (the core's places, combat_protect.gd).
+func quiet(id: String, target: String) -> bool:
+	for who: String in [id, target]:
+		var f := core.fighter(who)
+		if f != null and core.protect.zone_at(f.place) != "":
+			return true
+	return false
+
+
 ## Grants the free tokens of each target to the askers that waited longest (then fighter order).
 func _grant() -> void:
 	if _asks.is_empty():
@@ -400,6 +413,15 @@ func _release(m: Mind) -> void:
 	if m.arresting:
 		m.arresting = false
 		_emit("brain:arrest", {"id": m.id, "target": m.target, "hold": false})
+
+
+## Ends every open arrest (P2-1168, R-248: the wanted core's busted closes it): brain:arrest {hold false, ended true}.
+func end_arrests() -> void:
+	for id: String in minds:
+		var m := minds[id] as Mind
+		if m.arresting:
+			m.arresting = false
+			_emit("brain:arrest", {"id": m.id, "target": m.target, "hold": false, "ended": true})
 
 
 ## Who attacks target now (the token holders).

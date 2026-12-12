@@ -9,7 +9,8 @@
 ##   markers  the player arrow with its heading; mission givers of the current lead (marigold, the lead's letter;
 ##            the offered talk givers of the autoload Givers, P2-1073); landmarks (white diamonds); the 12 districts open (teal edge) or not open yet
 ##            (shaded, with a reason line in the list; game/data/map_screen.json and the save's open list, GP-1); the
-##            GPS target and route (white for a waypoint, marigold for a mission)
+##            GPS target and route (white for a waypoint, marigold for a mission); while wanted the police search
+##            circle (P2-1167, police_view.gd: a red fill and ring)
 ##   legend   right panel: each row a filter (click shows or hides it, Only shows it alone; Only again shows all),
 ##            "Route to next mission" (the GPS target to the next giver), the district list with states and reasons
 ##   clicks   a click on the map sets the player waypoint there (white route on the minimap and road chevrons,
@@ -28,6 +29,7 @@ const Words := preload("res://ui/hud/hud_words.gd")
 const SpawnPins := preload("res://world/spawn_pins.gd")
 const MapDraw := preload("res://ui/map_screen/map_draw.gd")
 const Explore := preload("res://ui/map_screen/map_explore.gd")
+const Police := preload("res://ui/hud/police_view.gd")
 const MapInfo := preload("res://ui/map_screen/map_info.gd")
 
 const PANEL := Color(0.1, 0.11, 0.12, 0.9)
@@ -346,6 +348,7 @@ func _compute() -> void:
 			for q: Vector3 in pts:
 				line.append(_scr(Vector2(q.x, q.z)))
 			v.route = line
+	v["search"] = Police.map_search(get_tree(), _scr)
 	var p := get_tree().get_first_node_in_group("player") as Node3D
 	if p != null:
 		var at: Vector3 = p.foot_position() if p.has_method("foot_position") else p.global_position

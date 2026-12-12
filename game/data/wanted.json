@@ -20,7 +20,8 @@
     { "level": 5, "radiusM": 800, "clearS": 75, "response": { "foot": 4, "cars": 6, "carsMax": 8, "barricade": true, "armed": true, "roadblocks": true, "spikes": true, "air": true } }
   ],
   "witness": { "callS": 5.0, "rangeM": 60.0 },
-  "busted": { "holdS": 3.0, "rangeM": 2.0 },
+  "busted": { "holdS": 3.0, "rangeM": 2.0, "stoppedMS": 0.5 },
+  "foot": { "_doc": "P2-1168, game/police/foot_police.gd: the foot officers of a level (levels[n].response.foot). They come from the nearest post (a station pin or a node in the group police_post), spawned spawnPathM along the footpath graph toward it and over minAwayM away or out of sight, jog the graph at jogMS and run the last runLastM at runMS; out of sight they go to the last seen place and walk the footpaths inside the circle at searchMS. A post missing an officer gets one more after respawnS. At level 0 they walk back and go once out of sight. Barks from game/data/lines/barks.json (kind officer), at least barkGapS apart; the whistle is a sound id.", "spawnPathM": 120.0, "minAwayM": 60.0, "jogMS": 3.0, "runMS": 3.8, "runLastM": 25.0, "searchMS": 2.2, "carrotM": 3.0, "repathM": 6.0, "reachM": 2.0, "respawnS": 20.0, "leaveM": 60.0, "barkGapS": 4.0, "whistleGapS": 10.0, "whistle": "sfx_police_whistle", "barks": { "seen": ["bk_360"], "arrest": ["bk_380"], "busted": ["bk_370"], "lost": ["bk_390", "bk_400", "bk_410"] } },
   "outcome": { "moneyShare": 0.1, "guns": ["pistol", "revolver", "shotgun", "smg", "rifle"] },
   "stations": [
     { "id": "thana_indraprastha", "name": "Thana Indraprastha", "lat": 28.6286, "lon": 77.2405 },

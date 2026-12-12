@@ -4286,3 +4286,53 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 06:35 refine R-349 added from P2X-013 [check] film: text and card events live in edit.json; a finisher edit would mark the sound stage stale; settle the owner of title events in P2-491 or P2X-014
 - 2026-12-12 06:35 refine R-350 added from P2X-013 [check] film: whether a spawn errors on a missing skill in the skills front matter is unconfirmed; check on the first crew spawn
 - 2026-12-12 06:35 refine R-351 added from P2X-013 [check] harness: brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles
+- 2026-12-12 06:35 [P2X-014] start (attempt 1): Piece 1, draft: satellite to street in one move (short_vertical)
+- 2026-12-12 06:48 [P2-1165] done: No-combat zones in play: zone_quiet.gd, lowered weapon card, fighter brain quiet(). no_combat_zone at Gurdwara Sis Ganj: 2 presses inside start 0 attacks, 'Not here' shown once, card lowered; 2.5 m outside a press lands 10 damage. Thug inside 0 attacks over 20.2 s, outside attacks in 1.1 s. Raj Ghat zone: 0 of 246 Ring Road lane pieces inside, nearest 11.3 m (fixture by lane ids), no trim. flakecheck 3/3. Brain think about 94 us. check:merge OK eb095dc4b.
+- 2026-12-12 06:48 refine R-352 added from P2-1165 [3m] combat: the outline is the bare footprint so its edge sits mid step; P2-371 quiet ground keeps a 6 m forecourt margin; align the two
+- 2026-12-12 06:48 refine R-353 added from P2-1165 [10m] hud: stray world letters float on the wall (an F prompt in the thug shot, N and E on the building face in the inside shot)
+- 2026-12-12 06:48 refine R-354 added from P2-1165 [check] combat: the event list grows for the whole session (the zone counts read it)
+- 2026-12-12 06:48 refine R-244 closed by P2-1165
+- 2026-12-12 06:48 [P2-1166] start (attempt 1): Wanted in play: crimes from fights and shots, police sight, the live level on the wanted corner
+- 2026-12-12 07:07 [P2-1166] failed attempt 1: Acceptance 3 not met: wanted_seen_day and wanted_search_day show the identical wanted corner (same star, same chips); the SEARCHING state is not readable on screen, and the dim beat shot shows no clear change. Everything else passed (raise table, escape 15.03 s, restart on sighting, 22 to 32 us, check:merge OK). Next attempt: make SEEN and SEARCHING read differently in a still (the GTA VI reference: stars flash while searching, solid when seen; a chip or label if the spec has one), prove it with day and night shots of both states, and run a 3-run flakecheck of wanted_escape_los. Work is uncommitted in .worktrees/lane2 on task/P2-1166-wanted-in-play.
+- 2026-12-12 07:07 [P2-1166] start (attempt 2): Wanted in play: crimes from fights and shots, police sight, the live level on the wanted corner
+- 2026-12-12 07:28 [P2-1166] done: Wanted level now runs in play: fights and shots raise crimes, police sight turns the level on or off, and the wanted corner shows it live (white star when seen, blue star when searching, dark on the dim beat). Flakecheck wanted_escape_los 3/3, check:merge OK fa9f76166, 0 console errors, crop sheet read.
+- 2026-12-12 07:28 refine R-355 added from P2-1166 [10m] hud: the police blue #5C9BFF is our own pick, the spec names no searching colour; owner check at the next playtest
+- 2026-12-12 07:28 refine R-356 added from P2-1166 [check] police: officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's
+- 2026-12-12 07:28 refine R-357 added from P2-1166 [10m] combat: the pistol is a stand-in until P2-1171
+- 2026-12-12 07:28 [P2-1167] start (attempt 1): Search area on the minimap and the map screen, with the police tint on the compass
+- 2026-12-12 07:29 [P2-1191] failed attempt 1: Overlaps fixed (frame soak 0 over 0.05 m, was 83), but the line run-on past a kink slows the frame junction: 121 stands fail the frame rule (longest 213 s), cluster ceiling 16 to 17 a minute against 20, one loop lock at the lane drop (seed 8, two-wheelers 161 and 76, 193 s). Next: keep the claim pad fix, run on only short bodies and only where the claim reaches the piece end, get the cluster test back to 20 before soaking, check the loop lock.
+- 2026-12-12 07:29 [P2-1191] start (attempt 2): Frame ring overlaps on the space ledger: side by side lanes on f:s1841 and the f:jf4962.0 merge onto f:s1578.3
+- 2026-12-12 07:55 [P2-1167] done: Search circle drawn on the minimap (final look, halo ring over roads) and the map screen (grey), centred 0 m off, radius 150.0 m at scale; compass police tint; seen officers as minimap dots (0 of 410 samples disagree). Clears on the tick the level clears. Reader: passes the common bar. Scenarios wanted_escape_los, wanted_search_night. check:merge OK 4c4d7844f, 0 console errors.
+- 2026-12-12 07:55 refine R-358 added from P2-1167 [10m] hud: the officer dot has no glow and touches the arrow disc, so it reads as a blip more than as police
+- 2026-12-12 07:55 refine R-359 added from P2-1167 [10m] hud: the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest
+- 2026-12-12 07:55 refine R-360 added from P2-1167 [10m] hud: the police tint on the small faint letters is hard to see in a still
+- 2026-12-12 07:55 [P2-1168] start (attempt 1): Foot police at wanted level 1: officers run to the player, whistle, and arrest when they hold him
+- 2026-12-12 08:34 [P2-1168] done: Foot police at level 1: two officers route along the footpaths from the post, reach a player 120 m away in 37.8 and 38.7 s (0 ticks in geometry, 0 on a live lane), whistle event and barks, bust after 3.0 s held, escape when moving off at 2.5 s, 0 pistol shots at level 1. Closes R-356 and R-248. check:merge OK a067c9a23, 0 console errors, day shots read.
+- 2026-12-12 08:34 refine R-361 added from P2-1168 [10m] police: the officers are the player's own body with a khaki tint, so they read as clones of the player (planned officer looks stand-in)
+- 2026-12-12 08:34 refine R-362 added from P2-1168 [10m] police: after the bust the officer keeps his fists up and the lock brackets stay on him
+- 2026-12-12 08:34 refine R-363 added from P2-1168 [check] police: officers can appear in view 120 m away; spawn out of sight first
+- 2026-12-12 08:34 refine R-364 added from P2-1168 [check] police: only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post)
+- 2026-12-12 08:34 refine R-365 added from P2-1168 [check] police: the footpath search after losing sight is built but no scenario drives it
+- 2026-12-12 08:34 refine R-356 closed by P2-1168
+- 2026-12-12 08:34 refine R-248 closed by P2-1168
+- 2026-12-12 08:37 [P2-1191] failed attempt 2: Attempt 2: frame soak 0 overlaps (was 83), seed 8 lock fixed by slide hold, but the lane drop f:s1841.4:1 beside f:s1841.5:2 still locks on seeds 9 (279 s) and 7 (172 s): bodies granted abreast while claims stop short fit, then stop fitting once a claim reaches the 1.75 m jog into f:s1842.4:0, and hold each other. 70 stands in sight fail. One stop with no blocker (seed 11, body 126, far). Proposed lever: order the pair along the narrowing so the one ahead goes, instead of a width fit that changes as claims grow. WIP on branch task/P2-1191-frame-overlaps.
+- 2026-12-12 08:40 added 3 tasks: P2-1192, P2-1193, P2-1194
+- 2026-12-12 08:40 [P2-1193] edited: desc
+- 2026-12-12 08:40 [P2-1193] edited: accept
+- 2026-12-12 08:40 [P2-1194] edited: desc
+- 2026-12-12 08:40 [P2-1194] edited: accept
+- 2026-12-12 08:41 [P2-1192] tagged: lane world, look false
+- 2026-12-12 08:41 [P2-1193] tagged: lane world, look false
+- 2026-12-12 08:41 [P2-1194] tagged: lane world, look false
+- 2026-12-12 08:41 [P2-1191] skipped: Replan 2026-12-12 after two fails: split. The overlap fix on its branch merges as P2-1192 (0 overlaps, was 83); the lane drop lock at f:s1841.4:1 beside f:s1841.5:2 gets a read-only root cause P2-1193 (it came back in both rounds, rule of 2026-11-17), then the fix P2-1194.
+- 2026-12-12 08:41 [P2-1132] deps now: P2-1135, P2-1133, P2-1134, P2-1137, P2-1139, P2-1140, P2-1155, P2-1157, P2-1192, P2-1194
+- 2026-12-12 08:41 [P2-1132] edited: desc+
+- 2026-12-12 08:41 order set: P2-1192, P2-1193, P2-1194, P2-1132
+- 2026-12-12 08:41 [P2-1132] edited: accept
+- 2026-12-12 08:41 [P2-1192] edited: desc
+- 2026-12-12 15:04 refine R-366 added [check] cutroom: makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp)
+- 2026-12-12 15:04 mentor message mmxk7tfos handled (triage answer): My mistake: the window finished and I ended the turn instead of reading it. It was red on a stale demo file in the test checkout (not the game); cleared, the window is running again, then the world, gameplay and film work restart.
+- 2026-12-12 15:23 mentor message mmxk8lz2j handled (triage answer): Yes. The window test run is going now; when it finishes I read it and start the world, gameplay and film work in the same turn.
+- 2026-12-12 15:43 [P2-1192] start (attempt 1): Space ledger frame overlap fix merges from the P2-1191 branch: claim pad from the body front, drawn run-on, slide hold
+- 2026-12-12 15:43 [P2-1169] start (attempt 1): Mission objective kinds for fights: down the attackers, catch on foot, arrest, lose the wanted level
+- 2026-12-12 15:48 mentor message mmxk9hs4w handled (triage answer): Answered in the terminal: P2 is about 79 percent done (634 of about 806 live tasks). The rest is world traffic and city kits, the M03 and M04 fight and police block, the film pieces, then the phase gate.
