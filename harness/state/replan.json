@@ -2691,6 +2691,18 @@
         "by": "planner",
         "note": "Plan written to harness/design/UNREAL_REBUILD_PLAN.md for the new private repo kalesh-unreal (phases U0 to U6, first 15 tasks, copy table, needs Anmol, risks). No task added or skipped here; the 431 open Godot tasks are parked with DEFERRED.md rows; P2-1192, P2-1170, P2-497 stay on their branches. Decision entry 2026-12-12 (planner, RP-203)."
       }
+    },
+    {
+      "id": "RP-204",
+      "msg": "mmxkbhn81",
+      "text": "No we can use these motion librayry and all from unreal its ok",
+      "at": "2026-12-12T11:14:12.833Z",
+      "status": "done",
+      "done": {
+        "at": "2026-12-12T11:14:12.833Z",
+        "by": "orchestrator",
+        "note": "Owner rule 'Unreal Game Animation Sample: never' lifted for the Unreal game; Epic motion libraries allowed (decisions.md, DEFERRED row closed, notice N60 resolved)"
+      }
     }
   ]
 }
