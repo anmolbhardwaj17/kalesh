@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T03:10:54.858Z",
+  "updated": "2026-12-12T03:10:58.117Z",
   "phases": [
     {
       "id": "P0",
@@ -43124,7 +43124,7 @@
       "title": "Space ledger order at a narrowing: the lane drop at f:s1841.4:1 beside f:s1841.5:2 no longer locks",
       "desc": "World lane, traffic foundation, the fix after the read-only root cause (P2-1193). Pillar: The city opens up. Use the lever P2-1193 wrote to decisions.md and its fixtures; the builder of P2-1191 proposed ordering the pair along the narrowing so the one ahead goes, in place of a width fit that changes as claims grow. Fix it once in the shared ledger (claims, the conflict table, the width helper or the wait graph), never per place, with a class test that fails on any instance over every frame tile. No new traffic rule beyond the fix. The R-253 stand rule stays as it is: at the frame a stand over 40 s fails unless its chain is a queue, and fails over 90 s; CP and ITO keep 20 s. The overlap fix of P2-1192 stays: 0 overlaps is not traded back. ring.json space stays false (P2-1132 flips it). Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth). Checks: the traffic unit tests, the frame full soak once alone (KALESH_GODOT_TEST_MS=5400000), the CP and ITO quick space soaks, traffic_ring_frame_space once with --jobs 1, npm run check:merge once. Fault rule: if the lever does not hold in the frame soak, fail with the rows; no second lever in this task.",
       "accept": [
-        "Unit tests rebuild both lock pairs from #2's fixtures and fail on the ledger before the fix; a class test over every frame tile over #2's narrowing pairs fails on any pair whose two bodies hold each other (its count before the fix and 0 after printed)",
+        "Unit tests rebuild both lock pairs from P2-1193's fixtures and fail on the ledger before the fix; a class test over every frame tile over P2-1193's narrowing pairs fails on any pair whose two bodies hold each other (its count before the fix and 0 after printed)",
         "The frame full soak runs once alone (KALESH_SOAK=full KALESH_SOAK_SPACE=1 KALESH_SOAK_SITE=frame_ring_road_isbt, 10 seeds x 300 s): 0 overlap checks over 0.05 m, 0 dead locks, stall 0, every stand judged by the R-253 rule passes, every queue stand over 40 s printed on its R-253 line with the longest (attempt 2: 62.6 s); wall time and load printed",
         "The frame cluster test passes at 18 grants a minute on both seeds; the CP arc and ITO quick space soaks (3 seeds x 60 s each): 0 overlaps over 0.05 m, 0 dead locks, longest stand in sight 20 s or less",
         "A scenario or play script drives the feature with real inputs only (no position or flag writes) and its shots show it working; the scenario name is in the report",
