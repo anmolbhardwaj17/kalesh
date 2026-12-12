@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 379 (open 331, closed 48). Open by sev: car 36, 10m 83, 3m 48, perf 29, check 135.
+Rows: 379 (open 330, closed 49). Open by sev: car 36, 10m 83, 3m 48, perf 29, check 134.
 
 ## How to use it
 
@@ -21,7 +21,7 @@ None: no system has 2 open rows of one class.
 
 - hud: 52 (10m 33, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
-- missions: 17 (car 2, 10m 3, 3m 4, check 8)
+- missions: 16 (car 2, 10m 3, 3m 4, check 7)
 - film: 14 (10m 5, 3m 1, check 8)
 - harness: 11 (check 11)
 - cutroom: 8 (check 8)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (331)
+## Open rows (330)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -156,7 +156,6 @@ None: no system has 2 open rows of one class.
 | R-044 | 12-08 | self | harness task tool | - | check | task.mjs refine | refine add with a pipe inside the text needs the flag form; the row string cannot carry one | P2-1078 |
 | R-046 | 12-08 | self | debug | - | check | game/debug/debug_server.gd | 613 lines, over the 600 module size tripwire; split the probe table out | P2-1065 |
 | R-048 | 12-08 | self | harness | - | check | mergecheck | a replay whose sha equals HEAD overwrites the normal run's <sha>.json report | P2-1080 |
-| R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 |
 | R-051 | 12-08 | self | missions | - | check | DRV0 parked_car | actor restore not shown in play (never moved or destroyed) | P2-1066 |
 | R-053 | 12-09 | self | hud | - | 3m | prompt | in a tight row of autos the roof-edge Get in prompt reads as on the auto behind (shot gp_hud_prompt) | P2-1067 |
 | R-055 | 12-09 | self | boot | - | perf | main | boot about 18 to 21 s at load 2 to 6 (budget 10 s), same with the Hud removed; for the window | P2-1067 |
@@ -446,7 +445,7 @@ None: no system has 2 open rows of one class.
 | R-378 | 12-12 | self | missions | - | check | FGT0 | the drill is proven only with the foot police off; prove it with them on | P2-1169 |
 | R-379 | 12-12 | self | missions | - | check | arrest kind | no arrest move sends an arrest event yet; unit tests only until the cop arrest task | P2-1169 |
 
-## Closed rows (48)
+## Closed rows (49)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -457,6 +456,7 @@ None: no system has 2 open rows of one class.
 | R-045 | 12-08 | self | missions | - | check | game/missions/world_adapter.gd | restore() only puts back vehicle pose and health; on-foot mode, actors and left_area come with GP-3 | P2-1065 | 12-08 by P2-1066 |
 | R-047 | 12-08 | self | missions | - | 10m | mission_runner.gd marker | grey translucent column is a placeholder world marker; Saved note shows the raw reason mission crs0 | P2-1065 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
 | R-049 | 12-08 | self | missions | - | 10m | golden street | at the chase camera the ribbon's near chevrons hide behind the auto and the marker column barely reads | P2-1066 | 12-11 by P2-1149: fixed and shown in M01/M02 milestones and gp_mission_frame |
+| R-050 | 12-08 | self | missions | - | check | world_adapter restore | health restore not shown in play (never damaged before retry); platform car dents not restored | P2-1066 | 12-12 by P2-1169 |
 | R-052 | 12-09 | self | hud | - | 10m | dot | white 5 px dot with no outline is faint against the sky at 10 m | P2-1067 | 12-10 by P2-1100: the usable dot has a dark outline (2 px at 1080p, 90 percent); shot gp_hints_dot_sky shows it on the sky over the auto's roof |
 | R-054 | 12-09 | self | hud | - | car | speed | speed panel background barely shows over road in shadow | P2-1067 | 12-10 by P2-1100: speed and hint stack share one near-black backing (0.03 at 88 percent) with a light hairline; shots gp_hints_auto and gp_hints_speed_back |
 | R-063 | 12-09 | self | hud | - | car | minimap | readout pill on the top edge covers the objective blip when the blip is clamped to the top edge | P2-1068 | 12-10 by P2-1101: minimap_model.gd readout_at keeps the pill off a top-edge blip; 0 px over 300+ places (test_hud_compass) and in gp_compass |

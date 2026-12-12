@@ -632,7 +632,11 @@
       "where": "world_adapter restore",
       "what": "health restore not shown in play (never damaged before retry); platform car dents not restored",
       "from": "P2-1066",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-12T10:43:14.997Z",
+        "by": "P2-1169"
+      }
     },
     {
       "id": "R-051",

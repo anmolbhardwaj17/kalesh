@@ -4351,3 +4351,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 16:13 refine R-377 added from P2-1169 [10m] hud: the health bar may still be filling right after the retry while the fighter reads 100
 - 2026-12-12 16:13 refine R-378 added from P2-1169 [check] missions: the drill is proven only with the foot police off; prove it with them on
 - 2026-12-12 16:13 refine R-379 added from P2-1169 [check] missions: no arrest move sends an arrest event yet; unit tests only until the cop arrest task
+- 2026-12-12 16:13 refine R-050 closed by P2-1169
