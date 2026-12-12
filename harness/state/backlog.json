@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T00:46:07.923Z",
+  "updated": "2026-12-12T00:50:32.414Z",
   "phases": [
     {
       "id": "P0",
@@ -42580,14 +42580,17 @@
       "agent": "planner",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "planner",
       "lane": "reel",
       "order": 150,
-      "started": "2026-12-12T00:40:55.713Z"
+      "started": "2026-12-12T00:40:55.713Z",
+      "done": "2026-12-12T00:50:32.395Z",
+      "summary": "House skills sound-pass 5,846 B, grade-game-footage 5,432 B, titles 4,630 B, each with sources (Derek Lieu sound posts, hyperframes Apache-2.0, MIT skills, paraphrased and credited) and 3 eval cases; skills test requires all six. Guard 0 project words. Fresh readers (skill only, eval cut off): 3 of 3 reached the stated verdict (sound FAIL rule 6, grade FAIL rules 10 and 3, titles FAIL rule 3 at 69 frames). check:merge OK db14bd814.",
+      "commit": "31aaf86f5"
     },
     {
       "id": "P2X-013",
