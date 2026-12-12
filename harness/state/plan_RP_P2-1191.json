@@ -1,0 +1,47 @@
+[
+  {
+    "phase": "P2",
+    "title": "Space ledger frame overlap fix merges from the P2-1191 branch: claim pad from the body front, drawn run-on, slide hold",
+    "desc": "World lane, traffic foundation, replan of P2-1191 after its second fail (decisions.md 2026-12-12). Pillar: The city opens up. The space ledger runs only with --traffic-space=on (scenario) or KALESH_SOAK_SPACE=1 (soak); ring.json space stays false here, so the default ring in play is not touched. Start from branch task/P2-1191-frame-overlaps (pushed, commit 931a72c23, the attempt 2 work) and merge an up to date main into it; do not start over. What it holds, kept as it is: (1) a claim's BEHIND_M pad read from the claimer's body front (Follow.hit front_s, claim() only); (2) the width compare of an apart or opposite pair measured on the drawn lines, run on past a piece end the spans reach by the body's half length (Follow.gap_of, run_of 0 for a body of Live.LONG_HL or more, ends_of and reach_of); (3) the ledger ring's slide held where an owner beside across an apart pair still fits (Space.slide hold, _apart_cap); (4) the soak prints every overlap row with its seed, site, kinds, depth, sim time and both pieces; (5) the frame stand judged by refine row R-253's rule: a stand over 40 s fails unless its chain is a queue (space_chain.gd verdict), and fails over 90 s; each queue stand over 40 s prints an R-253 line with its seed and chain; CP and ITO keep 20 s; (6) the frame cluster test bar at 18 grants a minute (orchestrator, 2026-12-12: the old 20 came from a grant whose boxes overlapped at the 42 degree kink). Attempt 2 numbers (knowledge/world-runtime.md P2-1191 lines): frame full soak 0 overlaps over 0.05 m (was 83), stall 0, class test 85 leapfrogs and 80 granted overlaps on main, 0 and 0 after. Known residue, not this task's: the lane drop lock at f:s1841.4:1 beside f:s1841.5:2 (seeds 9 and 7) and the stands behind it, and one stop with no blocker (seed 11, body 126); the next two tasks root-cause and fix them. No new ledger lever here: if a check below fails for a reason other than that residue, fail with the rows. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth). Checks: the traffic unit tests, the frame full soak once alone (KALESH_GODOT_TEST_MS=5400000, about 35 to 47 min wall, never beside another heavy run), the CP and ITO quick space soaks, traffic_ring_frame_space once with --jobs 1, npm run check:merge once.",
+    "accept": [
+      "Traffic unit tests in one run: the two printed rows (car/car on f:s1841.5:2 beside f:s1841.4:1, car/auto on f:jf4962.0:0 against f:s1578.3:0) are rebuilt and fail on main's ledger; the class test over every frame tile prints main's counts (attempt 2: 85 leapfrogs, 80 granted overlaps) and 0 and 0; the R-253 soak unit case passes (a frame stand over 40 s fails as a loop, a stall or a chain that ends at no granted body, passes as a queue, fails over 90 s); the frame cluster test passes at 18 grants a minute with both seeds' numbers printed",
+      "The frame full soak runs once alone (KALESH_SOAK=full KALESH_SOAK_SPACE=1 KALESH_SOAK_SITE=frame_ring_road_isbt, 10 seeds x 300 s): 0 overlap checks over 0.05 m and stall 0; every overlap row prints with its seed (shown on a made overlap); every dead lock and failed stand is listed with seed, pieces and chain, each marked as at the lane drop f:s1841.4:1 / f:s1841.5:2 (or queued behind it) or not; wall time and load printed",
+      "The CP arc and ITO quick space soaks (KALESH_SOAK_SPACE=1, 3 seeds x 60 s each, one at a time): 0 overlaps over 0.05 m, 0 dead locks, stall 0, longest stand in sight 20 s or less; the suite soak on the default ring (ring.json space false) unchanged and green"
+    ],
+    "deps": [],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "bug",
+    "type": "system"
+  },
+  {
+    "phase": "P2",
+    "title": "Read-only root cause: the lane drop lock at f:s1841.4:1 beside f:s1841.5:2 on the space ledger",
+    "desc": "World lane, traffic foundation, read-only root cause (decisions.md 2026-11-17: a fault that survived two fix rounds gets a root cause before any third fix). Pillar: The city opens up. The lock came back in both rounds of P2-1191: attempt 1 seed 8 (two-wheelers 161 on f:s1841.4:1 and 76 on f:s1841.5:2, 193 s, fixed by the slide hold) and attempt 2 seeds 9 (car 59 on f:s1841.4:1 and two-wheeler 25 on f:s1841.5:2, bands 0.91 + 0.53 m against the 1.75 m gap, 279 s) and 7 (two-wheelers 207 and 175, bands 0.44 + 1.00 m, 172 s). The builder's read (a lead, not an answer): the pair's lines never meet (an apart pair, P2-1155), the fit of the two bodies depends on which piece ends their spans reach (Follow.ends_of, reach_of, gap_of), so two bodies granted abreast while their claims stop short stop fitting once a claim reaches f:s1841.5:2's end, where it jogs 1.75 m into f:s1842.4:0, and each one's room is held by the other. Ask too whether the cause starts upstream: is the 1.75 m jog a real lane drop of the P2-1157 frame bake or a lane plan fault, and does the conflict table call a narrowing pair apart when it should order it. Work on main after the overlap fix task (#1) has merged. Run the frame soak with KALESH_SOAK_SPACE=1 KALESH_SOAK_SITE=frame_ring_road_isbt KALESH_SOAK_TRACE=1 on seeds 7, 9 and 11 only (KALESH_SOAK_SEED0 and KALESH_SOAK_SEEDS, 300 s each), alone. Read-only: no edits to game/ai, game/world or the bake; new files allowed are a trace fixture per lock pair under game/tests/fixtures (not wired into a test) and a top down render of the lane plan under harness/reports/rootcause/. Write the cause to harness/state/knowledge/world-runtime.md and the chosen lever with why to harness/state/decisions.md. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth).",
+    "accept": [
+      "Both attempt 2 locks (seed 9, 279 s; seed 7, 172 s) are reproduced in a traced run and each is traced to the rule that granted the pair abreast and the rule by which each holds the other (file and function named, the trace lines quoted), written to knowledge/world-runtime.md; one fixture per lock pair saved under game/tests/fixtures",
+      "A count over every frame tile of apart pairs that narrow below two bodies' room (drawn gap at a reached piece end under the widest car band plus the widest two-wheeler band plus OPP_PASS_M) is printed with the pieces of the worst five; a top down render of the lane plan at f:s1841.4 / f:s1841.5 / f:s1842.4 is read and the 1.75 m jog judged a real lane drop or a bake fault",
+      "Seed 11 body 126's stop with no blocker is traced to the reader that names none (or shown to be out of sight and unjudged); decisions.md names one lever for the fix task (order along the narrowing, a conflict table change, a bake fix, or another) with why and the count it must bring to 0"
+    ],
+    "deps": ["#1"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "bug",
+    "type": "audit"
+  },
+  {
+    "phase": "P2",
+    "title": "Space ledger order at a narrowing: the lane drop at f:s1841.4:1 beside f:s1841.5:2 no longer locks",
+    "desc": "World lane, traffic foundation, the fix after the read-only root cause (#2). Pillar: The city opens up. Use the lever #2 wrote to decisions.md and its fixtures; the builder of P2-1191 proposed ordering the pair along the narrowing so the one ahead goes, in place of a width fit that changes as claims grow. Fix it once in the shared ledger (claims, the conflict table, the width helper or the wait graph), never per place, with a class test that fails on any instance over every frame tile. No new traffic rule beyond the fix. The R-253 stand rule stays as it is: at the frame a stand over 40 s fails unless its chain is a queue, and fails over 90 s; CP and ITO keep 20 s. The overlap fix of #1 stays: 0 overlaps is not traded back. ring.json space stays false (P2-1132 flips it). Start from an up to date main. Never edits the golden corridor (x 0.660 to 0.740 km, y 4.620 to 4.800 km, plus the Chowk mouth). Checks: the traffic unit tests, the frame full soak once alone (KALESH_GODOT_TEST_MS=5400000), the CP and ITO quick space soaks, traffic_ring_frame_space once with --jobs 1, npm run check:merge once. Fault rule: if the lever does not hold in the frame soak, fail with the rows; no second lever in this task.",
+    "accept": [
+      "Unit tests rebuild both lock pairs from #2's fixtures and fail on the ledger before the fix; a class test over every frame tile over #2's narrowing pairs fails on any pair whose two bodies hold each other (its count before the fix and 0 after printed)",
+      "The frame full soak runs once alone (KALESH_SOAK=full KALESH_SOAK_SPACE=1 KALESH_SOAK_SITE=frame_ring_road_isbt, 10 seeds x 300 s): 0 overlap checks over 0.05 m, 0 dead locks, stall 0, every stand judged by the R-253 rule passes, every queue stand over 40 s printed on its R-253 line with the longest (attempt 2: 62.6 s); wall time and load printed",
+      "The frame cluster test passes at 18 grants a minute on both seeds; the CP arc and ITO quick space soaks (3 seeds x 60 s each): 0 overlaps over 0.05 m, 0 dead locks, longest stand in sight 20 s or less"
+    ],
+    "deps": ["#2"],
+    "agent": "builder",
+    "priority": 1,
+    "kind": "bug",
+    "type": "system"
+  }
+]
