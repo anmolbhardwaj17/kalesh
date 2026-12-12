@@ -4344,6 +4344,42 @@
       "what": "marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable",
       "from": "P2X-010",
       "state": "open"
+    },
+    {
+      "id": "R-345",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "camera",
+      "class": "",
+      "sev": "10m",
+      "where": "melee clinch",
+      "what": "the locked enemy hides behind the player when they stand close in line (night 8 s); a side bias in the framing would fix it",
+      "from": "P2-1164",
+      "state": "open"
+    },
+    {
+      "id": "R-346",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "camera",
+      "class": "",
+      "sev": "10m",
+      "where": "melee",
+      "what": "a thug between the camera and the player shows as a dark head at the bottom edge (day 5 s)",
+      "from": "P2-1164",
+      "state": "open"
+    },
+    {
+      "id": "R-347",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "3m",
+      "where": "lock brackets",
+      "what": "box is a fixed 1.75 m standing height, too tall for a crouched or knocked down body; use the head bone",
+      "from": "P2-1164",
+      "state": "open"
     }
   ],
   "notes": [

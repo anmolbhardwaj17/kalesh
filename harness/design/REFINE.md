@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 344 (open 299, closed 45). Open by sev: car 35, 10m 68, 3m 46, perf 29, check 121.
+Rows: 347 (open 302, closed 45). Open by sev: car 35, 10m 70, 3m 47, perf 29, check 121.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 45 (10m 27, 3m 9, perf 1, check 8)
+- hud: 46 (10m 27, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 10 (check 10)
@@ -32,6 +32,7 @@ None: no system has 2 open rows of one class.
 - film: 5 (10m 1, 3m 1, check 3)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
+- camera: 4 (car 1, 10m 3)
 - cutroom: 4 (check 4)
 - film beat map: 4 (check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
@@ -50,7 +51,6 @@ None: no system has 2 open rows of one class.
 - traffic ring: 3 (car 1, perf 2)
 - ai/car_riders: 2 (perf 2)
 - bake roads: 2 (check 2)
-- camera: 2 (car 1, 10m 1)
 - cc_median_fence: 2 (10m 1, 3m 1)
 - film finish: 2 (check 2)
 - film sound: 2 (check 2)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (299)
+## Open rows (302)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -413,6 +413,9 @@ None: no system has 2 open rows of one class.
 | R-342 | 12-12 | self | film | - | check | package.json | Remotion packages are still root dependencies with no user left | P2X-009 |
 | R-343 | 12-12 | self | film | - | check | REELS.md, director.md, editor.md, brief_digest.json | still name reel.mjs and motion.mjs in text | P2X-009 |
 | R-344 | 12-12 | self | film | - | check | satplate overlay | marks are placed by eye on gridded crops (side lanes and a park roundabout, main road corners hidden by canopy); auto corner finding would make the check repeatable | P2X-010 |
+| R-345 | 12-12 | self | camera | - | 10m | melee clinch | the locked enemy hides behind the player when they stand close in line (night 8 s); a side bias in the framing would fix it | P2-1164 |
+| R-346 | 12-12 | self | camera | - | 10m | melee | a thug between the camera and the player shows as a dark head at the bottom edge (day 5 s) | P2-1164 |
+| R-347 | 12-12 | self | hud | - | 3m | lock brackets | box is a fixed 1.75 m standing height, too tall for a crouched or knocked down body; use the head bone | P2-1164 |
 
 ## Closed rows (45)
 
