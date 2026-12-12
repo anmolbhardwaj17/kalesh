@@ -4428,6 +4428,42 @@
       "what": "brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles",
       "from": "P2X-013",
       "state": "open"
+    },
+    {
+      "id": "R-352",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "3m",
+      "where": "Sis Ganj zone",
+      "what": "the outline is the bare footprint so its edge sits mid step; P2-371 quiet ground keeps a 6 m forecourt margin; align the two",
+      "from": "P2-1165",
+      "state": "open"
+    },
+    {
+      "id": "R-353",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "gurdwara front",
+      "what": "stray world letters float on the wall (an F prompt in the thug shot, N and E on the building face in the inside shot)",
+      "from": "P2-1165",
+      "state": "open"
+    },
+    {
+      "id": "R-354",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "combat",
+      "class": "",
+      "sev": "check",
+      "where": "combat_core.events",
+      "what": "the event list grows for the whole session (the zone counts read it)",
+      "from": "P2-1165",
+      "state": "open"
     }
   ],
   "notes": [

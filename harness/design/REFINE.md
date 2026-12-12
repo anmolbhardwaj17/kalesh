@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 351 (open 306, closed 45). Open by sev: car 35, 10m 70, 3m 47, perf 29, check 125.
+Rows: 354 (open 309, closed 45). Open by sev: car 35, 10m 71, 3m 48, perf 29, check 126.
 
 ## How to use it
 
@@ -19,15 +19,15 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 46 (10m 27, 3m 10, perf 1, check 8)
+- hud: 47 (10m 28, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 11 (check 11)
+- combat: 8 (3m 2, check 6)
 - film: 8 (10m 1, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - props: 8 (10m 2, 3m 4, check 2)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
-- combat: 6 (3m 1, check 5)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat anim: 5 (10m 3, 3m 2)
 - passengers: 5 (10m 2, 3m 2, check 1)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (306)
+## Open rows (309)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -420,6 +420,9 @@ None: no system has 2 open rows of one class.
 | R-349 | 12-12 | self | film | - | check | title events | text and card events live in edit.json; a finisher edit would mark the sound stage stale; settle the owner of title events in P2-491 or P2X-014 | P2X-013 |
 | R-350 | 12-12 | self | film | - | check | agent skills field | whether a spawn errors on a missing skill in the skills front matter is unconfirmed; check on the first crew spawn | P2X-013 |
 | R-351 | 12-12 | self | harness | - | check | brief roles | brief_lib, briefcheck, task.mjs brief usage, the st_quick digest roles, knowledge.md line 33, the project rules brief template and tools/judge/exam.mjs still name the removed director and editor roles | P2X-013 |
+| R-352 | 12-12 | self | combat | - | 3m | Sis Ganj zone | the outline is the bare footprint so its edge sits mid step; P2-371 quiet ground keeps a 6 m forecourt margin; align the two | P2-1165 |
+| R-353 | 12-12 | self | hud | - | 10m | gurdwara front | stray world letters float on the wall (an F prompt in the thug shot, N and E on the building face in the inside shot) | P2-1165 |
+| R-354 | 12-12 | self | combat | - | check | combat_core.events | the event list grows for the whole session (the zone counts read it) | P2-1165 |
 
 ## Closed rows (45)
 
