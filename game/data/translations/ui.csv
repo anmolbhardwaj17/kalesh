@@ -253,6 +253,8 @@ card_busted,Busted
 card_busted_sub,The police have you. Back to the station.
 card_wasted,Wasted
 card_wasted_sub,You went down. Back to the hospital.
+fail_busted,The police got you
+fail_wasted,You went down
 wanted_chip_seen,SEEN
 wanted_chip_searching,SEARCHING
 who_control,Control room

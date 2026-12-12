@@ -25,9 +25,10 @@
 ##   state            {player (player_fighter.gd info), dummies {id: state}, hits (the last 32 contacts: by, target,
 ##                    move, landed, reason, damage, blocked, knockdown, stagger, hitTick (ticks from the move's start),
 ##                    contactTick (combat.json), animTick (the striker's action slot tick), health, t, tick), tick, stepUs}
-##   player {shake, weapon}   the camera shake setting for this run (true, false, or null: the profile's setting);
+##   player {shake, weapon, own}   the camera shake setting for this run (true, false, or null: the profile's setting);
 ##                    weapon (P2-1166) stages the weapon in hand, fists or pistol with a full clip (an attack press then
-##                    fires one shot with no target): {shake, weapon, rounds}
+##                    fires one shot with no target); own true (P2-1170) also puts it in the save lead's weapons, as a
+##                    pickup will: {shake, weapon, rounds, owned (the save lead's weapons, null before a save)}
 ##   despawn {id}     takes a dummy away (every dummy without id)
 ## P2-1163, the enemy fighters (combat/fighter_pool.gd): spawn with kind thug, officer or suspect, and fighters, pilot,
 ## watch, where and reset are answered by game/debug/fighter_probe.gd (documented there); info adds `fighters` (the
@@ -186,8 +187,20 @@ func _melee(cmd: String, fp: Node, c: CharacterBody3D, o: Dictionary) -> Diction
 				pf.rounds = int(fighter.host.core._pistol().get("rounds", 0))
 				pf.reload_until = 0
 				fighter._card()
+				# P2-1170: own true also puts it in the save lead's weapons (what a pickup will keep; a bust takes it)
+				var sg := get_node_or_null("/root/SaveGame")
+				if bool(o.get("own", false)) and sg != null and sg.get("save") != null and bool(sg.started):
+					var lead: String = sg.save.lead_id(str(fighter.character.look))
+					var ws: Array = sg.save.state_of(lead).get("weapons", [])
+					if not str(o.weapon) in ws:
+						ws.append(str(o.weapon))
+					sg.save.apply_lead(lead, {"weapons": ws})
 			var pw: Object = fighter.host.core.fighter("player")
-			return {"ok": true, "result": {"shake": fighter.shake_on(), "weapon": str(pw.weapon), "rounds": int(pw.rounds)}}
+			var sg2 := get_node_or_null("/root/SaveGame")
+			var owned: Variant = null
+			if sg2 != null and sg2.get("save") != null and bool(sg2.started):
+				owned = sg2.save.state_of(sg2.save.lead_id(str(fighter.character.look))).get("weapons", [])
+			return {"ok": true, "result": {"shake": fighter.shake_on(), "weapon": str(pw.weapon), "rounds": int(pw.rounds), "owned": owned}}
 		"despawn":
 			for id: String in _dummies.keys():
 				if not o.has("id") or str(o.id) == id:

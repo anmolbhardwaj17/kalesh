@@ -3,36 +3,36 @@
   "version": 1,
   "maxLevel": 3,
   "crimes": {
-    "assault": { "add": 1 },
-    "civilian_hurt": { "add": 1 },
-    "civilian_killed": { "atLeast": 2 },
-    "shot_public": { "add": 1 },
-    "shot_near_police": { "add": 2 },
-    "police_hurt": { "atLeast": 3 },
-    "red_light": { "add": 1, "policeOnly": true },
-    "wrong_side": { "add": 1, "policeOnly": true }
+    "assault": {"add":1},
+    "civilian_hurt": {"add":1},
+    "civilian_killed": {"atLeast":2},
+    "shot_public": {"add":1},
+    "shot_near_police": {"add":2},
+    "police_hurt": {"atLeast":3},
+    "red_light": {"add":1,"policeOnly":true},
+    "wrong_side": {"add":1,"policeOnly":true}
   },
   "levels": [
-    { "level": 1, "radiusM": 150, "clearS": 15, "response": { "foot": 2, "cars": 1, "carsMax": 1, "barricade": false, "armed": false } },
-    { "level": 2, "radiusM": 250, "clearS": 30, "response": { "foot": 2, "cars": 2, "carsMax": 3, "barricade": true, "armed": false } },
-    { "level": 3, "radiusM": 400, "clearS": 45, "response": { "foot": 2, "cars": 4, "carsMax": 4, "barricade": true, "armed": true } },
-    { "level": 4, "radiusM": 600, "clearS": 60, "response": { "foot": 4, "cars": 5, "carsMax": 6, "barricade": true, "armed": true, "roadblocks": true, "spikes": true } },
-    { "level": 5, "radiusM": 800, "clearS": 75, "response": { "foot": 4, "cars": 6, "carsMax": 8, "barricade": true, "armed": true, "roadblocks": true, "spikes": true, "air": true } }
+    {"level":1,"radiusM":150,"clearS":15,"response":{"foot":2,"cars":1,"carsMax":1,"barricade":false,"armed":false}},
+    {"level":2,"radiusM":250,"clearS":30,"response":{"foot":2,"cars":2,"carsMax":3,"barricade":true,"armed":false}},
+    {"level":3,"radiusM":400,"clearS":45,"response":{"foot":2,"cars":4,"carsMax":4,"barricade":true,"armed":true}},
+    {"level":4,"radiusM":600,"clearS":60,"response":{"foot":4,"cars":5,"carsMax":6,"barricade":true,"armed":true,"roadblocks":true,"spikes":true}},
+    {"level":5,"radiusM":800,"clearS":75,"response":{"foot":4,"cars":6,"carsMax":8,"barricade":true,"armed":true,"roadblocks":true,"spikes":true,"air":true}}
   ],
-  "witness": { "callS": 5.0, "rangeM": 60.0 },
-  "busted": { "holdS": 3.0, "rangeM": 2.0, "stoppedMS": 0.5 },
-  "foot": { "_doc": "P2-1168, game/police/foot_police.gd: the foot officers of a level (levels[n].response.foot). They come from the nearest post (a station pin or a node in the group police_post), spawned spawnPathM along the footpath graph toward it and over minAwayM away or out of sight, jog the graph at jogMS and run the last runLastM at runMS; out of sight they go to the last seen place and walk the footpaths inside the circle at searchMS. A post missing an officer gets one more after respawnS. At level 0 they walk back and go once out of sight. Barks from game/data/lines/barks.json (kind officer), at least barkGapS apart; the whistle is a sound id.", "spawnPathM": 120.0, "minAwayM": 60.0, "jogMS": 3.0, "runMS": 3.8, "runLastM": 25.0, "searchMS": 2.2, "carrotM": 3.0, "repathM": 6.0, "reachM": 2.0, "respawnS": 20.0, "leaveM": 60.0, "barkGapS": 4.0, "whistleGapS": 10.0, "whistle": "sfx_police_whistle", "barks": { "seen": ["bk_360"], "arrest": ["bk_380"], "busted": ["bk_370"], "lost": ["bk_390", "bk_400", "bk_410"] } },
-  "outcome": { "moneyShare": 0.1, "guns": ["pistol", "revolver", "shotgun", "smg", "rifle"] },
+  "witness": {"callS":5,"rangeM":60},
+  "busted": {"holdS":3,"rangeM":2,"stoppedMS":0.5},
+  "foot": {"_doc":"P2-1168, game/police/foot_police.gd: the foot officers of a level (levels[n].response.foot). They come from the nearest post (a station pin or a node in the group police_post), spawned spawnPathM along the footpath graph toward it and over minAwayM away or out of sight, jog the graph at jogMS and run the last runLastM at runMS; out of sight they go to the last seen place and walk the footpaths inside the circle at searchMS. A post missing an officer gets one more after respawnS. At level 0 they walk back and go once out of sight. Barks from game/data/lines/barks.json (kind officer), at least barkGapS apart; the whistle is a sound id.","spawnPathM":120,"minAwayM":60,"jogMS":3,"runMS":3.8,"runLastM":25,"searchMS":2.2,"carrotM":3,"repathM":6,"reachM":2,"respawnS":20,"leaveM":60,"barkGapS":4,"whistleGapS":10,"whistle":"sfx_police_whistle","barks":{"seen":["bk_360"],"arrest":["bk_380"],"busted":["bk_370"],"lost":["bk_390","bk_400","bk_410"]}},
+  "outcome": {"moneyShare":0.1,"guns":["pistol","revolver","shotgun","smg","rifle"]},
   "stations": [
-    { "id": "thana_indraprastha", "name": "Thana Indraprastha", "lat": 28.6286, "lon": 77.2405 },
-    { "id": "thana_qila_road", "name": "Thana Qila Road", "lat": 28.6530, "lon": 77.2380 },
-    { "id": "thana_panchkuian", "name": "Thana Panchkuian Marg", "lat": 28.6365, "lon": 77.2085 },
-    { "id": "thana_ajmeri_darwaza", "name": "Thana Ajmeri Darwaza", "lat": 28.6415, "lon": 77.2225 }
+    {"id":"thana_indraprastha","name":"Thana Indraprastha","lat":28.6286,"lon":77.2405,"x":1080.02,"z":-1751.51,"y":210.78,"h":-1.654,"snap":{"lane":"s4719.1:1","cls":"service","modes":"car/auto/two_wheeler/cycle/foot/emergency","movedM":10.81}},
+    {"id":"thana_qila_road","name":"Thana Qila Road","lat":28.653,"lon":77.238,"x":854.41,"z":-4444.15,"y":214.31,"h":-3.097,"snap":{"lane":"s5391.1:3","cls":"pedestrian","modes":"cycle/foot/emergency","movedM":18.16}},
+    {"id":"thana_panchkuian","name":"Thana Panchkuian Marg","lat":28.6365,"lon":77.2085,"x":-2017.57,"z":-2706.84,"y":220.83,"h":-2.54,"snap":{"lane":"s129.2:1","cls":"residential","modes":"car/auto/two_wheeler/cycle/foot/emergency","movedM":95.42}},
+    {"id":"thana_ajmeri_darwaza","name":"Thana Ajmeri Darwaza","lat":28.6415,"lon":77.2225,"x":-681.08,"z":-3176.5,"y":216.38,"h":2.891,"snap":{"lane":"s1215.1:1","cls":"service","modes":"car/auto/two_wheeler/cycle/foot/emergency","movedM":6.39}}
   ],
   "hospitals": [
-    { "id": "sethi_seva", "name": "Sethi Seva Hospital", "lat": 28.5675, "lon": 77.2095 },
-    { "id": "jan_kalyan", "name": "Jan Kalyan Aspataal", "lat": 28.6395, "lon": 77.2405 },
-    { "id": "shanti_seva", "name": "Shanti Seva Aspataal", "lat": 28.6320, "lon": 77.2030 },
-    { "id": "nayi_subah", "name": "Nayi Subah Aspataal", "lat": 28.6440, "lon": 77.2130 }
+    {"id":"sethi_seva","name":"Sethi Seva Hospital","lat":28.6285,"lon":77.215,"x":-1407.14,"z":-1732.05,"y":215.28,"h":2.734,"snap":{"lane":"s3522.1:2","cls":"service","modes":"car/auto/two_wheeler/cycle/foot/emergency","movedM":5.96}},
+    {"id":"jan_kalyan","name":"Jan Kalyan Aspataal","lat":28.6395,"lon":77.2405,"x":1036.16,"z":-2915.04,"y":215.89,"h":-0.213,"snap":{"lane":"s4501.1:0","cls":"service","modes":"car/auto/two_wheeler/cycle/foot/emergency","movedM":55.96}},
+    {"id":"shanti_seva","name":"Shanti Seva Aspataal","lat":28.617,"lon":77.233,"x":340.7,"z":-455.63,"y":214.1,"h":-3.06,"snap":{"lane":"s5837.1:1","cls":"service","modes":"car/auto/two_wheeler/cycle/foot/emergency","movedM":6.89}},
+    {"id":"nayi_subah","name":"Nayi Subah Aspataal","lat":28.644,"lon":77.213,"x":-1598.03,"z":-3445.46,"y":226.42,"h":0.21,"snap":{"lane":"s4517.2:0","cls":"residential","modes":"two_wheeler/cycle/foot/emergency","movedM":10.13}}
   ]
 }

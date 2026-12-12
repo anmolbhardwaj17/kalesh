@@ -238,8 +238,9 @@ func test_busted_boxed_in_a_vehicle() -> void:
 func test_outcome_wake_and_save_ledger() -> void:
 	var w := Wanted.new()
 	t.ok(w.wakes.size() == 8, "4 stations and 4 hospitals in the data list (got %d)" % w.wakes.size())
-	# Busted 30 m from Thana Qila Road: that station.
-	var q := Geo.geo_to_world(28.6530, 77.2380)
+	# Busted 30 m from Thana Qila Road (its pin snapped onto a lane, P2-1170): that station.
+	var q := _wake(w, "thana_qila_road")
+	t.ok(not is_nan(float(q.h)) and not is_nan(float(q.y)), "a snapped pin carries its lane height and heading")
 	var by_qila := _at(float(q.x) + 30.0, float(q.z))
 	w.restore(1, P0)
 	_run_end(w, 4 * HZ, {"player": by_qila, "officer_m": 1.0, "stopped": true})
@@ -269,7 +270,7 @@ func test_outcome_wake_and_save_ledger() -> void:
 	t.ok(int(save.state_of("driver").wanted) == 0 and w.level() == 0 and w.outcome().is_empty(), "wanted 0 after the wake")
 	# Wasted at level 0 by the Shanti Seva hospital: the hospital, 10 percent, guns kept.
 	save.apply_lead("driver", {"weapons": ["pistol"]})
-	var h := Geo.geo_to_world(28.6320, 77.2030)
+	var h := _wake(w, "shanti_seva")
 	t.ok(_run_end(w, 2, {"player": _at(float(h.x), float(h.z) - 20.0), "health": 0.0}) == 1, "health 0: wasted at once")
 	t.ok(w.outcome().kind == "wasted" and w.outcome().wake.id == "shanti_seva", "wasted: the nearest hospital (%s)" % w.outcome().wake.id)
 	var r2 := w.settle(save, "driver")
@@ -284,6 +285,13 @@ func test_outcome_wake_and_save_ledger() -> void:
 	_run_end(w, 4 * HZ, {"player": P0, "officer_m": 1.0, "stopped": true})
 	var r3 := w.settle(poor, "driver")
 	t.ok(int(r3.lost) == 0 and poor.money("driver") == 5 and poor.last_error == "", "Rs 5: nothing lost, no ledger error")
+
+
+func _wake(w: Wanted, id: String) -> Dictionary:
+	for r: Dictionary in w.wakes:
+		if r.id == id:
+			return r
+	return {"x": 0.0, "z": 0.0, "y": NAN, "h": NAN}
 
 
 # ---- data --------------------------------------------------------------------------------------------------------
@@ -311,9 +319,11 @@ func test_data_rows_and_check() -> void:
 	bad.outcome.moneyShare = 2.0
 	bad.stations = []
 	bad.hospitals[0].erase("lat")
+	bad.hospitals[1].erase("h")
 	var got := " | ".join(PackedStringArray(Wanted.validate(bad)))
 	for want: String in ["levels[1].radiusM", "levels[2]: level must be 3", "maxLevel", "crimes.assault", "witness.callS",
-			"outcome.moneyShare: at most 1", "stations: at least one", "hospitals[0]"]:
+			"outcome.moneyShare: at most 1", "stations: at least one", "hospitals[0]",
+			"hospitals[1]: a snapped row needs x, z and h"]:
 		t.ok(got.contains(want), "validate names %s (%s)" % [want, got])
 	# The response rows the pursuit task reads.
 	w.restore(1, P0)

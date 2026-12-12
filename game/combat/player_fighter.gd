@@ -352,6 +352,30 @@ func _arm() -> void:
 		_card()
 
 
+## Up again (P2-1170, the busted and wasted wake; missions/actors/fight_actors.gd's retry): the core's fighter on its
+## feet with `health` (its full health when negative), out of any move, knockdown or knockout, the body's pose cleared;
+## a weapon in hand that `drop` names (the guns a bust takes) goes back to fists.
+func revive(drop: Array = [], health := -1.0) -> void:
+	var f: Object = host.core.fighter(ID) if host != null else null
+	if f == null:
+		return
+	f.health = float(f.max_health) if health < 0.0 else clampf(health, 1.0, float(f.max_health))
+	f.phase = "idle"
+	f.phase_left = 0
+	f.move = -1
+	f.knocked_out = false
+	f.hits.clear()
+	if str(f.weapon) in drop:
+		f.weapon = "fists"
+		f.rounds = 0
+	down = false
+	if character != null:
+		Moves.act(character, "")
+		character.health = f.health
+		character.health_max = f.max_health
+	_card()
+
+
 ## The weapon card: fists, lowered while the player stands in a no-combat zone (P2-1165).
 func _card() -> void:
 	var hud := get_node_or_null("/root/Hud")

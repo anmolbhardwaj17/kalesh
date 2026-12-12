@@ -15,7 +15,6 @@ extends RefCounted
 
 const Pool := preload("res://combat/fighter_pool.gd")
 const Kinds := preload("res://missions/fight_kinds.gd")
-const Moves := preload("res://combat/combat_moves.gd")
 const PLAYER := "player"
 
 var tree: SceneTree
@@ -234,22 +233,14 @@ func restore(s: Dictionary) -> void:
 
 ## The player's fighter on its feet with this health (combat('reset')'s staging, the game's own retry).
 func _player_up(h: Node, health: float) -> void:
-	var f: Object = h.core.fighter(PLAYER)
-	if f == null:
-		return
-	f.health = clampf(health, 1.0, float(f.max_health))
-	f.phase = "idle"
-	f.phase_left = 0
-	f.move = -1
-	f.knocked_out = false
-	f.hits.clear()
 	var pf := player_fighter()
-	if pf != null:
-		pf.down = false
-		if pf.character != null:
-			Moves.act(pf.character, "")
-			pf.character.health = f.health
-			pf.character.health_max = f.max_health
+	if pf != null and pf.has_method("revive"):
+		pf.revive([], health)
+		return
+	var f: Object = h.core.fighter(PLAYER)
+	if f != null:
+		f.health = clampf(health, 1.0, float(f.max_health))
+		f.phase = "idle"
 
 
 func _mark() -> void:

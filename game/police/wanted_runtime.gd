@@ -19,8 +19,9 @@
 ##                 core's witness callable (this runtime's sight)
 ##   shot_public   the player's shot (combat:shot): heard at once (wanted_core.gd `heard`: raises without a SEEN state
 ##                 unless a unit sees the player), near_police when any unit stands within SIGHT_M (+2, else +1)
-## Witness calls come with the witness task (P2-1182): no event here names witnesses yet. Wasted (health) is the outcome
-## task's to pass (P2-1170).
+## Witness calls come with the witness task (P2-1182): no event here names witnesses yet. P2-1170: the core gets the
+## player's fighter health (0: wasted); the outcome is played by `wake` (police/wanted_wake.gd, a child stepped after
+## the core): the card, the fade, the wake pin, the money and the autosave, or the mission's fail inside a mission.
 ## P2-1168: busted. Each tick the core gets officer_m (the nearest officer unit's flat distance; none while the player
 ## stands in a no-combat zone), stopped (the player on foot under busted.stoppedMS) and down (the player's fighter
 ## down); bust_info() keeps the count's start, the busted tick and the seconds held. The foot police (foot_police.gd, a
@@ -33,6 +34,7 @@ extends Node
 
 const Core := preload("res://police/wanted_core.gd")
 const Foot := preload("res://police/foot_police.gd")
+const Wake := preload("res://police/wanted_wake.gd")
 const SIGHT_M := 40.0
 const CONE_DEG := 120.0
 const EYE_M := 1.6
@@ -59,6 +61,7 @@ var _t := 0.0
 var _hud_last := {}
 var _connected := false
 var foot: Node = null
+var wake: Node = null
 ## The player's feet when a unit last saw him or a crime was reported (world metres).
 var last_seen := Vector3.INF
 ## The busted count: {startT (the sim time it began, -1 none), heldS, bustedT, bustedHeldS, bustedTicks, last (the last
@@ -88,6 +91,11 @@ func _ready() -> void:
 		foot = Foot.new()
 		foot.setup(self, core.data)
 		add_child(foot)
+	if wake == null:
+		wake = Wake.new()
+		wake.name = "Wake"
+		wake.setup(self)
+		add_child(wake)
 	var clock := get_node_or_null("/root/SimClock")
 	if clock != null and not _connected:
 		clock.sim_tick.connect(step)
@@ -119,6 +127,8 @@ func reset() -> void:
 	_hold_ticks = 0
 	if foot != null:
 		foot.reset()
+	if wake != null:
+		wake.reset()
 	attackers.clear()
 	_incident.clear()
 	known.clear()
@@ -207,6 +217,8 @@ func step(dt: float) -> void:
 		known.clear()
 	if foot != null:
 		foot.step(dt, me, core)
+	if wake != null:
+		wake.step(dt, _t)
 	_push_hud()
 	tick_us = Time.get_ticks_usec() - t0
 
@@ -305,6 +317,8 @@ func _busted_inputs(me: Dictionary, s: Dictionary) -> void:
 	s["stopped"] = not bool(me.driving) and float(me.get("speed", 0.0)) < float(b.get("stoppedMS", 0.5))
 	var pf: Object = host.core.fighter(PLAYER) if host != null else null
 	s["down"] = pf != null and str(pf.phase) == "down"
+	if pf != null:
+		s["health"] = float(pf.health)
 	var quiet: bool = host != null and host.core.protect.zone_at(_place(me.feet)) != ""
 	var best := INF
 	for u: Dictionary in units:
@@ -472,4 +486,4 @@ func info() -> Dictionary:
 		"seenBy": seen_by.duplicate(), "units": us, "crimes": crimes.duplicate(true), "hud": _hud_last.duplicate(true),
 		"known": known.keys(), "t": snappedf(_t, 0.001), "tickUs": tick_us, "bust": bust.duplicate(true),
 		"holdS": snappedf(core.hold(), 0.0001), "outcome": core.outcome(),
-		"footUs": foot.tick_us if foot != null else 0}
+		"footUs": foot.tick_us if foot != null else 0, "wake": wake.info() if wake != null else {}}

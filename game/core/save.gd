@@ -378,7 +378,7 @@ func to_progress() -> Dictionary:
 		var r: Dictionary = data.leads[l]
 		var book: Array = r.ledger
 		leads[l] = {"look": r.look, "place": r.place, "vehicle": r.vehicle, "money": int(r.money), "health": r.health,
-			"wanted": int(r.wanted), "chapter": r.chapter, "ledgerCount": book.size(),
+			"wanted": int(r.wanted), "weapons": (r.weapons as Array).duplicate(true), "chapter": r.chapter, "ledgerCount": book.size(),
 			"lastLedger": book.back() if not book.is_empty() else null}
 	var sh: Dictionary = data.shared
 	return {

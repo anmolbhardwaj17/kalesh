@@ -83,3 +83,43 @@ func test_heard_escape_counts() -> void:
 		w.tick(1.0 / 60.0, out)
 		n += 1
 	t.ok(n == 900, "cleared after %d ticks outside 150 m (want 900, 15 s)" % n)
+
+
+## P2-1170: the wake's pure parts. Outside a mission an outcome fades (1 s to black), moves on the black and rises in
+## 0.6 s; inside a mission (starting, running, failed, retrying) it is the mission's fail; the card's title is in at 0.25 s.
+func test_wake_phases_and_black() -> void:
+	const Wake := preload("res://police/wanted_wake.gd")
+	const Card := preload("res://ui/hud/wake_card.gd")
+	t.ok(Wake.phase_of("", "") == "", "no outcome: nothing")
+	t.ok(Wake.phase_of("busted", "") == "fade" and Wake.phase_of("wasted", "completed") == "fade"
+		and Wake.phase_of("busted", "idle") == "fade", "outside a mission: the wake")
+	for st: String in ["starting", "running", "failed", "retrying"]:
+		t.ok(Wake.phase_of("busted", st) == "mission" and Wake.phase_of("wasted", st) == "mission", "mission %s: its fail" % st)
+	t.near(Wake.black_at("fade", 0.0), 0.0, 1e-6, "the fade starts clear")
+	t.near(Wake.black_at("fade", 0.5), 0.5, 1e-6, "half black at 0.5 s")
+	t.near(Wake.black_at("fade", 1.2), 1.0, 1e-6, "black at 1 s and after")
+	t.near(Wake.black_at("move", 0.0), 1.0, 1e-6, "black while the player is moved")
+	t.near(Wake.black_at("rise", 0.3), 0.5, 1e-6, "the black lifts over 0.6 s")
+	t.near(Wake.black_at("rise", 0.7), 0.0, 1e-6, "clear after the rise")
+	t.near(Wake.black_at("", 0.0), 0.0, 1e-6, "clear with no phase")
+	t.near(Card.title_alpha(0.0), 0.0, 1e-6, "the title starts hidden")
+	t.near(Card.title_alpha(0.125), 0.5, 1e-6, "half in at 0.125 s")
+	t.near(Card.title_alpha(1.0), 1.0, 1e-6, "in by 0.25 s")
+
+
+## The card in the tree: the words from ui.csv, in the hud_cover group while shown, out of it once hidden.
+func test_wake_card_words() -> void:
+	const Card := preload("res://ui/hud/wake_card.gd")
+	var c := Card.new()
+	tree.root.add_child(c)
+	c.show_card("busted")
+	var i: Dictionary = c.info()
+	t.ok(i.visible and i.title == "Busted" and String(i.sub).contains("station") and c.is_in_group("hud_cover"),
+		"busted: 'Busted' and its line, covering the HUD (%s)" % [i])
+	c.step(0.5, 0.5)
+	t.near(float(c.info().black), 0.5, 1e-6, "the black follows the step")
+	c.show_card("wasted")
+	t.ok(c.info().title == "Wasted" and String(c.info().sub).contains("hospital"), "wasted: 'Wasted' and its line")
+	c.hide_card()
+	t.ok(not c.visible and not c.is_in_group("hud_cover"), "hidden: off the HUD cover")
+	c.free()

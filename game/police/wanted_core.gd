@@ -50,7 +50,8 @@ var frame: Frame = null
 var events: Array[Dictionary] = []
 ## Callable(type: String, data: Dictionary); unset in tests that read `events`.
 var sink := Callable()
-## [{id, name, kind, block, x, z}] of the stations and the hospitals (centre block metres).
+## [{id, name, kind, block, x, z, y, h}] of the stations and the hospitals (centre block metres; y the lane's world height
+## and h its compass heading in radians when the row was snapped, NAN otherwise).
 var wakes: Array[Dictionary] = []
 
 var _level := 0
@@ -74,8 +75,12 @@ func _init(rules: Dictionary = {}) -> void:
 	for kind: String in ["stations", "hospitals"]:
 		for r: Dictionary in data.get(kind, []):
 			var p := Geo.geo_to_world(float(r.get("lat", 0.0)), float(r.get("lon", 0.0)))
+			# P2-1170 (R-249): a row snapped onto a lane of the bake (tools/police/wake_pins.mjs) carries x, z, y and h
+			if _num(r.get("x")) and _num(r.get("z")):
+				p = {"x": float(r.x), "z": float(r.get("z", 0.0))}
 			wakes.append({"id": String(r.get("id", "")), "name": String(r.get("name", "")),
-				"kind": "station" if kind == "stations" else "hospital", "block": "centre", "x": p.x, "z": p.z})
+				"kind": "station" if kind == "stations" else "hospital", "block": "centre", "x": p.x, "z": p.z,
+				"y": float(r.get("y", NAN)), "h": float(r.get("h", NAN))})
 
 
 static func load_rules(path: String = PATH) -> Dictionary:
@@ -423,7 +428,13 @@ static func validate(d: Dictionary) -> Array[String]:
 			if not r is Dictionary or String((r as Dictionary).get("id", "")) == "" \
 					or not (r.get("lat") is float and r.get("lon") is float):
 				errs.append("%s[%d]: needs id, lat and lon" % [kind, i])
+			elif (r as Dictionary).has("x") and not (_num(r.get("x")) and _num(r.get("z")) and _num(r.get("h"))):
+				errs.append("%s[%d]: a snapped row needs x, z and h numbers (tools/police/wake_pins.mjs)" % [kind, i])
 	return errs
+
+
+static func _num(v: Variant) -> bool:
+	return v is int or v is float
 
 
 static func _pos(v: Variant) -> bool:

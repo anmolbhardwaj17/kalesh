@@ -12,6 +12,11 @@
 //         fail card says 'You were beaten'; mission('retry') returns control at the start checkpoint in under 3 s of
 //         sim, the player's health full (R-050), the player up and walking, every thug back at its place with full
 //         health. Shots gp_fgt0_down_card, gp_fgt0_retry_back.
+//   busted (P2-1170) the player lands one punch on a thug in the officer's sight (level 1), walks back to the officer
+//         (move_back) and stands blocking (hold block) by him: busted is a fail of the whole drill, so mission:fail
+//         names fail_m04_busted and the card says 'The police got you'; no wake plays (wanted('info').wake.count
+//         unchanged) and the money is unchanged; mission('retry') returns control at the start checkpoint in under 3 s
+//         of sim with the level 0 and the money unchanged. Shots gp_fgt0_busted_card, gp_fgt0_busted_retry.
 const S = window.__sim;
 const D = S.D;
 const P = window.__scriptParams || {};
@@ -47,6 +52,96 @@ S.log('start', out.start);
 if (Object.keys(f0.fighters).length !== 4) problems.push(`the drill stands ${Object.keys(f0.fighters).length} fighters (want 3 thugs and the officer)`);
 // the thugs' places in FGT0.json (plain world metres)
 const spawn = { thug_a: { pos: [746.36, -4354.02] }, thug_b: { pos: [747.54, -4350.09] }, thug_c: { pos: [745.93, -4346.32] } };
+
+if (PART === 'busted') {
+  await bustedPart();
+  await D.mission('quit');
+  await D.wanted('reset');
+  await D.wanted('police', { on: true });
+  await D.combat('reset');
+  S.log('result', out);
+  return problems.length ? S.failed(problems.join('; '), out) : S.ok(out);
+}
+async function bustedPart() {
+  const money0 = D.state().progress.leads[D.state().progress.lead].money;
+  const wake0 = ((await D.wanted('info')).wake || {}).count || 0;
+  const tb = now();
+  // one landed punch in the officer's sight: level 1
+  let w = await D.wanted('info');
+  while (w.level < 1) {
+    const fs = ms().fight.fighters;
+    const p = (await D.foot('info')).pos;
+    const near = THUGS.map((id) => fs[id]).filter((f) => f && f.pos).map((f) => Math.hypot(f.pos[0] - p[0], f.pos[1] - p[2]));
+    if (near.length && Math.min(...near) <= 1.6) {
+      D.input('attack', true);
+      await S.waitSim(0.1);
+      D.input('attack', false);
+      await S.waitSim(0.5);
+    } else await S.waitSim(0.1);
+    w = await D.wanted('info');
+    if (now() - tb > 20 || ms().state !== 'running') { problems.push(`no level after 20 s of the fight (level ${w.level}, state ${ms().state})`); return; }
+  }
+  out.levelS = r2(now() - tb);
+  // back to the officer (the camera looks east: move_back walks west), then stand blocking by him
+  D.input('move_back', 1);
+  const tw = now();
+  for (;;) {
+    await S.waitSim(1 / 30);
+    const o = ms().fight.fighters.officer;
+    const p = (await D.foot('info')).pos;
+    if (o && o.pos && Math.hypot(o.pos[0] - p[0], o.pos[1] - p[2]) <= 1.8) break;
+    if (now() - tw > 15 || ms().state !== 'running') break;
+  }
+  D.input('move_back', 0);
+  D.input('block', true);
+  const ts = now();
+  for (;;) {
+    await S.waitSim(0.1);
+    if (ms().state !== 'running' || now() - ts > 60) break;
+  }
+  D.input('block', false);
+  const m = ms();
+  out.fail = { s: r2(now() - ts), state: m.state, reason: m.reason, checkpoint: m.checkpoint, objective: m.objective };
+  S.log('busted fail', out.fail);
+  if (m.state !== 'failed' || m.reason !== 'fail_m04_busted') { problems.push(`the drill did not fail busted: ${JSON.stringify(out.fail)}`); return; }
+  await S.frames(45);
+  const card = ms().card || {};
+  const words = [card.title, card.sub, ...(card.lines || [])].join(' | ');
+  out.card = { visible: card.visible, kind: card.kind, words };
+  if (!/The police got you/.test(words)) problems.push(`the fail card says '${words}' (want 'The police got you')`);
+  await S.shot('gp_fgt0_busted_card');
+  const wk = (await D.wanted('info')).wake || {};
+  if ((wk.count || 0) !== wake0) problems.push(`a wake played inside the drill (count ${wake0} -> ${wk.count})`);
+  const tr = now();
+  await D.mission('retry');
+  let back = null;
+  await S.until(() => {
+    const mm = ms();
+    if (mm && mm.state === 'running' && mm.fight && mm.fight.playerHealth >= 100 && !mm.fight.playerOut) {
+      back = back ?? now();
+      return true;
+    }
+    return false;
+  }, { sim: 5, label: 'control back after the retry' });
+  await S.waitSim(0.1);
+  const after = await D.wanted('info');
+  const mm = ms();
+  const money1 = D.state().progress.leads[D.state().progress.lead].money;
+  out.retry = { backS: r2(back - tr), checkpoint: mm.checkpoint, objective: mm.objective, level: after.level, outcome: after.outcome, money0, money1, wakeCount: (after.wake || {}).count };
+  S.log('busted retry', out.retry);
+  if (!(out.retry.backS < 3)) problems.push(`control came back ${out.retry.backS} s of sim after the retry (want under 3)`);
+  if (mm.checkpoint !== 'start' || mm.objective !== 0) problems.push(`the retry went to ${mm.checkpoint} objective ${mm.objective} (want the start)`);
+  if (after.level !== 0 || (after.outcome && after.outcome.kind)) problems.push(`after the retry: level ${after.level}, outcome ${JSON.stringify(after.outcome)} (want 0, none)`);
+  if (money1 !== money0) problems.push(`money ${money0} -> ${money1} inside the drill (want unchanged)`);
+  await S.shot('gp_fgt0_busted_retry');
+  const p0 = (await D.foot('info')).pos;
+  D.input('move_back', 1);
+  await S.waitSim(1.0);
+  D.input('move_back', 0);
+  const p1 = (await D.foot('info')).pos;
+  out.retry.walkedM = r2(Math.hypot(p1[0] - p0[0], p1[2] - p0[2]));
+  if (!(out.retry.walkedM > 1)) problems.push(`the player walked ${out.retry.walkedM} m in 1 s after the retry`);
+}
 
 await D.combat('pilot', { style: PART === 'down' ? 'noblock' : 'full', limitS: 80, ids: THUGS });
 let shot = false;
