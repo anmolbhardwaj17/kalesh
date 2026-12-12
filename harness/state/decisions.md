@@ -2121,3 +2121,7 @@ By: planner on Fable, replan RP-199.
 ## 2026-12-12 P2X-012 house skills, finish side
 - Decision: house skills sound-pass, grade-game-footage and titles added to cutroom/skills, each under 6 KB with sources and 3 eval cases; the skills test now requires all six. Where REELS.md is stricter (a 2 to 3 s title hold, no box behind a title) the house rule wins, as each skill says.
 - Why: the film plan section 10 gives the finisher and sound designer roles short craft notes with numbers.
+
+## 2026-12-12 P2X-013 the film crew is five maker files in the package
+- Decision: five project-agnostic maker files in cutroom/agents/ (showrunner, dp, editor, sound, finisher; model opus; headings Stage, Inputs, Output, Skills, Never, Self-check; skills from crew/roles.json). cutroom/bin/sync-agents.mjs copies them to .claude/agents/cutroom-<role>.md under a generated header: edit the package file and sync, never a copy. cutroom brief names the agent to spawn. director.md and editor.md are removed; their Kalesh lines live in harness/film/PROJECT_NOTES.md, a house rule file of the config, which lists where every old line went. REELS.md roles, rule rows re_makers_never_score, ci_line_five_drafts, re_formats_rotate and re_ten_steps, the judged_by of 25 reel rows and the digest line rl_process now name the crew roles.
+- Why: VIDEO_ENGINE_PLAN.md section 3 (the crew table) and section 8 ("Generic crew files in the package. Their Kalesh lines go to harness/film/PROJECT_NOTES.md"), approved by the owner on 2026-12-11.
