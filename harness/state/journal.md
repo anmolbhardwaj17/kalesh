@@ -4264,3 +4264,7 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 05:15 order set: P2-1191, P2-1132, P2-1113, P2-1086
 - 2026-12-12 05:15 [P2-1132] edited: desc+, accept
 - 2026-12-12 05:16 [P2-1191] start (attempt 1): Frame ring overlaps on the space ledger: side by side lanes on f:s1841 and the f:jf4962.0 merge onto f:s1578.3
+- 2026-12-12 05:36 [P2X-009] done: Kalesh capture adapter: harness/film/adapter (index contract, shots, lock per shot) with the Godot capture code moved by git mv, harness/bin/film.mjs CLI, harness/film/cutroom.config.json; reel.mjs, motion.mjs, compose.mjs, harness/motion removed. Scout through the contract: movers 20 and 26 at pd01_market_fp_n, sheet read. 5 s push at pd01_stand: previs render 6.47 s vs final 95.08 s (0.068); final 174 frames with 12 handles each side, 0 repeated. One lock pair per shot. 339 vitest. check:merge OK 94a8fef26.
+- 2026-12-12 05:36 refine R-341 added from P2X-009 [3m] film: frames 0 and 1 of a plate show far-LOD blob autos at pd01_stand; clean from frame 2, shot starts at frame 12
+- 2026-12-12 05:36 refine R-342 added from P2X-009 [check] film: Remotion packages are still root dependencies with no user left
+- 2026-12-12 05:36 refine R-343 added from P2X-009 [check] film: still name reel.mjs and motion.mjs in text

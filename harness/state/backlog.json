@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-11T23:46:27.251Z",
+  "updated": "2026-12-12T00:06:49.316Z",
   "phases": [
     {
       "id": "P0",
@@ -42485,14 +42485,17 @@
       "agent": "builder",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [],
       "created": "2026-12-11T14:48:45.384Z",
       "type": "tooling",
       "lane": "reel",
       "order": 120,
-      "started": "2026-12-11T23:41:43.356Z"
+      "started": "2026-12-11T23:41:43.356Z",
+      "done": "2026-12-12T00:06:49.296Z",
+      "summary": "Kalesh capture adapter: harness/film/adapter (index contract, shots, lock per shot) with the Godot capture code moved by git mv, harness/bin/film.mjs CLI, harness/film/cutroom.config.json; reel.mjs, motion.mjs, compose.mjs, harness/motion removed. Scout through the contract: movers 20 and 26 at pd01_market_fp_n, sheet read. 5 s push at pd01_stand: previs render 6.47 s vs final 95.08 s (0.068); final 174 frames with 12 handles each side, 0 repeated. One lock pair per shot. 339 vitest. check:merge OK 94a8fef26.",
+      "commit": "31aaf86f5"
     },
     {
       "id": "P2X-010",
