@@ -4491,7 +4491,11 @@
       "where": "wanted_runtime",
       "what": "officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's",
       "from": "P2-1166",
-      "state": "open"
+      "state": "closed",
+      "closed": {
+        "at": "2026-12-12T03:04:42.851Z",
+        "by": "P2-1168"
+      }
     },
     {
       "id": "R-357",
