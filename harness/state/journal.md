@@ -4314,3 +4314,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 08:34 refine R-364 added from P2-1168 [check] police: only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post)
 - 2026-12-12 08:34 refine R-365 added from P2-1168 [check] police: the footpath search after losing sight is built but no scenario drives it
 - 2026-12-12 08:34 refine R-356 closed by P2-1168
+- 2026-12-12 08:34 refine R-248 closed by P2-1168

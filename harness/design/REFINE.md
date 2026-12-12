@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 365 (open 318, closed 47). Open by sev: car 35, 10m 78, 3m 48, perf 29, check 128.
+Rows: 365 (open 317, closed 48). Open by sev: car 35, 10m 78, 3m 48, perf 29, check 127.
 
 ## How to use it
 
@@ -23,11 +23,11 @@ None: no system has 2 open rows of one class.
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 11 (check 11)
-- combat: 8 (10m 1, 3m 2, check 5)
 - film: 8 (10m 1, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
 - police: 8 (10m 3, perf 1, check 4)
 - props: 8 (10m 2, 3m 4, check 2)
+- combat: 7 (10m 1, 3m 2, check 4)
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat anim: 5 (10m 3, 3m 2)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (318)
+## Open rows (317)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -315,7 +315,6 @@ None: no system has 2 open rows of one class.
 | R-242 | 12-11 | self | combat | - | check | combat.json | numbers GAME.md does not give (limb 0.75x, regen 10 a second, knockdown 1.6 s, 12 ticks between shots, reload 1.5 s, fist and lathi move ticks) need a playtest feel check | P2-1144 |
 | R-243 | 12-11 | self | world registry | - | check | pilot | Sunehri Masjid has no footprint and the National War Memorial has no entry; Bangla Sahib, Hanuman Mandir, Fatehpuri Masjid, Gauri Shankar and Sacred Heart are missing from the registry, so they have no no-combat zones | P2-1145 |
 | R-245 | 12-11 | self | content | - | check | cue lead:wrong:civilian_hurt | no line rows or voice ids exist for the cue yet | P2-1145 |
-| R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 |
 | R-249 | 12-11 | self | police | - | check | wanted.json stations, hospitals | wake points are hand-picked near the slice districts; snap each to a lane or footpath of the bake and check it lies inside the pilot outline (P3-031) | P2-1147 |
 | R-250 | 12-11 | self | traffic | - | perf | frame f:jf4962/63 | runs .0 and .4 stay at 4 grants a minute with every approach saturated (P2-1156 carries the 20 s and 30 s bars) | P2-1140 |
 | R-251 | 12-11 | self | hud | - | 3m | pause menu HUD page | grey page with no Paused header; the final look is refine work | P2-1148 |
@@ -433,7 +432,7 @@ None: no system has 2 open rows of one class.
 | R-364 | 12-12 | self | police | - | check | coverage | only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post) | P2-1168 |
 | R-365 | 12-12 | self | police | - | check | search | the footpath search after losing sight is built but no scenario drives it | P2-1168 |
 
-## Closed rows (47)
+## Closed rows (48)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From | Closed |
 |---|---|---|---|---|---|---|---|---|---|
@@ -483,6 +482,7 @@ None: no system has 2 open rows of one class.
 | R-244 | 12-11 | self | combat | - | check | Raj Ghat zone | the zone uses the whole 65 ha park outline; confirm in play it does not spill onto the Ring Road | P2-1145 | 12-12 by P2-1165 |
 | R-246 | 12-11 | self | combat | - | check | fighter_brain.gd | 581 of 600 lines; P3-029 should split out the event reactions before adding more | P2-1146 | 12-11 by P2-1163 |
 | R-247 | 12-11 | self | combat | - | check | fighter_brain | two attackers land about 200 hits on the test player in 60 s; check thug damage pacing in play (P3-029) | P2-1146 | 12-11 by P2-1163 |
+| R-248 | 12-11 | self | combat | - | check | fighter_brain | nothing ends an arrest yet; the busted after 3 s held count belongs to the wanted core (P2-1147) and P3-031 | P2-1146 | 12-12 by P2-1168 |
 | R-356 | 12-12 | self | police | - | check | wanted_runtime | officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's | P2-1166 | 12-12 by P2-1168 |
 
 ## Notes
