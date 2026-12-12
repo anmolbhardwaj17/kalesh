@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { lutTexts, LOOKS_DIR } from '../film/style/looks/make_luts.mjs';
-import { readLook } from '../../cutroom/src/finish.mjs';
-import { sampleCube } from '../../cutroom/src/lut.mjs';
+import { lutTexts, LOOKS_DIR } from './make_luts.mjs';
+import { readLook } from '../../../../cutroom/src/finish.mjs';
+import { sampleCube } from '../../../../cutroom/src/lut.mjs';
 import { crimeLut, cleanLut, LUT_NAMES, gradeArgs } from './grade.mjs';
 
 describe('grade', () => {

@@ -127,6 +127,12 @@ export async function exclusive(label = 'cost measure') {
   return release;
 }
 
+/** P2X-009: the owner record of every held slot ([{slot, pid, label, at, cwd}]), for a caller that must not start
+ *  while a certain run holds the lock (the film capture refuses during a window run). */
+export function slotOwners() {
+  return Array.from({ length: SLOTS }, (_, k) => readOwner(lockDir(k))).map((o, slot) => (o ? { ...o, slot } : null)).filter(Boolean);
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const i = process.argv.indexOf('--');
   const cmd = i >= 0 ? process.argv.slice(i + 1) : [];

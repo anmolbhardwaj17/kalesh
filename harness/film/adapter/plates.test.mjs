@@ -1,4 +1,4 @@
-// P2-488: harness/cine/plates.mjs renders a 2 s plate from a fixture shot (harness/fixtures/reel/plate_storyboard.json:
+// P2-488: harness/film/adapter/plates.mjs renders a 2 s plate from a fixture shot (harness/fixtures/reel/plate_storyboard.json:
 // a still test card with a slow push, so it needs no baked tiles) through Movie Maker on the old 60 fps path (blur
 // false, kept for tests), small, into a scratch folder, and writes plates.json with exactly 120 frames; then the scout
 // stills of its two keys. P2-490: the same shot as a motion blur plate (240 fps blended to 30) has 60 frames and a
@@ -8,10 +8,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findGodot } from '../bin/godot.mjs';
+import { findGodot } from '../../bin/godot.mjs';
 import { frameCount, grabFrame, probeAudio, videoSeconds } from './ff.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const haveGodot = !!findGodot().path && process.env.HARNESS_SKIP_RENDER_TESTS !== '1';
 
 describe.skipIf(!haveGodot)('plate render (needs the Godot engine)', () => {
@@ -39,7 +39,7 @@ describe.skipIf(!haveGodot)('plate render (needs the Godot engine)', () => {
       for (const x of sc.stills) expect(fs.statSync(x.file).size).toBeGreaterThan(1000);
       expect(fs.existsSync(sc.sheet)).toBe(true);
       const ov = path.join(ROOT, 'game', 'override.cfg'); // our render size file is gone after the render
-      expect(fs.existsSync(ov) && fs.readFileSync(ov, 'utf8').includes('harness/cine/plates.mjs')).toBe(false);
+      expect(fs.existsSync(ov) && fs.readFileSync(ov, 'utf8').includes('harness/film/adapter/plates.mjs')).toBe(false);
     } finally { fs.rmSync(work, { recursive: true, force: true }); }
   }, 300000);
 

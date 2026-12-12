@@ -11,7 +11,7 @@ import {
   tierOf, zonesFromBlocks, syncZones, checkZones, examStatus, newestReport, finalRefusal, blendRefusal, markFinal, markBlockout, zoneStates,
   zoneCounts, zoneLine, zonesView, readBlocks, dashboardZones, JUDGE_AGENT_REL, checkDistrictZones, districtZonesFromMap,
 } from './zones.mjs';
-import { validateStoryboard } from './reel_lib.mjs';
+import { validateStoryboard } from '../film/adapter/reel_lib.mjs';
 import { copyZones } from './playcopy.mjs';
 import { openBrowser, PAGE_HOOK_MS, setupClock, startDashboard, teardown } from './pagetest.mjs';
 import { freePort } from './godotclient.mjs';

@@ -1,11 +1,11 @@
 // Writes the two Kalesh look LUTs (crime.cube, clean.cube, 33 points a side) beside this file from the curves of the
-// old reel grade (harness/cine/grade.mjs), so the cutroom finish grades with exactly what the reels used. The looks
-// that name them are crime.json and clean.json here. harness/cine/grade.test.mjs fails when a committed .cube drifts
+// old reel grade (grade.mjs here), so the cutroom finish grades with exactly what the reels used. The looks
+// that name them are crime.json and clean.json here. grade.test.mjs here fails when a committed .cube drifts
 // from its curve. Run: node harness/film/style/looks/make_luts.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LUTS } from '../../../cine/grade.mjs';
+import { LUTS } from './grade.mjs';
 
 export const LOOKS_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const LUT_SIZE = 33;
