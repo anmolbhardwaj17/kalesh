@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 357 (open 311, closed 46). Open by sev: car 35, 10m 73, 3m 48, perf 29, check 126.
+Rows: 360 (open 314, closed 46). Open by sev: car 35, 10m 76, 3m 48, perf 29, check 126.
 
 ## How to use it
 
@@ -19,7 +19,7 @@ None: no system has 2 open rows of one class.
 
 ## Open rows by system
 
-- hud: 48 (10m 29, 3m 10, perf 1, check 8)
+- hud: 51 (10m 32, 3m 10, perf 1, check 8)
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 11 (check 11)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (311)
+## Open rows (314)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -425,6 +425,9 @@ None: no system has 2 open rows of one class.
 | R-355 | 12-12 | self | hud | - | 10m | wanted corner | the police blue #5C9BFF is our own pick, the spec names no searching colour; owner check at the next playtest | P2-1166 |
 | R-356 | 12-12 | self | police | - | check | wanted_runtime | officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's | P2-1166 |
 | R-357 | 12-12 | self | combat | - | 10m | player pistol | the pistol is a stand-in until P2-1171 | P2-1166 |
+| R-358 | 12-12 | self | hud | - | 10m | minimap police | the officer dot has no glow and touches the arrow disc, so it reads as a blip more than as police | P2-1167 |
+| R-359 | 12-12 | self | hud | - | 10m | minimap search | the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest | P2-1167 |
+| R-360 | 12-12 | self | hud | - | 10m | compass | the police tint on the small faint letters is hard to see in a still | P2-1167 |
 
 ## Closed rows (46)
 

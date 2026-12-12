@@ -4504,6 +4504,42 @@
       "what": "the pistol is a stand-in until P2-1171",
       "from": "P2-1166",
       "state": "open"
+    },
+    {
+      "id": "R-358",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "minimap police",
+      "what": "the officer dot has no glow and touches the arrow disc, so it reads as a blip more than as police",
+      "from": "P2-1167",
+      "state": "open"
+    },
+    {
+      "id": "R-359",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "minimap search",
+      "what": "the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest",
+      "from": "P2-1167",
+      "state": "open"
+    },
+    {
+      "id": "R-360",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "hud",
+      "class": "",
+      "sev": "10m",
+      "where": "compass",
+      "what": "the police tint on the small faint letters is hard to see in a still",
+      "from": "P2-1167",
+      "state": "open"
     }
   ],
   "notes": [
