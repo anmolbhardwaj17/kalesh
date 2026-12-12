@@ -27,3 +27,6 @@ Merge bar: works in its named view with real inputs (shot read), its own tests p
 
 How to work: builders Opus, 90 min time-box, task.mjs brief pasted unchanged, extra lines after it. agents.mjs set <name> --lane main|lane2 --role builder --task <id> --what "..." at spawn, clear at merge. One PR per task, merge commit, link the PR. gh pr merge --delete-branch switches that checkout to main: switch back as needed. keepshot and playcopy after visible merges (progress shots go to main). Commit state and doc changes to main through a temporary worktree when the main checkout is on a task branch. Never commit harness/requests/assets.json or public/assets/textures/tex_crowd_face_atlas.webp until Anmol decides. No Claude or Anthropic in git. Plain English, no em dashes. Never stop for a fresh session (Anmol 2026-12-10): keep working through compaction. End every turn with node harness/bin/task.mjs gate --final.
 ```
+
+## Parked 2026-12-12
+The Godot loop is parked. Work moved to the Unreal repo /Users/apple/Desktop/code/kalesh-unreal (owner chose "Switch to Unreal now"). Do not run the loop here; this repo is a read-only source. Its goal prompt: kalesh-unreal/harness/design/GOAL_PROMPT.md.
