@@ -4299,3 +4299,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 07:28 refine R-355 added from P2-1166 [10m] hud: the police blue #5C9BFF is our own pick, the spec names no searching colour; owner check at the next playtest
 - 2026-12-12 07:28 refine R-356 added from P2-1166 [check] police: officers are not made hostile at level 1 and up (brain.set_wanted); P2-1168's
 - 2026-12-12 07:28 refine R-357 added from P2-1166 [10m] combat: the pistol is a stand-in until P2-1171
+- 2026-12-12 07:28 [P2-1167] start (attempt 1): Search area on the minimap and the map screen, with the police tint on the compass
