@@ -4292,3 +4292,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 06:48 refine R-353 added from P2-1165 [10m] hud: stray world letters float on the wall (an F prompt in the thug shot, N and E on the building face in the inside shot)
 - 2026-12-12 06:48 refine R-354 added from P2-1165 [check] combat: the event list grows for the whole session (the zone counts read it)
 - 2026-12-12 06:48 refine R-244 closed by P2-1165
+- 2026-12-12 06:48 [P2-1166] start (attempt 1): Wanted in play: crimes from fights and shots, police sight, the live level on the wanted corner
