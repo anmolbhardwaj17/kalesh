@@ -90,7 +90,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 					if not o.has("id") or str(o.id) == id:
 						pool.despawn(id)
 			return await _melee(cmd, fp, c, o)
-		"fighters", "pilot", "watch", "where", "reset":
+		"fighters", "pilot", "watch", "camwatch", "where", "reset":
 			return await _fighter_probe().hook(cmd, fp, c, o)
 		"move":
 			var r: Dictionary = await _start(fp, c, o)
@@ -101,7 +101,7 @@ func hook(_method: String, a: Array) -> Dictionary:
 					await fp.ticks(1)
 				return {"ok": true, "result": _rec}
 			return {"ok": true, "result": r}
-	return {"ok": false, "error": "combat(cmd): unknown cmd %s (move, result, clear, info, spawn, swing, state, player, despawn, fighters, pilot, watch, where, reset)" % cmd}
+	return {"ok": false, "error": "combat(cmd): unknown cmd %s (move, result, clear, info, spawn, swing, state, player, despawn, fighters, pilot, watch, camwatch, where, reset)" % cmd}
 
 
 func _fighter_probe() -> Node:
