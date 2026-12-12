@@ -15,6 +15,8 @@
 ## small blood hit (never more: GAME.md "Respect rule"). Health and the regen are the core's (kinds.player); at 0 the
 ## body goes down and the event player:down is sent (the wasted outcome is a later task). The weapon card gets
 ## "fists" (Hud.set_weapon) at the first fight move on foot and is put away in a vehicle.
+## P2-1165, quiet ground (combat/zone_quiet.gd): in a no-combat zone the core refuses the attack; the first refused
+## press of an entry plays the caption line 'Not here' and the weapon card shows the weapon lowered while inside.
 ## Made by player_mode.gd setup(); active only while the player is on foot.
 extends Node
 
@@ -22,6 +24,9 @@ const Moves := preload("res://combat/combat_moves.gd")
 const Lock := preload("res://combat/combat_lock.gd")
 const Host := preload("res://combat/combat_host.gd")
 const Prompt := preload("res://combat/takedown_prompt.gd")
+const Quiet := preload("res://combat/zone_quiet.gd")
+const Words := preload("res://ui/hud/hud_words.gd")
+const LinesModel := preload("res://missions/lines_model.gd")
 const ID := "player"
 ## Ticks of calm (no move, no lock, no block) before the guard is dropped back to the locomotion.
 const GUARD_CALM := 150
@@ -50,6 +55,8 @@ var _calm := 0
 var _armed := false
 var _mode_was := ""
 var _blood: CPUParticles3D
+## The player's no-combat zone state (P2-1165).
+var quiet := Quiet.new()
 
 
 ## Joins the combat world under `parent` with the player's character.
@@ -121,6 +128,7 @@ func before(_dt: float) -> void:
 	var dodge := _edge("dodge")
 	var take := _edge("interact")
 	var block := _pressed("block")
+	_quiet_step(f)
 	_update_lock()
 	if down or f.phase == "out":
 		return
@@ -191,6 +199,9 @@ func on_event(type: String, d: Dictionary) -> void:
 			if id == ID:
 				lunged = 0.0
 				Moves.act(character, str(d.get("move", "")))
+		"combat:refused":
+			if id == ID and str(d.get("reason", "")) == "no_combat_zone":
+				_not_here(str(d.get("zone", "")))
 		"combat:out":
 			if id == ID and not down:
 				down = true
@@ -325,9 +336,32 @@ func _arm() -> void:
 	_calm = 0
 	if not _armed:
 		_armed = true
-		var hud := get_node_or_null("/root/Hud")
-		if hud != null and hud.has_method("set_weapon"):
-			hud.set_weapon({"id": "fists"})
+		_card()
+
+
+## The weapon card: fists, lowered while the player stands in a no-combat zone (P2-1165).
+func _card() -> void:
+	var hud := get_node_or_null("/root/Hud")
+	if hud != null and hud.has_method("set_weapon"):
+		hud.set_weapon({"id": "fists", "lowered": quiet.lowered()})
+
+
+## The zone the player stands in (the core's place of the last step): the card lowers and raises with it.
+func _quiet_step(f: Object) -> void:
+	if quiet.step(host.core.protect.zone_at(f.place)) != "" and _armed:
+		_card()
+
+
+## An attack refused for a no-combat zone: the card wakes lowered, and the first refusal of an entry plays 'Not here'
+## on the caption row (missions/lines.gd, the line player the subtitle reads).
+func _not_here(z: String) -> void:
+	_armed = true
+	_card()
+	if not quiet.refuse(z):
+		return
+	var lines := get_node_or_null("/root/Lines")
+	if lines != null and lines.get("model") != null:
+		lines.model.play(Quiet.line(Words.word(Quiet.KEY)), LinesModel.TALK)
 
 
 ## The guard: taken while fighting, dropped back to the locomotion when the player moves off or after GUARD_CALM.
@@ -427,7 +461,7 @@ func info() -> Dictionary:
 	var h: Variant = character.get("humanoid")
 	var acts: Variant = h.layers.actions if h != null and h.get("layers") != null else null
 	return {"state": host.core.state(ID), "lock": lock.target, "lunged": snappedf(lunged, 0.001), "down": down,
-		"armed": _armed, "shake": shake_on(), "takedown": last_takedown, "takingDown": not _td.is_empty(),
+		"armed": _armed, "quiet": quiet.info(), "shake": shake_on(), "takedown": last_takedown, "takingDown": not _td.is_empty(),
 		"dodgeTick": dodge_tick, "anim": acts.info() if acts != null else {}, "phase": str(f.phase) if f != null else "",
 		"health": character.health, "pos": [character.global_position.x, character.global_position.z],
 		"heading": float(character.motor.heading)}
