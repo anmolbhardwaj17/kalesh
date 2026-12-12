@@ -4353,3 +4353,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 16:13 refine R-379 added from P2-1169 [check] missions: no arrest move sends an arrest event yet; unit tests only until the cop arrest task
 - 2026-12-12 16:13 refine R-050 closed by P2-1169
 - 2026-12-12 16:15 [P2-1170] start (attempt 1): Busted and wasted outcomes: wake at a station or a hospital, pay 10 percent, a mission fail inside a mission
+- 2026-12-12 16:15 [P2-497] start (attempt 1): Preflight, picture: the measurable basics, each with a real case
