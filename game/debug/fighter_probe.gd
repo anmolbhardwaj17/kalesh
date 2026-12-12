@@ -55,7 +55,8 @@ func hook(cmd: String, fp: Node, c: CharacterBody3D, o: Dictionary) -> Dictionar
 			if not style in ["full", "noblock", "chase"]:
 				return {"ok": false, "error": "combat(pilot): style %s (full, noblock, chase, off)" % style}
 			pilot = Pilot.new()
-			pilot.setup(host, pool, pm, style, float(o.get("limitS", 60.0)), str(o.get("target", "")))
+			pilot.setup(host, pool, pm, style, float(o.get("limitS", 60.0)), str(o.get("target", "")),
+				o.get("ids", []) if o.get("ids") is Array else [])
 			return {"ok": true, "result": pilot.info()}
 		"watch":
 			if bool(o.get("reset", true)):

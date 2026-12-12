@@ -13,7 +13,7 @@
 ## Crimes (each a report_crime event of wanted_core.gd, from the combat host's events, combat_host.gd listeners):
 ##   assault       the player's landed melee hit on a fighter that did not attack first (no swing and no hit on the
 ##                 player from it yet), or any fight of the player's while a police unit sees the player; one per
-##                 victim per incident (a new one after ASSAULT_REPEAT_S without a hit on that victim)
+##                 incident whoever the victims (P2-1169; a new one after ASSAULT_REPEAT_S without an assault hit)
 ##   police_hurt   the player's landed hit on an officer (the officer saw it: at least 3), one per incident too
 ##   civilian_hurt and civilian_killed   the core's own crime:report (combat_protect.gd), with seen_by_police from the
 ##                 core's witness callable (this runtime's sight)
@@ -147,6 +147,12 @@ static func facing(heading: float) -> Vector3:
 
 ## The crime kind a player's landed hit on victim sends, or "": officer -> police_hurt; a fighter that attacked first ->
 ## nothing unless police see the fight; civilians and children are the core's own crime (combat_protect.gd).
+## The key of a hit's incident (P2-1169): assault is one per incident whoever the victims (a brawl with three thugs in
+## an officer's sight is assault +1, GAME.md "Police and wanted", not +3); police_hurt stays one per officer.
+static func incident_key(crime: String, victim: String) -> String:
+	return crime if crime == "assault" else crime + "|" + victim
+
+
 static func hit_crime(victim_kind: String, attacked_first: bool, police_see: bool) -> String:
 	if victim_kind in ["civilian", "child"]:
 		return ""
@@ -397,7 +403,7 @@ func _player_hit(victim: String, _d: Dictionary) -> void:
 	var crime := hit_crime(kind, attackers.has(victim), not seen_by.is_empty())
 	if crime == "":
 		return
-	var key := crime + "|" + victim
+	var key := incident_key(crime, victim)
 	var fresh := not _incident.has(key) or _t - float(_incident[key]) > ASSAULT_REPEAT_S
 	_incident[key] = _t
 	if not fresh:

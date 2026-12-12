@@ -41,6 +41,10 @@
 ##   safe_checkpoint() -> bool (optional)        true when a rolling checkpoint may be taken now
 ##   begin_objective(objective) (optional)       P2-1077: an objective begins (before its checkpoint snapshot): the
 ##                                               actors that join at it (actor `from`) spawn
+##   step_fails(dt, objective, fails) (optional) P2-1169: each running tick before the fails are checked (the fight
+##                                               facts and the timed fails of fight_kinds.gd); check() then answers
+##                                               fight, catch, arrest and lose_wanted, failing() player_down, busted,
+##                                               civilian_killed and actor_away_on_foot
 ##
 ## Events (to `sink`, a Callable(type, data), and kept in `events`): mission:start, mission:objective,
 ## mission:checkpoint, mission:fail, mission:retry, mission:skip, mission:done, mission:quit.
@@ -220,7 +224,11 @@ func _run(dt: float) -> void:
 	var o: Dictionary = _objs[index]
 	if timer_left >= 0.0:
 		timer_left = maxf(0.0, timer_left - dt)
-	var why := _failing(o)
+	var list := _fail_list(o)
+	# P2-1169: the adapter's step before the fails (the fight facts and the timed actor_away_on_foot)
+	if adapter.has_method("step_fails"):
+		adapter.step_fails(dt, o, list)
+	var why := _failing_in(o, list)
 	if why != "":
 		fail(why)
 		return
@@ -236,9 +244,18 @@ func _run(dt: float) -> void:
 
 ## The reason key of the first fail that holds now, "" when none.
 func _failing(o: Dictionary) -> String:
+	return _failing_in(o, _fail_list(o))
+
+
+## The running objective's fails, then the mission's.
+func _fail_list(o: Dictionary) -> Array:
 	var list: Array = []
 	list.append_array(o.get("fails", []))
 	list.append_array(data.get("fails", []))
+	return list
+
+
+func _failing_in(o: Dictionary, list: Array) -> String:
 	for f: Dictionary in list:
 		var when := str(f.when)
 		var hit := false

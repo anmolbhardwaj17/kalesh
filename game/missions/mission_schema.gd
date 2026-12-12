@@ -34,6 +34,11 @@
 ##            (the jeep joins from a side road), not at the start; P2-1152: entry {kind: side_arm, ahead_m: [min, max],
 ##            hold_m} on a cameo (it waits up a side arm of a junction ahead and meets the player there; `at` is where it
 ##            starts when no junction ahead has one) and riders [{seat: driver | front, look}] on a car (the people in it),
+##            P2-1169: {id, kind: fighter, fighter: thug | officer | suspect, at: {block, x, z, h}} (a fighter of the
+##            scene's fighter pool, combat/fighter_pool.gd, after the player; objectives fight, catch and arrest and the
+##            fail actor_away_on_foot name them; missions/fight_kinds.gd has the rules),
+##    seed (optional, P2-1169): the fighter brain's seed at the start and each retry (a drill's fight plays the same),
+##    drill (optional, P2-1169): true for a drill, not a story milestone; a drill needs no drive (FGT0 is on foot),
 ##    rewards: {money: {<lead>: rupees}, flag, place (district code)},
 ##    score: {kind: time, medals: {gold, silver, bronze} (seconds, gold the fastest)}}
 ##
@@ -41,6 +46,9 @@
 ##   first_goal      the first objective has a goal text key (the goal is on screen within 5 s of the start)
 ##   goal            every objective has a goal text key
 ##   drive           at least one drive objective (ride_to, escape, lose, or mode vehicle): every mission has a drive
+##                   (a drill excepted, P2-1169)
+##   fights          fight, catch and arrest name fighter actors (fight: `actors` or `actor`, n from 1 to their count);
+##                   an actor_away_on_foot fail names a fighter actor, with m and s above 0 when given
 ##   checkpoint_gap  at most MAX_GAP_S of expected play between two checkpoints (the start is one)
 ##   fail_reason     every fail has a reason key (a fail always says why in words)
 ##   route_is_advice no fail for leaving a suggested route (objectives are goals, not paths)
@@ -53,7 +61,7 @@ extends RefCounted
 ## get_in and get_out (P2-1066): done when the player is in a vehicle, or on foot.
 ## tail (P2-1143): stay with a fleeing chaser (`actor`) until it reaches its place; done with the player up with it there.
 const KINDS: Array[String] = ["go_to", "stop_at", "board", "ride_to", "drop_off", "escape", "lose", "talk", "wait",
-	"get_in", "get_out", "tail"]
+	"get_in", "get_out", "tail", "fight", "catch", "arrest", "lose_wanted"]
 ## Kinds that are a place to reach: they need a marker.
 const PLACE_KINDS: Array[String] = ["go_to", "stop_at", "ride_to", "drop_off"]
 ## Kinds that are a drive by nature; any objective with mode "vehicle" is one too.
@@ -68,7 +76,9 @@ const MIN_ROLL_S := 20.0
 const KEY_RE := "^[a-z][a-z0-9_.]*$"
 const MEDALS: Array[String] = ["gold", "silver", "bronze"]
 const LEFT_AREA := "left_area"
-const ACTOR_KINDS: Array[String] = ["vehicle", "passengers", "chaser"]
+const ACTOR_KINDS: Array[String] = ["vehicle", "passengers", "chaser", "fighter"]
+## P2-1169: the kinds of a fighter actor (combat/fighter_pool.gd KINDS).
+const FIGHTERS: Array[String] = ["thug", "officer", "suspect"]
 const CHASE_MODES: Array[String] = ["hunt", "cameo", "flee"]
 const ACTOR_VEHICLES: Array[String] = ["car", "auto", "scooter", "patrol_car"]
 
@@ -103,7 +113,7 @@ static func check(m: Variant) -> Array[Dictionary]:
 		_check_objective(o, i, ids, out)
 		if is_drive(o):
 			drive = true
-	if not drive:
+	if not drive and d.get("drill") != true:
 		out.append(_r("drive", "no drive objective: every mission has a drive that matters (a ride_to, escape or lose, or an objective with mode vehicle)"))
 	_check_fails(d.get("fails", []), "the mission", out)
 	_check_area(d, objs, out)
@@ -112,6 +122,7 @@ static func check(m: Variant) -> Array[Dictionary]:
 		if x is Dictionary and x.get("from") is String and str(x.from) != "" and not ids.has(str(x.from)):
 			out.append(_r("actors", "actor %s: from '%s' is not an objective id" % [x.get("id", "?"), x.from]))
 	_check_tails(objs, d.get("actors", []), out)
+	_check_fights(d, objs, out)
 	_check_checkpoints(d, ids, out)
 	_check_rewards(d.get("rewards"), out)
 	_check_score(d.get("score"), out)
@@ -293,6 +304,8 @@ static func _check_actors(a: Variant, out: Array[Dictionary]) -> void:
 				out.append(_r("actors", "actor %s: passengers need a group of game/data/passengers.json" % x.id))
 			if not is_place(x.get("drop"), false):
 				out.append(_r("actors", "actor %s: passengers need a drop place {block, x, z}" % x.id))
+		elif str(x.kind) == "fighter" and not (str(x.get("fighter", "")) in FIGHTERS):
+			out.append(_r("actors", "actor %s: a fighter's fighter must be one of %s" % [x.id, FIGHTERS]))
 		elif str(x.kind) == "chaser" and not (str(x.get("mode", "hunt")) in CHASE_MODES):
 			out.append(_r("actors", "actor %s: a chaser's mode must be one of %s" % [x.id, CHASE_MODES]))
 		elif str(x.kind) == "chaser" and str(x.get("mode", "")) == "cameo" and not (_num(x.get("cameo_s")) and float(x.get("cameo_s", 0)) > 0.0):
@@ -327,6 +340,48 @@ static func _check_tails(objs: Variant, actors: Variant, out: Array[Dictionary])
 	for o: Variant in (objs if objs is Array else []):
 		if o is Dictionary and str(o.get("kind", "")) == "tail" and not flee.has(str(o.get("actor", ""))):
 			out.append(_r("actors", "objective %s: a tail names a fleeing chaser (mode flee) in actor" % o.get("id", "?")))
+
+
+## P2-1169: the fight objectives and the actor_away_on_foot fail name fighter actors of the mission; seed and drill.
+static func _check_fights(d: Dictionary, objs: Variant, out: Array[Dictionary]) -> void:
+	var fighters := {}
+	for x: Variant in (d.get("actors", []) if d.get("actors", []) is Array else []):
+		if x is Dictionary and str(x.get("kind", "")) == "fighter":
+			fighters[str(x.get("id", ""))] = true
+	var lists: Array = [d.get("fails", [])]
+	for o: Variant in (objs if objs is Array else []):
+		if not (o is Dictionary):
+			continue
+		lists.append(o.get("fails", []))
+		var kind := str(o.get("kind", ""))
+		if not (kind in ["fight", "catch", "arrest"]):
+			continue
+		var ids: Array = [o.actor] if str(o.get("actor", "")) != "" else []
+		if kind == "fight" and o.get("actors") is Array:
+			ids = o.actors
+		elif kind != "fight" and o.has("actors"):
+			ids = [] # catch and arrest follow one fighter
+		if ids.is_empty() or ids.any(func(i: Variant) -> bool: return not fighters.has(str(i))):
+			out.append(_r("fights", "objective %s: a %s names %s fighter actor%s of the mission (%s)" % [o.get("id", "?"), kind,
+				"its" if kind == "fight" else "one", "s in actors or one in actor" if kind == "fight" else " in actor", ids]))
+		elif o.has("n") and (not (o.n is float or o.n is int) or int(o.n) < 1 or int(o.n) > ids.size()):
+			out.append(_r("fights", "objective %s: n is from 1 to the %d fighters it names" % [o.get("id", "?"), ids.size()]))
+		if kind == "catch" and o.has("within_m") and not (_num(o.within_m) and float(o.within_m) > 0.0):
+			out.append(_r("fights", "objective %s: within_m is metres above 0" % o.get("id", "?")))
+	for l: Variant in lists:
+		for f: Variant in (l if l is Array else []):
+			if not (f is Dictionary) or str(f.get("when", "")) != "actor_away_on_foot":
+				continue
+			var bad: bool = not fighters.has(str(f.get("actor", "")))
+			for k in ["m", "s"]:
+				if f.has(k) and not (_num(f[k]) and float(f[k]) > 0.0):
+					bad = true
+			if bad:
+				out.append(_r("fights", "an actor_away_on_foot fail names a fighter actor in actor, with m and s above 0"))
+	if d.has("seed") and not (_num(d.seed) and float(d.seed) >= 0.0 and float(d.seed) == floorf(float(d.seed))):
+		out.append(_r("fights", "seed is a whole number from 0"))
+	if d.has("drill") and not (d.drill is bool):
+		out.append(_r("fights", "drill is true or false"))
 
 
 ## P2-1152: a cameo chaser's way in: {kind: "side_arm", ahead_m: [min, max] (0 <= min < max), hold_m (above 10)}.

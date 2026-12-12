@@ -40,6 +40,10 @@ func test_hit_crime() -> void:
 	t.ok(Runtime.hit_crime("basic", true, true) == "assault", "any fight police see is assault")
 	t.ok(Runtime.hit_crime("civilian", false, true) == "", "civilians are the combat core's crime:report")
 	t.ok(Runtime.hit_crime("child", false, true) == "", "children too")
+	# P2-1169: one assault per incident whoever the victims; police_hurt one per officer
+	t.ok(Runtime.incident_key("assault", "thug_a") == Runtime.incident_key("assault", "thug_b"),
+		"three thugs in one brawl are one assault incident (+1, not +3)")
+	t.ok(Runtime.incident_key("police_hurt", "o1") != Runtime.incident_key("police_hurt", "o2"), "each officer hit is his own incident")
 
 
 func test_hud_state() -> void:

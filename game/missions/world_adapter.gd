@@ -14,6 +14,10 @@
 ## snapshot() and restore() are the game's own retry, not a script write: restore() puts the player back as the
 ## checkpoint had them (seated in their vehicle or on foot at their spot), the player's vehicle at its pose with its
 ## health, and every actor at its pose with its health (respawned when it was destroyed), without touching the tiles.
+## P2-1169: fighter actors ({kind: fighter, fighter: thug | officer | suspect}), the fight objectives (fight, catch,
+## arrest, lose_wanted) and fails (player_down, busted, civilian_killed, actor_away_on_foot) go to the fight part
+## (missions/actors/fight_actors.gd, rules in missions/fight_kinds.gd); its snapshot rides in each checkpoint (the
+## player's health, the fighters, the wanted level).
 extends RefCounted
 
 const Vehicle := preload("res://vehicles/vehicle.gd")
@@ -29,6 +33,8 @@ const CHASER := "res://missions/actors/chaser.gd"
 const TAIL_DONE_M := 60.0
 const TAIL_SAFE_M := 150.0
 const OWNED := "mission_owned"
+const FightActors := preload("res://missions/actors/fight_actors.gd")
+const FightKinds := preload("res://missions/fight_kinds.gd")
 
 var tree: SceneTree
 ## Actor id -> vehicle node (the live ones; a freed one is respawned by restore()).
@@ -37,8 +43,20 @@ var actors: Dictionary = {}
 var _actor_data: Dictionary = {}
 
 
+var fight: FightActors
+## The fails the core checks this tick (step_fails).
+var _fails: Array = []
+
+
 func _init(t: SceneTree) -> void:
 	tree = t
+	fight = FightActors.new(t)
+
+
+## P2-1169: one step of the fight part before the core checks the fails (the core calls it each running tick).
+func step_fails(dt: float, _o: Dictionary, fails: Array) -> void:
+	fight.step(dt, fails, player_pos(), mode())
+	_fails = fails
 
 
 func player() -> Node3D:
@@ -152,6 +170,8 @@ func safe_checkpoint() -> bool:
 ## come with their actors in later tasks: not done yet. P2-1075: lose and escape are done once every chaser the
 ## objective names (`actor`, else all of the mission's) is lost, or has turned off and gone (a cameo).
 func check(kind: String, o: Dictionary) -> bool:
+	if kind in FightKinds.KINDS:
+		return FightKinds.done(kind, o, fight.facts())
 	# P2-1143: a tail is done once the fleeing car is at its place and the player is up with it (within TAIL_DONE_M)
 	if kind == "tail":
 		var ts := _of_group(o, "mission_chasers")
@@ -175,6 +195,8 @@ func check(kind: String, o: Dictionary) -> bool:
 ## Fail conditions beyond the core's own (timer, vehicle_wrecked, left_area): passenger_thrown (P2-1074, M01's 'the
 ## family is thrown out') holds once a passenger group of the mission was thrown out of the auto.
 func failing(when: String, _o: Dictionary) -> bool:
+	if when in FightKinds.FAILS:
+		return fight.kinds.any_failing(when, _fails, fight.facts())
 	if when == "passenger_thrown":
 		for id: String in actors:
 			var n: Variant = actors[id]
@@ -211,6 +233,8 @@ func _of_group(o: Dictionary, group: String) -> Array:
 ## The body of a mission actor (P2-1159, the follow marker): a chaser's car, else the actor's own node; null when it
 ## does not stand.
 func actor_body(id: String) -> Node3D:
+	if fight.data.has(id):
+		return fight.body(id)
 	var n: Variant = actors.get(id)
 	if not (n is Node3D) or not is_instance_valid(n) or (n as Node).is_queued_for_deletion():
 		return null
@@ -247,10 +271,11 @@ static func passenger_groups() -> Dictionary:
 
 
 ## Spawns the mission's actors (mission vehicles at their places). Returns how many stand.
-func spawn_actors(list: Array) -> int:
+func spawn_actors(list: Array, seed_v: int = -1) -> int:
 	clear_actors()
+	fight.begin(seed_v)
 	for a: Variant in list:
-		if a is Dictionary and str(a.get("kind", "")) in ["vehicle", "passengers", "chaser"]:
+		if a is Dictionary and str(a.get("kind", "")) in ["vehicle", "passengers", "chaser", "fighter"]:
 			_actor_data[str(a.id)] = a
 			if str(a.get("from", "")) == "":
 				_spawn_actor(a)
@@ -263,7 +288,8 @@ func begin_objective(o: Dictionary) -> void:
 		var a: Dictionary = _actor_data[id]
 		var n: Variant = actors.get(id)
 		if str(a.get("from", "")) == str(o.get("id", "")) and str(o.get("id", "")) != "" \
-				and not (n is Node and is_instance_valid(n) and not (n as Node).is_queued_for_deletion()):
+				and not (n is Node and is_instance_valid(n) and not (n as Node).is_queued_for_deletion()) \
+				and not fight.live.has(id):
 			_spawn_actor(a)
 
 
@@ -301,6 +327,7 @@ func clear_actors() -> void:
 				(n as Node).queue_free()
 	actors.clear()
 	_actor_data.clear()
+	fight.clear()
 
 
 ## The count of live nodes the mission made (actors, the marker): the group "mission_owned".
@@ -313,6 +340,11 @@ func owned_nodes() -> int:
 
 
 func _spawn_actor(a: Dictionary) -> Node3D:
+	if str(a.get("kind", "")) == "fighter":
+		var fp: Variant = actor_place(a.at)
+		if fp != null:
+			fight.spawn(a, fp.pos, float(fp.heading))
+		return null
 	if str(a.get("kind", "")) == "passengers":
 		return _spawn_passengers(a)
 	if str(a.get("kind", "")) == "chaser":
@@ -407,6 +439,7 @@ func snapshot() -> Dictionary:
 		if n is Node3D and is_instance_valid(n):
 			acts[id] = n.snapshot() if _own_state(n) else _pose(n)
 	s["actors"] = acts
+	s["fight"] = fight.snapshot()
 	return s
 
 
@@ -426,6 +459,7 @@ func restore(s: Dictionary) -> void:
 				pm.character.place(float(f.x), float(f.z), float(f.h), float(f.y) + 1.0)
 	elif v != null and float(s.get("health", -1.0)) >= 0.0 and "health" in v:
 		v.set("health", float(s.health))
+	fight.restore(s.get("fight", {}))
 	var acts: Dictionary = s.get("actors", {})
 	# P2-1077: an actor that joined after this checkpoint (`from` a later objective) goes again
 	for id: String in actors.keys():
