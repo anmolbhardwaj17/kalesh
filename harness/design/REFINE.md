@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 365 (open 317, closed 48). Open by sev: car 35, 10m 78, 3m 48, perf 29, check 127.
+Rows: 366 (open 318, closed 48). Open by sev: car 35, 10m 78, 3m 48, perf 29, check 128.
 
 ## How to use it
 
@@ -31,10 +31,10 @@ None: no system has 2 open rows of one class.
 - vehicles: 7 (car 3, 10m 1, 3m 2, check 1)
 - minimap: 6 (car 3, 10m 2, 3m 1)
 - combat anim: 5 (10m 3, 3m 2)
+- cutroom: 5 (check 5)
 - passengers: 5 (10m 2, 3m 2, check 1)
 - verify: 5 (perf 1, check 4)
 - camera: 4 (car 1, 10m 3)
-- cutroom: 4 (check 4)
 - film beat map: 4 (check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (317)
+## Open rows (318)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -431,6 +431,7 @@ None: no system has 2 open rows of one class.
 | R-363 | 12-12 | self | police | - | check | spawn | officers can appear in view 120 m away; spawn out of sight first | P2-1168 |
 | R-364 | 12-12 | self | police | - | check | coverage | only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post) | P2-1168 |
 | R-365 | 12-12 | self | police | - | check | search | the footpath search after losing sight is built but no scenario drives it | P2-1168 |
+| R-366 | 12-12 | window | cutroom | - | check | cutroom/fixtures/demo/make.mjs | makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp) | - |
 
 ## Closed rows (48)
 

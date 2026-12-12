@@ -4330,3 +4330,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 08:41 order set: P2-1192, P2-1193, P2-1194, P2-1132
 - 2026-12-12 08:41 [P2-1132] edited: accept
 - 2026-12-12 08:41 [P2-1192] edited: desc
+- 2026-12-12 15:04 refine R-366 added [check] cutroom: makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp)

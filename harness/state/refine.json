@@ -4608,6 +4608,18 @@
       "what": "the footpath search after losing sight is built but no scenario drives it",
       "from": "P2-1168",
       "state": "open"
+    },
+    {
+      "id": "R-366",
+      "date": "2026-12-12",
+      "source": "window",
+      "system": "cutroom",
+      "class": "",
+      "sev": "check",
+      "where": "cutroom/fixtures/demo/make.mjs",
+      "what": "makeDemo builds the demo media only when missing, so a checkout with older media fails mix.test (window 2026-12-12 red in verify2); rebuild when the maker changes (a stamp)",
+      "from": "",
+      "state": "open"
     }
   ],
   "notes": [
