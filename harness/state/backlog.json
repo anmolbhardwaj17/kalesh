@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T03:10:48.298Z",
+  "updated": "2026-12-12T03:10:51.616Z",
   "phases": [
     {
       "id": "P0",
@@ -43103,8 +43103,8 @@
         "Both attempt 2 locks (seed 9, 279 s; seed 7, 172 s) are reproduced in a traced run and each is traced to the rule that granted the pair abreast and the rule by which each holds the other (file and function named, the trace lines quoted), written to knowledge/world-runtime.md; one fixture per lock pair saved under game/tests/fixtures",
         "A count over every frame tile of apart pairs that narrow below two bodies' room (drawn gap at a reached piece end under the widest car band plus the widest two-wheeler band plus OPP_PASS_M) is printed with the pieces of the worst five; a top down render of the lane plan at f:s1841.4 / f:s1841.5 / f:s1842.4 is read and the 1.75 m jog judged a real lane drop or a bake fault",
         "Seed 11 body 126's stop with no blocker is traced to the reader that names none (or shown to be out of sight and unjudged); decisions.md names one lever for the fix task (order along the narrowing, a conflict table change, a bake fix, or another) with why and the count it must bring to 0",
-        "The report lists every frame, zone or object read with a pass or fail and the evidence (shot path or number); the reader is not the builder of the work",
-        "Every finding that is not a polish item becomes a task through task.mjs add with a type and acceptance, and polish items are collected into one task"
+        "The report lists each finding as pass or fail with its evidence (trace line, count or render path); the cause is read from the traces, not taken from the attempt 2 read",
+        "No new task is added: the lever goes to P2-1194 through decisions.md; anything else found becomes a refine row (task.mjs refine add)"
       ],
       "deps": [
         "P2-1192"
