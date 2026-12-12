@@ -9,6 +9,7 @@
 ##            attack turn stands at rest within reach (the guard goes up and it counters after the swing)
 ##   noblock  the same without the block and the dodge
 ##   chase    sprints after one fighter (the suspect) and never swings
+## ids (P2-1169): when set, only those fighters count (a mission's thugs; its officer standing by is left alone).
 ## result: "" while it plays, won (every fighter out, surrendered or fled), lost (the player out) or timeout.
 ## Steps on SimClock.sim_tick after the combat host (it is connected later), so its presses reach the next step.
 extends Node
@@ -35,6 +36,7 @@ var start_tick := 0
 var end_tick := -1
 var limit_ticks := 3600
 var target := ""
+var only_ids: Array = []
 var stats := {"presses": 0, "blocks": 0, "dodges": 0, "takedowns": 0}
 var _taps := {}
 ## action -> the tick it was let go (a tap goes down again only after a tick up, so each one is a fresh press).
@@ -43,7 +45,8 @@ var _blocking := false
 var _connected := false
 
 
-func setup(h: Node, p: Node, mode_node: Node, how: String, limit_s: float, chase: String = "") -> void:
+func setup(h: Node, p: Node, mode_node: Node, how: String, limit_s: float, chase: String = "", ids: Array = []) -> void:
+	only_ids = ids.duplicate()
 	host = h
 	pool = p
 	pm = mode_node
@@ -101,6 +104,8 @@ func step(_dt: float) -> void:
 		return
 	var left := []
 	for id: String in pool.actors:
+		if not only_ids.is_empty() and not (id in only_ids):
+			continue
 		if not pool.actors[id].beaten():
 			left.append(id)
 	if left.is_empty() and style != "chase":

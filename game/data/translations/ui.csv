@@ -238,6 +238,9 @@ goal_m04_route_main,Escape on the main road
 fail_m04_beaten,You were beaten
 fail_m04_busted,The police got you
 fail_m04_left,You left the area
+mission_fgt0,Fight drill
+goal_fgt0_fight,Beat the three thugs
+goal_fgt0_lose,Lose the police
 hook_m04,The courier is dead. The bag is missing. One lead: an auto number.
 route_m04_gali,Gali route
 route_m04_main,Main road

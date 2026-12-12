@@ -13,7 +13,8 @@
 extends Node3D
 
 ## The objective kinds whose target is a mission actor, not a place (the actor carries the marker).
-const ACTOR_KINDS: Array[String] = ["tail"]
+## P2-1169: catch and arrest follow their one fighter too (a fight names several: no follow marker).
+const ACTOR_KINDS: Array[String] = ["tail", "catch", "arrest"]
 
 const COLOUR := Color("#ffb224")
 const RING_BAND_M := 0.3

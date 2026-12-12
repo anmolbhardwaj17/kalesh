@@ -1,0 +1,27 @@
+{
+  "id": "FGT0",
+  "_note": "P2-1169 (GAMEPLAY_TRACK.md section 7, M03 and M04 block): the fight drill, not a story milestone. The fixer on foot on Chandni Chowk east (PD-02), the north walking lane (footpath pd02:walk_n) 30 m in from its west end, facing east along it, outside every no-combat zone (the spot of melee_three_thugs). Plain world metres (block \"\": x east, z south). Three thugs stand 6 m ahead in an 80 degree fan facing the player; an officer stands 18 m behind on the same lane facing east, so he sees the fight and it raises wanted level 1. 1. Win the fight (all three beaten). 2. Lose the wanted level (the checkpoint): get out of sight and out of the search circle until it clears. Fails: the player beaten ('You were beaten'), busted ('The police got you'), a civilian killed, the area left. seed 1: the brain's seed at the start and each retry, so the drill's fight plays the same.",
+  "lead": "fixer",
+  "name": "mission_fgt0",
+  "drill": true,
+  "seed": 1,
+  "giver": {"kind": "phone", "who": "test"},
+  "start": {"pin": "pd02_dariba_scooter", "vehicle": "", "hour": 15.0},
+  "area": {"block": "", "x": 741.6, "z": -4350.4, "r": 450},
+  "actors": [
+    {"id": "thug_a", "kind": "fighter", "fighter": "thug", "at": {"block": "", "x": 746.36, "z": -4354.02, "h": 233.2}},
+    {"id": "thug_b", "kind": "fighter", "fighter": "thug", "at": {"block": "", "x": 747.54, "z": -4350.09, "h": 273.2}},
+    {"id": "thug_c", "kind": "fighter", "fighter": "thug", "at": {"block": "", "x": 745.93, "z": -4346.32, "h": 313.1}},
+    {"id": "officer", "kind": "fighter", "fighter": "officer", "at": {"block": "", "x": 723.58, "z": -4351.43, "h": 93.2}}
+  ],
+  "objectives": [
+    {"id": "fight", "kind": "fight", "actors": ["thug_a", "thug_b", "thug_c"], "goal": "goal_fgt0_fight", "expected_s": 30,
+     "fails": [{"when": "player_down", "reason": "fail_m04_beaten"}, {"when": "civilian_killed", "reason": "fail_m03_civilian"}]},
+    {"id": "lose", "kind": "lose_wanted", "goal": "goal_fgt0_lose", "expected_s": 50,
+     "fails": [{"when": "busted", "reason": "fail_m04_busted"}, {"when": "player_down", "reason": "fail_m04_beaten"}]}
+  ],
+  "checkpoints": [{"id": "lose", "at": "lose"}],
+  "fails": [{"when": "left_area", "reason": "fail_m04_left"}],
+  "rewards": {"money": {"fixer": 30}, "flag": "fgt0_done"},
+  "score": {"kind": "time", "medals": {"gold": 60, "silver": 80, "bronze": 110}}
+}

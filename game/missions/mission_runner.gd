@@ -22,6 +22,7 @@
 ## P2-1159 (R-230): an objective that targets an actor (Marker.ACTOR_KINDS: COP1's tail of the stolen car) and has no
 ## marker place puts a follow marker on the actor's body (the diamond over the car); marker_at() follows it, so the
 ## compass and the world pin carry it, and actor_target_at() gives the minimap its blip (no GPS route to a moving car).
+## P2-1169: info().fight is the fight part's read (fight_actors.gd info(): the facts, the away seconds, the fighters).
 extends Node
 
 const Core := preload("res://missions/mission_core.gd")
@@ -74,7 +75,7 @@ func start(id: String) -> Dictionary:
 	if sg != null and sg.save != null:
 		var cp: Variant = sg.save.data.shared.get("checkpoint")
 		_cp_before = cp.duplicate(true) if cp is Dictionary else null
-	(c.adapter as WorldAdapter).spawn_actors(d.get("actors", []))
+	(c.adapter as WorldAdapter).spawn_actors(d.get("actors", []), int(d.get("seed", -1)))
 	core.start()
 	return {"ok": true, "mission": core.info()}
 
@@ -90,6 +91,7 @@ func info() -> Variant:
 	out["nodes"] = (core.adapter as WorldAdapter).owned_nodes()
 	out["passengers"] = (core.adapter as WorldAdapter).passenger_info()
 	out["chasers"] = (core.adapter as WorldAdapter).chaser_info()
+	out["fight"] = (core.adapter as WorldAdapter).fight.info()
 	out["routeHints"] = route_hints().map(func(h: Dictionary) -> Dictionary:
 		return {"key": h.key, "at": [snappedf((h.at as Vector2).x, 0.1), snappedf((h.at as Vector2).y, 0.1)]})
 	out["snapshot"] = _snapshot_info()
