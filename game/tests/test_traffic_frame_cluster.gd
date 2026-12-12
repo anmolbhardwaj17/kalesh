@@ -39,7 +39,10 @@ const FRAME_MOVES := {
 const FRAME_RATE := 11.2
 ## (P2-1155) The made site's capacity ceiling the apart rule reached on branch task/P2-1138-frame-junction-capacity
 ## (8.7 grants a minute before it), grants a minute. (P2-1140) The ceiling must now be above it.
-const CEIL_MIN := 20.0
+## (P2-1191) 20 to 18, the drawn truth: the 20 came from granting run f:jf4962.0 and run f:jf4962.1 together while their
+## boxes overlap at the 42 degree kink into f:s1578.4:0 (a car is drawn straight on past a path's end). Each seed must
+## reach at least 18.
+const CEIL_MIN := 18.0
 ## (P2-1140) The ceiling of one movement with its approach saturated alone (about 4 a minute before the platoon follow,
 ## one body at a time from a standstill), grants a minute.
 const MOVE_MIN := 6.0
@@ -81,26 +84,27 @@ static func _band(J: RefCounted, route: Array, hl: float) -> Array:
 	var j: int = J.last_path(b, k)
 	var a: float = (b.off as PackedFloat32Array)[k]
 	var z: float = J._end_u(b, j)
-	var line := PackedVector2Array()
+	var lines := []
 	var cov := 0.0
 	for r: Array in J.sp.route_spans(b, a, z):
 		var P: Dictionary = J.lanes.piece(str(r[0]))
-		line.append_array(Follow._sub(P, float(r[1]), float(r[2])))
+		# (P2-1191) as the ledger reads it (Follow.gap_of): run on straight past each piece end the band reaches
+		lines.append(Follow.run_line(P, float(r[1]), float(r[2]), Follow.run_of(hl)))
 		cov = maxf(cov, Follow.cov_of(P, hl))
-	return [line, cov]
+	return [lines, cov]
 
 
-## True when two bodies (half widths hwa, hwb) on bands A and B ([line, overhang]) come within their half widths, their
+## True when two bodies (half widths hwa, hwb) on bands A and B ([lines, overhang]) come within their half widths, their
 ## overhangs and BESIDE_M of each other anywhere: the two movements share space.
 static func _share(A: Array, hwa: float, B: Array, hwb: float) -> bool:
-	var a: PackedVector2Array = A[0]
-	var b: PackedVector2Array = B[0]
 	var need := hwa + hwb + float(A[1]) + float(B[1]) + BESIDE_M
-	for i in a.size() - 1:
-		for j in b.size() - 1:
-			var cp := Geometry2D.get_closest_points_between_segments(a[i], a[i + 1], b[j], b[j + 1])
-			if cp[0].distance_to(cp[1]) < need:
-				return true
+	for a: PackedVector2Array in A[0]:
+		for b: PackedVector2Array in B[0]:
+			for i in a.size() - 1:
+				for j in b.size() - 1:
+					var cp := Geometry2D.get_closest_points_between_segments(a[i], a[i + 1], b[j], b[j + 1])
+					if cp[0].distance_to(cp[1]) < need:
+						return true
 	return false
 
 
@@ -269,10 +273,10 @@ func test_frame_cluster_runs_what_shares_no_space() -> void:
 		for m: String in FRAME_MOVES:
 			mins.append(float((r.per as Dictionary).get(m, 0)) / (FRAME_SAT_S / 60.0))
 		print("      per movement with every approach saturated: lowest %.1f a minute, platoon grants %.1f a minute" % [mins.min(), float(r.platoon) / (FRAME_SAT_S / 60.0)])
-		ok_rate += 1 if per_min > CEIL_MIN else 0
+		ok_rate += 1 if per_min >= CEIL_MIN else 0
 		ok_inv += 1 if int(r.w) == 0 and int(r.lc) == 0 and str(r.loop) == "" else 0
 	print("    two saturated seeds in %.1f s (load %s)" % [(Time.get_ticks_msec() - t0) / 1000.0, ConfTest._load()])
-	t.ok(ok_rate == 2, "the capacity ceiling is above %.1f a minute (8.7 before the apart rule, 20.0 before the platoon follow; %d of 2 seeds)" % [CEIL_MIN, ok_rate])
+	t.ok(ok_rate == 2, "the capacity ceiling is at least %.1f a minute (8.7 before the apart rule, 20.0 before the platoon follow, 18 the drawn truth; %d of 2 seeds)" % [CEIL_MIN, ok_rate])
 	t.ok(ok_inv == 2, "W, L and C hold and no loop of waits forms, saturated (%d of 2 seeds)" % ok_inv)
 
 

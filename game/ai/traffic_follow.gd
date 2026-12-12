@@ -10,12 +10,22 @@
 ## corridors overlap only because the table sizes them for the widest and longest body) compares the two owners' real
 ## reaches toward each other (band: half width plus the sideways offset that way, P2-1154), as an opposite pair does:
 ## two bodies that fit in the gap share no space there and never hold each other; one slid toward the other does not.
+## (P2-1191) Both compares read the bodies as drawn: a claim's pad is read from its body's front (it was read from the
+## start of each step a claim grows by: two cars abreast leapfrogged each other a pad a tick into a narrowing pair,
+## frame f:s1841.5:2 beside f:s1841.4:1), and a width compare measures the gap with each line run on
+## straight past a piece end its stretch reaches by its body's half length (gap_of: a car at the end of f:jf4962.0:0
+## reaches 2 m on past a 42 degree kink, 0.45 m from f:s1578.3:0's line where the lines' gap is 2.6 m).
 ## Static; reads the ledger's spans and the lane system.
 extends RefCounted
 
 const Conf := preload("res://ai/traffic_conflicts.gd")
 ## The ledger's foreign span kind (traffic_space.gd FOREIGN; not preloaded: the ledger preloads this file).
 const FOREIGN := 2
+## (P2-1191) A drawn body runs on past a piece end by its half length and this pad, metres (none: the pair's pass room
+## OPP_PASS_M already keeps the boxes apart).
+const RUN_PAD := 0.0
+## (P2-1191) traffic_live.gd LONG_HL (not preloaded: it preloads the ledger): a body this long is drawn on its chord.
+const LONG_HL := 3.0
 ## Spare added to a shallow pair's margin, metres.
 const FOLLOW_M := 0.1
 ## (P2-1111) A span counts as wholly behind a claim's start when its mapped end reaches no further than this past it:
@@ -79,8 +89,14 @@ static func along(P: Dictionary, s: float, u: Vector2) -> float:
 ## one that asks first goes. Invariant C reads it with no margin and `behind` TOUCH_M (traffic_space.gd violations()).
 ## (P2-1155) With `ap` (apart(): the pair's lines never meet) an owner whose body fits beside the claimer's (reaching ra
 ## toward it, band; half length hl) is not in the way.
+## (P2-1191) `front_s` (a claim, traffic_space.gd claim: the claimer's body front as metres along pid, NAN for none):
+## the pad is read from the body's front, not from the claim's start. A claim grows a few centimetres a tick, each step
+## asked from the last one's end, so the pad read from that end let a body behind claim on beside the front of
+## another's body or claim a pad a step: two moving cars abreast at the wide end of a narrowing pair leapfrogged into a
+## gap too narrow for both (frame soak seed 11: 0.26 m deep). A claim from the body's front keeps the pad (abreast at a
+## line, the one that asks first goes); one further on has the pad less what it leads the body by.
 static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: Dictionary, s0: float, s1: float, follow: Dictionary, behind := BEHIND_M,
-		ap := {}, ra := 0.0, hl := 0.0, rc := -1.0) -> Array:
+		ap := {}, ra := 0.0, hl := 0.0, rc := -1.0, front_s := NAN) -> Array:
 	var a0 := maxf(s0, float(c.s0))
 	var a1 := minf(s1, float(c.s1))
 	var X: Dictionary = sp.lanes.piece(pid)
@@ -88,6 +104,7 @@ static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: 
 	var u: Vector2 = fw.u
 	var m := float(fw.m)
 	var ma := Vector2(along(X, a0, u), along(X, a1, u))
+	var bh := behind if is_nan(front_s) else behind - maxf(0.0, a0 - front_s)
 	var best := []
 	for f: int in sp.files.get(str(c.q), {}):
 		for x: Array in sp.spans.get(str(c.q) + "#" + str(f), []):
@@ -95,10 +112,10 @@ static func hit(sp: RefCounted, owner: Variant, pid: String, c: Dictionary, fw: 
 				break
 			if x[1] <= float(c.q0) or (typeof(x[2]) == typeof(owner) and x[2] == owner) or int(x[3]) == FOREIGN:
 				continue
-			if not ap.is_empty() and fits_by(sp, ap, X, ra, hl, Q, x[2], rc):
+			if not ap.is_empty() and fits_by(sp, ap, X, ra, hl, Q, x[2], rc, ends_of(X, s0, s1)):
 				continue
 			var mb := Vector2(along(Q, maxf(x[0], float(c.q0)), u), along(Q, minf(x[1], float(c.q1)), u))
-			if mb.x >= ma.y + m or mb.y <= ma.x + behind or (follow.has(x[2]) and mb.x + mb.y > 2.0 * ma.x):
+			if mb.x >= ma.y + m or mb.y <= ma.x + bh or (follow.has(x[2]) and mb.x + mb.y > 2.0 * ma.x):
 				continue
 			var s := a0
 			if mb.x - m > ma.x:
@@ -150,6 +167,7 @@ static func opp(sp: RefCounted, pid: String, c: Dictionary) -> Dictionary:
 			break
 	if not out.is_empty():
 		out.gap = _gap(X, float(c.s0), float(c.s1), Q, float(c.q0), float(c.q1))
+		out.merge({"s0": float(c.s0), "s1": float(c.s1), "q0": float(c.q0), "q1": float(c.q1)})
 		out["side"] = _side(X, 0.5 * (float(c.s0) + float(c.s1)), Q, 0.5 * (float(c.q0) + float(c.q1)))
 		out["qside"] = _side(Q, 0.5 * (float(c.q0) + float(c.q1)), X, 0.5 * (float(c.s0) + float(c.s1)))
 	sp._fw[k] = out
@@ -202,8 +220,79 @@ static func cov_of(P: Dictionary, hl: float) -> float:
 ## True when bodies reaching ra and rb toward each other (band: half width plus offset that way) and of half lengths hl,
 ## hl2 on pieces X and Q of opposite pair op pass each other abreast: the lines' gap holds both reaches, both overhangs
 ## and OPP_PASS_M. (P2-1155) The same for a pair apart (apart()).
-static func opp_fits(op: Dictionary, X: Dictionary, ra: float, hl: float, Q: Dictionary, rb: float, hl2: float) -> bool:
-	return float(op.gap) >= ra + rb + OPP_PASS_M + cov_of(X, hl) + cov_of(Q, hl2)
+## (P2-1191) The gap is the drawn one (gap_of): each line run on past a piece end by its body's half length.
+static func opp_fits(op: Dictionary, X: Dictionary, ra: float, hl: float, Q: Dictionary, rb: float, hl2: float, xb := 3, qb := 3) -> bool:
+	return gap_of(op, X, hl, Q, hl2, xb, qb) >= ra + rb + OPP_PASS_M + cov_of(X, hl) + cov_of(Q, hl2)
+
+
+## (P2-1191) The gap of pair op (opp() or apart(), its stretches kept on it) between a body of half length hl on X (the
+## pair's own piece) and one of half length hl2 on Q, as they are drawn: traffic_geo.gd frame stands a body's middle on
+## its piece's line facing along it, so near the piece's end its box runs straight on past the end (and near the start
+## straight back past it) by up to its half length, wherever the next piece turns or jogs. The nearest the two lines
+## come with each run on so past every piece end (or start) its stretch reaches, by its body's half length and RUN_PAD;
+## never more than op.gap. Kept on op per pair of runs (a quarter metre up). An op without stretches: op.gap.
+## xb, qb (ends_of, reach_of): the ends each body's spans reach (1 X's end, 2 its start); a line runs on only there.
+static func gap_of(op: Dictionary, X: Dictionary, hl: float, Q: Dictionary, hl2: float, xb := 3, qb := 3) -> float:
+	if not op.has("s1"):
+		return float(op.gap)
+	var rx := run_of(hl)
+	var rq := run_of(hl2)
+	var key := (int(rx * 4.0) * 1000 + int(rq * 4.0)) * 16 + xb * 4 + qb
+	var runs: Dictionary = op.get("runs", {})
+	if runs.has(key):
+		return float(runs[key])
+	var a := run_line(X, float(op.s0), float(op.s1), rx, xb)
+	var b := run_line(Q, float(op.q0), float(op.q1), rq, qb)
+	var g := float(op.gap)
+	for i in maxi(1, a.size() - 1):
+		for j in maxi(1, b.size() - 1):
+			var a1: Vector2 = a[mini(i + 1, a.size() - 1)]
+			var b1: Vector2 = b[mini(j + 1, b.size() - 1)]
+			var cp := Geometry2D.get_closest_points_between_segments(a[i], a1, b[j], b1)
+			g = minf(g, cp[0].distance_to(cp[1]))
+	runs[key] = g
+	op["runs"] = runs
+	return g
+
+
+## (P2-1191) The ends of piece P a span [s0, s1] on it reaches: 1 its end, 2 its start (a body there is drawn past it).
+static func ends_of(P: Dictionary, s0: float, s1: float) -> int:
+	var n := float(P.get("length", 0.0))
+	return (1 if s1 >= n - 1e-3 else 0) | (2 if s0 <= 1e-3 else 0)
+
+
+## (P2-1191) The ends of piece pid owner o's spans (body or claim) reach (ends_of); 3 for an owner with none on it.
+static func reach_of(sp: RefCounted, o: Variant, pid: String) -> int:
+	var P: Dictionary = sp.lanes.piece(pid)
+	var bits := 0
+	var any := false
+	for f: int in sp.files.get(pid, {}):
+		for x: Array in sp.spans.get(pid + "#" + str(f), []):
+			if int(x[3]) != FOREIGN and typeof(x[2]) == typeof(o) and x[2] == o:
+				any = true
+				bits |= ends_of(P, float(x[0]), float(x[1]))
+	return bits if any else 3
+
+
+## (P2-1191) How far a body of half length hl drawn on a piece runs on past its end: hl and RUN_PAD, a quarter metre up.
+## A long body (LONG_HL or more) is drawn on its chord between two route points (traffic_live.gd chord), never straight
+## past a piece end: 0 (its corner cut is the piece's overhang, cov_of).
+static func run_of(hl: float) -> float:
+	return 0.0 if hl >= LONG_HL else ceilf((hl + RUN_PAD) * 4.0) / 4.0
+
+
+## (P2-1191) The plan line of P from s0 to s1 (_sub), run on straight r metres past P's end when s1 reaches it and back
+## past its start when s0 does: where a body drawn on P can reach along its line. `bits` (ends_of): the ends it may run
+## past (1 the end, 2 the start).
+static func run_line(P: Dictionary, s0: float, s1: float, r: float, bits := 3) -> PackedVector2Array:
+	var line := _sub(P, s0, s1)
+	var acc := Conf._acc(P)
+	var total := acc[acc.size() - 1]
+	if bits & 1 and s1 >= total - 1e-3 and line.size() > 0 and r > 0.0:
+		line.append(line[line.size() - 1] + _dir(P, total) * r)
+	if bits & 2 and s0 <= 1e-3 and line.size() > 0 and r > 0.0:
+		line.insert(0, line[0] - _dir(P, 0.0) * r)
+	return line
 
 
 ## The first owner on the other side of opposite pair c (on piece pid; op its opp) whose body does not fit beside a
@@ -275,7 +364,7 @@ static func apart(sp: RefCounted, pid: String, c: Dictionary) -> Dictionary:
 	if v != null:
 		return v
 	var g := nearest(sp.lanes.piece(pid), float(c.s0), float(c.s1), sp.lanes.piece(str(c.q)), float(c.q0), float(c.q1))
-	var out := {"gap": g[0], "side": g[1], "qside": g[2]} if float(g[0]) >= APART_MIN_M else {}
+	var out := {"gap": g[0], "side": g[1], "qside": g[2], "s0": float(c.s0), "s1": float(c.s1), "q0": float(c.q0), "q1": float(c.q1)} if float(g[0]) >= APART_MIN_M else {}
 	c["ap"] = out
 	return out
 
@@ -326,13 +415,14 @@ static func _sub(P: Dictionary, s0: float, s1: float) -> PackedVector2Array:
 ## ap (X the claimer's piece, Q the other's).
 ## (P2-1155) With rc (the claimer's half width, centred) a refusal is counted on the ledger's lat_stats: apartNo, and
 ## apartByOfs when the two would fit centred (the offsets alone refuse it).
-static func fits_by(sp: RefCounted, ap: Dictionary, X: Dictionary, ra: float, hl: float, Q: Dictionary, o: Variant, rc := -1.0) -> bool:
+static func fits_by(sp: RefCounted, ap: Dictionary, X: Dictionary, ra: float, hl: float, Q: Dictionary, o: Variant, rc := -1.0, xb := 3) -> bool:
 	var ob: Dictionary = sp.bodies.get(o, {})
 	var ohl := float(ob.get("hl", 0.5 * Conf.BODY_L))
-	var ok := opp_fits(ap, X, ra, hl, Q, band(ob, float(ap.qside)), ohl)
+	var qb := reach_of(sp, o, str(Q.get("id", "")))
+	var ok := opp_fits(ap, X, ra, hl, Q, band(ob, float(ap.qside)), ohl, xb, qb)
 	if not ok and rc >= 0.0:
 		var st: Dictionary = sp.lat_stats
 		st["apartNo"] = int(st.get("apartNo", 0)) + 1
-		if opp_fits(ap, X, rc, hl, Q, float(ob.get("hw", Conf.BODY_HW)), ohl):
+		if opp_fits(ap, X, rc, hl, Q, float(ob.get("hw", Conf.BODY_HW)), ohl, xb, qb):
 			st["apartByOfs"] = int(st.get("apartByOfs", 0)) + 1
 	return ok

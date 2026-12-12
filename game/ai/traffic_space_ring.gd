@@ -451,7 +451,7 @@ static func place(t: Node, a: Dictionary, p: Dictionary) -> void:
 	var line: Vector3 = TG.frame(p, float(a.s), float(a.hw), false)[0]
 	var off := (pos - line).dot(left)
 	if sp.bodies.has(a.id):
-		pos += left * (float(sp.slide(a.id, off)) - off)
+		pos += left * (float(sp.slide(a.id, off, true)) - off)
 	elif not (t.opts.ls.sh as RefCounted).changing(a.id):
 		var lim := maxf(0.0, Space.lat_room(p, float(a.hl), float(a.hw), float(a.get("yaw", 0.0))))
 		pos += left * (clampf(off, -lim, lim) - off)

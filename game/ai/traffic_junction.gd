@@ -212,7 +212,7 @@ func _cap(o: Variant, b: Dictionary, k: int, line: float, t_me: float) -> float:
 					var Q: Dictionary = lanes.piece(str(c.q))
 					# (P2-1155) a pair whose lines never meet: not when the body's band fits beside the widest body
 					var ap: Dictionary = Follow.apart(sp, route[i], c)
-					if not ap.is_empty() and Follow.opp_fits(ap, X, Follow.band(b, float(ap.side)), hl, Q, WIDE_HW, 0.5 * Conf.BODY_L):
+					if not ap.is_empty() and Follow.opp_fits(ap, X, Follow.band(b, float(ap.side)), hl, Q, WIDE_HW, 0.5 * Conf.BODY_L, Follow.ends_of(X, lo, hi)):
 						continue
 					var fw: Dictionary = sp.follow_of(route[i], c)
 					if fw.is_empty():
@@ -631,7 +631,8 @@ func _clash(na: Array, nb: Array, lead: Variant = false, oa: Variant = null, ob:
 					# (P2-1155) a pair whose lines never meet, two bodies whose bands fit beside each other: no share
 					if not ba.is_empty() and ob != null:
 						var ap: Dictionary = Follow.apart(sp, pa, x)
-						if not ap.is_empty() and Follow.fits_by(sp, ap, lanes.piece(pa), Follow.band(ba, float(ap.side)), float(ba.hl), lanes.piece(pb), ob):
+						if not ap.is_empty() and Follow.fits_by(sp, ap, lanes.piece(pa), Follow.band(ba, float(ap.side)), float(ba.hl), lanes.piece(pb), ob,
+								-1.0, Follow.ends_of(lanes.piece(pa), float(ra[1]), float(ra[2]))):
 							continue
 					var fw: Dictionary = sp.follow_of(pa, x) if on_pair else {}
 					if fw.is_empty() or Follow.along(lanes.piece(pb), maxf(float(rb[1]), float(x.q0)), fw.u) < Follow.along(lanes.piece(pa), maxf(float(ra[1]), float(x.s0)), fw.u) - FOLLOW_TOL:

@@ -91,7 +91,9 @@ func on(piece: String, file := 0) -> Array:
 ## (P2-1107) An owner of `follow` ahead of the list (on its piece, or along a shallow pair) is not in the way.
 ## (P2-1108) Nor is an owner of `skip` on the pieces of the list (a lane change's swept pass of a foreign body, a body
 ## behind that can stop short: traffic_shift.gd); conflict stretches still count it.
-func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) -> Dictionary:
+## (P2-1191) `strict` (claim()): along a shallow pair the pad is read from the owner's body front, not from the list's
+## start (Follow.hit front_s); room() and the other readers read it from the list's start.
+func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}, strict := false) -> Dictionary:
 	if hw < 0.0:
 		hw = float((bodies.get(owner, {}) as Dictionary).get("hw", 0.9))
 	var passes := {}
@@ -103,6 +105,11 @@ func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) 
 		var pid := str(r[0])
 		var s0 := float(r[1])
 		var s1 := float(r[2])
+		var front_s := NAN
+		if strict and me.has("route"):
+			var k := (me.route as PackedStringArray).find(pid)
+			if k >= 0:
+				front_s = float(me.u) + float(me.hl) + E_M - (me.off as PackedFloat32Array)[k]
 		var hit := {}
 		var hit_s := INF
 		var fo: Array = []
@@ -125,7 +132,7 @@ func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) 
 				var ap := Follow.apart(self, pid, c)
 				var ar := Follow.band(me, float(ap.side)) if not ap.is_empty() else 0.0
 				if not fw.is_empty():
-					var fh := Follow.hit(self, owner, pid, c, fw, s0, s1, follow, Follow.BEHIND_M, ap, ar, al, float(me.get("hw", Conf.BODY_HW)))
+					var fh := Follow.hit(self, owner, pid, c, fw, s0, s1, follow, Follow.BEHIND_M, ap, ar, al, float(me.get("hw", Conf.BODY_HW)), front_s)
 					if not fh.is_empty() and float(fh[1]) < hit_s:
 						hit_s = fh[1]
 						hit = {"by": fh[0], "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
@@ -137,7 +144,7 @@ func blocker(owner: Variant, list: Array, hw := -1.0, follow := {}, skip := {}) 
 						hit_s = oh[1]
 						hit = {"by": oh[0], "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
 					continue
-				var by: Variant = _in_stretch(owner, str(c.q), float(c.q0), float(c.q1), ap, lanes.piece(pid), ar)
+				var by: Variant = _in_stretch(owner, str(c.q), float(c.q0), float(c.q1), ap, lanes.piece(pid), ar, Follow.ends_of(lanes.piece(pid), s0, s1))
 				if by != null:
 					hit_s = maxf(s0, float(c.s0))
 					hit = {"by": by, "piece": pid, "s": hit_s, "why": "C", "q": str(c.q)}
@@ -163,13 +170,13 @@ func follow_of(pid: String, c: Dictionary) -> Dictionary:
 ## The first other owner (not foreign) with a span in [q0, q1] on any file of piece q, else null. (P2-1155) With `ap`
 ## (Follow.apart: the pair's lines never meet; X the owner's piece, ra its band toward q's line) an owner whose body
 ## fits beside the owner's is passed over.
-func _in_stretch(owner: Variant, q: String, q0: float, q1: float, ap := {}, X := {}, ra := 0.0) -> Variant:
+func _in_stretch(owner: Variant, q: String, q0: float, q1: float, ap := {}, X := {}, ra := 0.0, xb := 3) -> Variant:
 	for f: int in files.get(q, {}):
 		for sp: Array in spans.get(key(q, f), []):
 			if sp[0] >= q1:
 				break
 			if sp[1] > q0 and not same(sp[2], owner) and int(sp[3]) != FOREIGN:
-				if not ap.is_empty() and Follow.fits_by(self, ap, X, ra, Follow.hl_of(self, owner), lanes.piece(q), sp[2], float((bodies.get(owner, {}) as Dictionary).get("hw", Conf.BODY_HW))):
+				if not ap.is_empty() and Follow.fits_by(self, ap, X, ra, Follow.hl_of(self, owner), lanes.piece(q), sp[2], float((bodies.get(owner, {}) as Dictionary).get("hw", Conf.BODY_HW)), xb):
 					continue
 				return sp[2]
 	return null
@@ -177,7 +184,7 @@ func _in_stretch(owner: Variant, q: String, q0: float, q1: float, ap := {}, X :=
 
 ## Takes every span of `list` for `owner` as `kind`, or none: {ok: true[, pass]} or {ok: false, by, piece, s, why}.
 func claim(owner: Variant, list: Array, kind := CLAIM, hw := -1.0) -> Dictionary:
-	var b := blocker(owner, list, hw)
+	var b := blocker(owner, list, hw, {}, {}, true)
 	if b.has("by"):
 		b["ok"] = false
 		return b
@@ -439,12 +446,15 @@ func piece_at(b: Dictionary) -> Dictionary:
 
 ## Body `owner` moves sideways to offset `want` (left +, from its piece's line): clamped to its bound, kept on its
 ## record (`ofs`), counted (lat_stats). The offset it stands at (`want` itself for an unknown owner).
-func slide(owner: Variant, want: float) -> float:
+## (P2-1191) `hold` (the ledger ring's place, off a lane change): also held where an owner beside still fits (_apart_cap).
+func slide(owner: Variant, want: float, hold := false) -> float:
 	var b: Dictionary = bodies.get(owner, {})
 	if b.is_empty():
 		return want
 	var bd := bound(owner)
 	var got := clampf(want, bd.x, bd.y)
+	if hold and not b.has("cband"):
+		got = _apart_cap(owner, b, got)
 	var clamped := absf(got - want) > CLAMP_TOL
 	if clamped:
 		lat_stats.clampTicks = int(lat_stats.clampTicks) + 1
@@ -454,6 +464,39 @@ func slide(owner: Variant, want: float) -> float:
 	b["ofs"] = got
 	lat_stats.ofsMax = maxf(float(lat_stats.ofsMax), absf(got))
 	lat_stats.boundMax = maxf(float(lat_stats.boundMax), maxf(bd.y, -bd.x))
+	return got
+
+
+## (P2-1191) Offset `got` held where every other owner beside the body across a pair whose lines never meet still fits
+## (Follow.opp_fits with both bands): a slide toward it (a narrow lane's keep left) made two bodies granted abreast stop
+## fitting, and each held the other for good (frame soak seed 8: two-wheelers on f:s1841.5:2 and f:s1841.4:1, 193 s).
+## Never moves the offset back past where it stands.
+func _apart_cap(owner: Variant, b: Dictionary, got: float) -> float:
+	var cur := float(b.get("ofs", 0.0))
+	if absf(got - cur) < CLAMP_TOL:
+		return got
+	var hl := float(b.hl)
+	var hw := float(b.hw)
+	for r: Array in route_spans(b, float(b.u) - hl - E_M, float(b.u) + hl + E_M):
+		var pid := str(r[0])
+		var X: Dictionary = lanes.piece(pid)
+		for c: Dictionary in Conf.of(X):
+			if float(c.s0) >= float(r[2]) or float(c.s1) <= float(r[1]):
+				continue
+			var ap := Follow.apart(self, pid, c)
+			if ap.is_empty():
+				continue
+			var side := float(ap.side)
+			if side * (got - cur) <= 0.0:
+				continue
+			var Q: Dictionary = lanes.piece(str(c.q))
+			for o: Variant in _owners_in(str(c.q), float(c.q0), float(c.q1)):
+				if same(o, owner):
+					continue
+				var ob: Dictionary = bodies.get(o, {})
+				var ohl := float(ob.get("hl", 0.5 * Conf.BODY_L))
+				var room := Follow.gap_of(ap, X, hl, Q, ohl, Follow.ends_of(X, float(r[1]), float(r[2])), Follow.reach_of(self, o, str(c.q))) - Follow.band(ob, float(ap.qside)) - Follow.OPP_PASS_M - Follow.cov_of(X, hl) - Follow.cov_of(Q, ohl) - hw
+				got = cur + side * clampf(room - side * cur, 0.0, side * (got - cur))
 	return got
 
 
@@ -666,7 +709,7 @@ func violations() -> Array:
 					if same(a, b):
 						continue
 					if not ap.is_empty() and Follow.fits_by(self, ap, lanes.piece(pid), Follow.band(bodies.get(a, {}), float(ap.side)),
-							Follow.hl_of(self, a), lanes.piece(str(c.q)), b):
+							Follow.hl_of(self, a), lanes.piece(str(c.q)), b, -1.0, Follow.reach_of(self, a, pid)):
 						continue
 					out.append("C %s %s %s %s" % [pid, c.q, a, b])
 	return out

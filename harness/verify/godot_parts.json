@@ -4,8 +4,13 @@
     "limitS": 420
   },
   "slow": {
-    "limitS": 720,
+    "limitS": 1200,
     "tests": [
+      {
+        "test": "test_traffic_space_frame test_both_causes_over_every_frame_tile",
+        "sec": 401.2,
+        "why": "(P2-1191) both space ledger causes over every frame tile: reads 1608 tiles, builds the conflict table of 14964 pieces, drives 284 pairs and poses 9655; the slow limit went from 720 to 1200 s for it"
+      },
       {
         "test": "test_traffic_junction test_rank_runs_the_main_road_in_platoons",
         "sec": 198.8,

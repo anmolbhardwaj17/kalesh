@@ -111,3 +111,27 @@ static func _pair_rule(sp: RefCounted, me: Dictionary, pid: String, q: String, b
 			return "opposite (%s, %s)" % [pid, q]
 		return "cross (%s, %s)" % [pid, q]
 	return "C (%s, %s)" % [pid, q]
+
+
+## (P2-1191) Where a stand's chain ends, as traffic_ring.js chainEnd reads it: "queue ..." when its last link moves
+## (0.3 m/s or more), holds a granted reservation or is a body the ring does not own (the player's car); else a lock:
+## "lock (loop)", "lock (stall)" (a link in `stalled`, ids of invariant A's rows: reads moving and does not advance),
+## "lock (a stop with no blocker)" (the standing body itself names nothing in its way and holds no grant), "lock (ends
+## at a standing body with no grant)", or "depth reached" (the chain ran past its depth: not judged a queue). Pure.
+static func verdict(ch: Dictionary, stalled := {}) -> String:
+	var links: Array = ch.get("chain", [])
+	if links.is_empty():
+		return "none"
+	if bool(ch.get("loop", false)):
+		return "lock (loop)"
+	for e: Dictionary in links:
+		if stalled.has(str(e.get("id", ""))):
+			return "lock (stall)"
+	var e: Dictionary = links[links.size() - 1]
+	if e.get("next") != null:
+		return "depth reached"
+	if e.has("held") or float(e.get("speed", 0.0)) >= 0.3:
+		return "queue (ends at a granted or moving body)"
+	if str(e.get("kind", "")) == "foreign":
+		return "queue (ends at a body the ring does not own)"
+	return "lock (a stop with no blocker)" if links.size() == 1 else "lock (ends at a standing body with no grant)"

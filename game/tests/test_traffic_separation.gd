@@ -24,7 +24,10 @@
 ## stuck_s shows. The longest stand of a body within sight_m of the pin is printed with its blocker chain and, on the
 ## space ledger, the longest junction request age in sight (traffic_jx_order.gd req_age, P2-1139); a stand in sight over
 ## STAND_BAR fails: 20 s at the CP arc and ITO, 40 s at the frame Ring Road (its lock ceiling, the scenario
-## traffic_ring_frame_space standS 40, until refine row R-253 brings it to 20 s). KALESH_SOAK_MAKE_STAND=<s> holds one
+## traffic_ring_frame_space standS 40, until refine row R-253 brings it to 20 s). (P2-1191) At the frame a stand over
+## 40 s is judged by its chain (QUEUE_CEIL, space_chain.gd verdict): a queue prints on an R-253 line and passes up to
+## 90 s; a loop, a stall, a stop with no blocker or a chain ending at no granted body fails. Every overlap row prints
+## with its seed and site. KALESH_SOAK_MAKE_STAND=<s> holds one
 ## body near the pin still that long (its speed factor v0 at 0) to prove the check fails on a made stand. A body queued
 ## behind the player's standing vehicle (old ring: its chain of bodies ahead ends there; ledger: the wait graph's class
 ## foreign) is a stand the player makes: printed on its own line, not judged (a camera behind the car does not see it).
@@ -66,8 +69,15 @@ const STAND_S := 19.0
 ## listed takes STAND_BAR_S. The frame's 40 s is its lock ceiling (traffic_ring_frame_space standS 40) until R-253.
 const STAND_BAR := {"cp_inner_circle": 20.0, "ito_flyover_south": 20.0, "frame_ring_road_isbt": 40.0}
 const STAND_BAR_S := 20.0
+## (P2-1191, R-253, decisions.md 2026-12-12) A site listed here judges a stand in sight over its bar by its chain
+## (game/debug/space_chain.gd verdict): a queue (the chain ends at a granted, moving or foreign body) passes and prints
+## an R-253 line; a lock (a loop, a stall, a stop with no blocker, a chain that ends at no granted body) fails; any stand
+## over the ceiling fails. The frame's 90 s is its request age lock ceiling (reqAgeS 90, P2-1139). Seconds.
+const QUEUE_CEIL := {"frame_ring_road_isbt": 90.0}
 ## (P2-1134) The longest stand in sight is printed with its chain once it reaches this, seconds (the scenario's 15 s).
 const CHAIN_S := 15.0
+## (P2-1191) Links a stand's chain is followed for its verdict (past it: "depth reached", not a queue).
+const CHAIN_DEPTH := 30
 ## (P2-1134) A made stand (KALESH_SOAK_MAKE_STAND): from this sim time, the first body rolling within MAKE_R of the pin.
 const MAKE_T := 10.0
 const MAKE_R := 80.0
@@ -105,11 +115,26 @@ static func stand_bar(pin_id: String) -> float:
 	return float(STAND_BAR.get(pin_id, STAND_BAR_S))
 
 
-## (P2-1134) The failure text of the longest stand in sight at a site ("" when it is within the bar, pure): over the bar
-## fails, the bar itself does not; a negative or missing stand (no body stood in sight) never fails.
-static func stand_fail(pin_id: String, stand_s: float, at := "") -> String:
+## (P2-1134) The failure text of a stand in sight at a site ("" when it passes, pure): over the bar fails, the bar
+## itself does not; a negative or missing stand (no body stood in sight) never fails. (P2-1191) At a site of QUEUE_CEIL
+## a stand over the bar passes when its chain's verdict is a queue, up to the ceiling; over the ceiling it fails.
+static func stand_fail(pin_id: String, stand_s: float, at := "", verdict := "") -> String:
 	var bar := stand_bar(pin_id)
-	return "%s: a body within sight of the pin stood %.1f s, over %.0f s (%s)" % [pin_id, stand_s, bar, at] if stand_s > bar else ""
+	if stand_s <= bar:
+		return ""
+	if QUEUE_CEIL.has(pin_id):
+		var ceil_s := float(QUEUE_CEIL[pin_id])
+		if stand_s > ceil_s:
+			return "%s: a body within sight of the pin stood %.1f s, over the %.0f s ceiling (%s)" % [pin_id, stand_s, ceil_s, at]
+		if verdict.begins_with("queue"):
+			return ""
+		return "%s: a body within sight of the pin stood %.1f s, over %.0f s, and its chain is not a queue: %s (%s)" % [pin_id, stand_s, bar, verdict if verdict != "" else "no chain read", at]
+	return "%s: a body within sight of the pin stood %.1f s, over %.0f s (%s)" % [pin_id, stand_s, bar, at]
+
+
+## (P2-1191) True when a stand over the bar at this site is an R-253 queue row (printed, not failed).
+static func queue_row(pin_id: String, stand_s: float, verdict: String) -> bool:
+	return QUEUE_CEIL.has(pin_id) and stand_s > stand_bar(pin_id) and stand_fail(pin_id, stand_s, "", verdict) == ""
 
 
 ## (KALESH_SOAK_MAKE_STAND, seconds; 0 when unset) How long the made stand holds its body still.
@@ -125,7 +150,7 @@ static func _make_s() -> float:
 static func _chain_of(traffic: Node, lanes: RefCounted, a: Dictionary) -> Dictionary:
 	var ls: Dictionary = traffic.opts.get("ls", {})
 	if ls.has("jn"):
-		var ch: Dictionary = SpaceChain.chain(traffic, a.id, 8)
+		var ch: Dictionary = SpaceChain.chain(traffic, a.id, CHAIN_DEPTH)
 		var links: Array[String] = []
 		for e: Dictionary in ch.get("chain", []):
 			var req: Dictionary = e.get("req", {})
@@ -134,11 +159,16 @@ static func _chain_of(traffic: Node, lanes: RefCounted, a: Dictionary) -> Dictio
 				" req %s/%s asked %s" % [req.get("why", ""), req.get("by", ""), req.get("askedAt", "")] if not req.is_empty() else "",
 				"%s/%s" % [rm.get("why", ""), rm.get("by", "")] if not rm.is_empty() else "-", " [%s]" % e.rule if e.has("rule") else ""])
 		var cls := str((ls.wt.classes as Dictionary).get(a.id, ""))
-		return {"line": " -> ".join(links) + (" (loop)" if bool(ch.get("loop", false)) else "") + " (class %s)" % cls, "behind": cls == Waits.FOREIGN}
+		# (P2-1191) the chain's verdict, invariant A's stalled bodies read as a lock
+		var stalled := {}
+		for row: Dictionary in ls.get("stallList", []):
+			stalled[str(row.get("id", ""))] = true
+		var vd := SpaceChain.verdict(ch, stalled)
+		return {"line": " -> ".join(links) + (" (loop)" if bool(ch.get("loop", false)) else "") + " (class %s; %s)" % [cls, vd], "behind": cls == Waits.FOREIGN, "verdict": vd}
 	var sc := _stand_chain(traffic, lanes, a)
 	if str(sc.why) == "":
-		return {"line": "%s %s on %s: queued behind the player's vehicle or one nobody drives" % [a.id, a.kind, a.piece], "behind": true}
-	return {"line": str(sc.why), "behind": false}
+		return {"line": "%s %s on %s: queued behind the player's vehicle or one nobody drives" % [a.id, a.kind, a.piece], "behind": true, "verdict": ""}
+	return {"line": str(sc.why), "behind": false, "verdict": ""}
 
 
 ## The lane graph round a world point, read straight from the tiles (no meshes, no colliders).
@@ -218,8 +248,8 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int, pin_id 
 				continue
 			out.over = int(out.over) + 1
 			out.worst = maxf(float(out.worst), float(hit[2]))
-			if (out.overList as Array).size() < 3:
-				out.overList.append("%s/%s %.2f m t %.1f on %s, %s" % [A.kind, B.kind, float(hit[2]), k * DT, A.piece, B.piece])
+			# (P2-1191) every row, no cap: the soak's summary line keeps the count and the worst
+			out.overList.append("%s/%s %.2f m t %.1f on %s, %s (ids %s, %s)" % [A.kind, B.kind, float(hit[2]), k * DT, A.piece, B.piece, A.get("id", "-"), B.get("id", "-")])
 		_sight_look(traffic, lanes, out, eye, sight_m, k * DT)
 		if make_s > 0.0:
 			made = _make_stand(traffic, made, at, make_s, k * DT)
@@ -263,6 +293,8 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int, pin_id 
 			rec.s = float(pk.s)
 			rec.at = pk.at
 			rec.chain = pk.chain
+			rec["verdict"] = str(pk.get("verdict", ""))
+	_judge_peaks(out)
 	if not made.is_empty():
 		var ma: Dictionary = made.a
 		out.made = {"id": ma.id, "kind": ma.kind, "heldS": snappedf(float(made.get("peak", 0.0)), 0.1), "goneByEnd": ma.has("dead"), "from": snappedf(float(made.t0), 0.1)}
@@ -283,15 +315,32 @@ func _soak(lanes: RefCounted, at: Vector2, stand: Dictionary, seed: int, pin_id 
 	return out
 
 
+## (P2-1191) Each body's longest stand in sight (out.peaks), not behind the player's vehicle, judged by its site's rule
+## (stand_fail with its chain's verdict): sight.over counts the failed, sight.fails their texts, sight.queues the R-253
+## rows (a queue over the bar, under the ceiling) as {s, at, chain}.
+static func _judge_peaks(out: Dictionary) -> void:
+	var sg: Dictionary = out.sight
+	var pin := str(out.get("pin", ""))
+	sg["fails"] = []
+	sg["queues"] = []
+	for pk: Dictionary in (out.peaks as Dictionary).values():
+		if bool(pk.behind):
+			continue
+		var f := stand_fail(pin, float(pk.s), "%s; chain %s" % [pk.at, pk.chain], str(pk.get("verdict", "")))
+		if f != "":
+			sg.over = int(sg.over) + 1
+			(sg.fails as Array).append(f)
+		elif queue_row(pin, float(pk.s), str(pk.get("verdict", ""))):
+			(sg.queues as Array).append({"s": float(pk.s), "at": pk.at, "chain": pk.chain})
+
+
 ## (P2-1134) One look at the bodies within sight_m of the soak's sight point: the longest stand (a.wait) with its chain
-## and the bodies standing over the site's bar (each counted once), apart from those queued behind the player's standing
-## vehicle (out.behind, printed, not judged); on the space ledger the longest junction request age. A body standing
+## and each body's longest stand (out.peaks, judged at the seed's end), marked when it queues behind the player's
+## standing vehicle (out.behind, printed, not judged); on the space ledger the longest junction request age. A body standing
 ## CHAIN_S or more has its chain read at most once a second (_chain_of); the made stand's body is always judged.
 func _sight_look(traffic: Node, lanes: RefCounted, out: Dictionary, eye: Vector3, sight_m: float, now: float) -> void:
-	var sg: Dictionary = out.sight
 	var ls: Dictionary = traffic.opts.get("ls", {})
 	var jn: Variant = ls.get("jn")
-	var bar := stand_bar(str(out.get("pin", "")))
 	for a: Dictionary in traffic.agents:
 		if a.has("dead") or not Live.near_eye(eye, a.p, sight_m):
 			continue
@@ -301,15 +350,14 @@ func _sight_look(traffic: Node, lanes: RefCounted, out: Dictionary, eye: Vector3
 			a["sq"] = now
 			a["sqp"] = bool(ch.behind) and not a.has("made")
 			a["sch"] = str(ch.line)
+			a["scv"] = str(ch.get("verdict", ""))
 		var behind := w >= CHAIN_S and bool(a.get("sqp", false))
-		if w > bar and not behind and not a.has("sov"):
-			a["sov"] = true
-			sg.over = int(sg.over) + 1
-		# each body's longest stand, with its class then (a body is classed once it has stood CHAIN_S)
+		# each body's longest stand, with its class and chain verdict then (a body is classed once it has stood CHAIN_S);
+		# (P2-1191) judged from these peaks at the end of the seed (_judge_peaks)
 		var pk: Dictionary = (out.peaks as Dictionary).get(a.id, {})
 		if w > float(pk.get("s", 0.0)):
 			(out.peaks as Dictionary)[a.id] = {"s": w, "behind": behind, "at": "%s %s on %s, t %.1f" % [a.id, a.kind, a.piece, now],
-				"chain": str(a.get("sch", "")) if w >= CHAIN_S else ""}
+				"chain": str(a.get("sch", "")) if w >= CHAIN_S else "", "verdict": str(a.get("scv", "")) if w >= CHAIN_S else ""}
 		if jn != null:
 			var ra := JxOrder.req_age(jn, a.id, float(traffic.now))
 			if ra > float(out.age.s):
@@ -473,7 +521,7 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 	var wait_max := 0.0
 	var by_place := {"jx": {"dead": 0, "held": 0.0, "at": "", "list": []}, "lane": {"dead": 0, "held": 0.0, "at": "", "list": []}}
 	var seed0 := int(OS.get_environment("KALESH_SOAK_SEED0")) if OS.get_environment("KALESH_SOAK_SEED0") != "" else 7
-	var sight := {"s": 0.0, "at": "", "chain": "", "over": 0}
+	var sight := {"s": 0.0, "at": "", "chain": "", "over": 0, "verdict": "", "fails": [], "queues": []}
 	var behind := {"s": 0.0, "at": "", "chain": ""}
 	var age := {"s": 0.0, "at": "", "on": false}
 	var mades: Array[String] = []
@@ -487,6 +535,11 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 			sight.s = float(rg.s)
 			sight.at = "seed %d %s" % [seed0 + seed, rg.at]
 			sight.chain = str(rg.chain)
+			sight.verdict = str(rg.get("verdict", ""))
+		for f: String in rg.get("fails", []):
+			(sight.fails as Array).append("seed %d %s" % [seed0 + seed, f])
+		for q: Dictionary in rg.get("queues", []):
+			(sight.queues as Array).append({"s": float(q.s), "line": "seed %d stand %.1f s %s; chain %s" % [seed0 + seed, float(q.s), q.at, q.chain]})
 		if float(r.behind.s) > float(behind.s):
 			behind.s = float(r.behind.s)
 			behind.at = "seed %d %s" % [seed0 + seed, r.behind.at]
@@ -540,12 +593,12 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		tick_ms += float(r.tickMs) / _seeds()
 		look_ms += float(r.lookMs) / _seeds()
 		for s: String in r.overList:
-			if list.size() < 4:
-				list.append("seed %d %s" % [seed0 + seed, s])
+			list.append("seed %d %s" % [seed0 + seed, s])
 	print("    %s: %d seeds x %d s: overlaps over %.2f m %d (worst %.2f m), guard holds %d, longest hold %.1f s, agents up to %d, put down %d, tick %.3f ms (the soak's own look %.3f ms), %s, %.1f s wall" % [
 		pin_id, _seeds(), int(_soak_s()), OVER_M, over, worst, holds, held, most, put, tick_ms, look_ms, str(Check.machine_load().line), (Time.get_ticks_msec() - t0) / 1000.0])
+	# (P2-1191) every overlap row with its seed and site
 	for s: String in list:
-		print("      " + s)
+		print("      overlap at %s: %s" % [pin_id, s])
 	if worst_hold != "":
 		print("      longest hold: " + worst_hold)
 	print("      longest stand on a junction path %.1f s: %s" % [jx, jx_why])
@@ -565,10 +618,20 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		"%.1f s (%s)" % [float(age.s), age.at] if bool(age.on) and str(age.at) != "" else ("0.0 s" if bool(age.on) else "none (the old ring keeps no junction requests)")])
 	if float(sight.s) >= CHAIN_S and str(sight.chain) != "":
 		print("        longest stand's chain: " + str(sight.chain))
+	# (P2-1191) every queue stand over the bar at a site judged by its chain, on an R-253 line, the longest beside them
+	if QUEUE_CEIL.has(pin_id):
+		var qs: Array = sight.queues
+		qs.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return float(x.s) > float(y.s))
+		print("      R-253 queue stands over %.0f s (under the %.0f s ceiling, not failed): %d, longest %s" % [bar, float(QUEUE_CEIL[pin_id]), qs.size(), "%.1f s" % float(qs[0].s) if not qs.is_empty() else "none"])
+		for q: Dictionary in qs:
+			print("        R-253 %s" % q.line)
 	print("      in sight, queued behind the player's standing vehicle (not judged): longest %.1f s%s" % [float(behind.s), " (%s; %s)" % [behind.at, behind.chain] if str(behind.at) != "" else ""])
 	for m: String in mades:
 		print("        made stand: " + m)
-	t.ok(stand_fail(pin_id, float(sight.s)) == "", stand_fail(pin_id, float(sight.s), "%s; chain %s" % [sight.at, sight.chain]) if float(sight.s) > bar else "%s: no body within sight of the pin stood over %.0f s (longest %.1f s)" % [pin_id, bar, float(sight.s)])
+	# (P2-1191) every body's longest stand in sight judged (at a QUEUE_CEIL site by its chain), not only the longest
+	var fails: Array = sight.fails
+	t.ok(fails.is_empty(), "%s: %d stands in sight failed: %s" % [pin_id, fails.size(), fails.slice(0, 4)] if not fails.is_empty() else "%s: no body within sight of the pin stood over %.0f s%s (longest %.1f s, %s)" % [pin_id, bar,
+		" unless a queue under %.0f s" % float(QUEUE_CEIL[pin_id]) if QUEUE_CEIL.has(pin_id) else "", float(sight.s), sight.verdict if str(sight.verdict) != "" else "no chain"])
 	if _space():
 		var dl := int(spc.deadLocks)
 		print("      within %d m of the pin every 2 s: bodies median %d, rolling median %d (max %d)" % [int(MOVE_R), _median(spc.near), _median(spc.rolling), (spc.rolling as Array).max() if not (spc.rolling as Array).is_empty() else 0])
@@ -579,7 +642,7 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		# (P2-1137) invariant A: a body whose speed reads over STAND_V (0.3 m/s) for 3 s advances 0.05 m or more
 		print("      invariant A (reads moving, advances): stalls %d%s" % [int(spc.stall), " %s" % [spc.stallList] if int(spc.stall) > 0 else ""])
 		t.ok(int(spc.stall) == 0, "%s (space): no body reads over %.1f m/s for %.0f s and advances under %.2f m (%d did: %s)" % [pin_id, SpaceRing.STAND_V, SpaceRing.STALL_S, SpaceRing.STALL_M, int(spc.stall), spc.stallList])
-		t.ok(over == 0, "%s (space): no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
+		t.ok(over == 0, "%s (space): no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list.slice(0, 4)])
 		t.ok(dl == 0, "%s (space): no dead lock by the wait graph (%d loops stood %d s within sight of the pin)" % [pin_id, dl, int(Waits.LOOP_S)])
 		t.ok(int(spc.noBlocker) == 0, "%s (space): every stop names a blocker (%d did not: %s)" % [pin_id, int(spc.noBlocker), spc.lists])
 		# (P2-1112) no body stands HELD_S on a junction path (the ring's junction watch, seen or not)
@@ -589,7 +652,7 @@ func _site(pin_id: String, open_by := "", lanes_by := "") -> void:
 		var clean := over == 0 and held < HELD_S and dead == 0
 		print("      %s: %s, not judged here: %s" % [pin_id, "clean in this run" if clean else "OPEN (%d overlap checks, worst %.2f m, longest hold %.1f s, %d dead locks)" % [over, worst, held, dead], open_by])
 		return
-	t.ok(over == 0, "%s: no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list])
+	t.ok(over == 0, "%s: no two bodies over %.2f m inside each other (%d checks did, worst %.2f m: %s)" % [pin_id, OVER_M, over, worst, list.slice(0, 4)])
 	if lanes_by != "":
 		var jxp: Dictionary = by_place.jx
 		t.ok(float(jxp.held) < HELD_S, "%s: on junction paths no body held still by the guard for %d s (longest %.1f s: %s)" % [pin_id, int(HELD_S), float(jxp.held), jxp.at])
@@ -630,6 +693,37 @@ func test_the_in_sight_stand_bar_by_site() -> void:
 	print("    stand bar [site, stand s, fails] %s" % [rows])
 	t.ok("frame_ring_road_isbt" in stand_fail("frame_ring_road_isbt", 41.0, "chain") and "chain" in stand_fail("frame_ring_road_isbt", 41.0, "chain"), "the failure names the site and carries the chain")
 
+
+## (P2-1191, pure: runs without the tiles) A frame stand over 40 s is judged by its chain (space_chain.gd verdict, as
+## R-253 and decisions.md 2026-12-12 say): it fails as a loop, a stall, a stop with no blocker or a chain that ends at a
+## standing body with no grant, passes as a queue (the chain ends at a moving, granted or foreign body) and prints an
+## R-253 row, and fails over the 90 s ceiling whatever its chain; the CP arc and ITO keep their 20 s bar for a queue too.
+func test_the_frame_stand_is_judged_by_its_chain() -> void:
+	var stand := {"id": "9", "kind": "two_wheeler", "speed": 0.0, "wait": 52.6}
+	var mid := {"id": "40", "kind": "car", "speed": 0.0, "wait": 50.0}
+	var chains := {
+		"queue moving": {"chain": [stand.merged({"next": "40"}), mid.merged({"next": "41"}), {"id": "41", "kind": "bus", "speed": 4.2, "next": null}], "loop": false},
+		"queue granted": {"chain": [stand.merged({"next": "40"}), mid.merged({"next": "42"}), {"id": "42", "kind": "car", "speed": 0.0, "held": {"path": "f:jf4963.6:0"}, "next": null}], "loop": false},
+		"queue foreign": {"chain": [stand.merged({"next": "f0"}), {"id": "f0", "kind": "foreign", "speed": 0.0, "next": null}], "loop": false},
+		"loop": {"chain": [stand.merged({"next": "40"}), mid.merged({"next": "9"})], "loop": true},
+		"stall": {"chain": [stand.merged({"next": "40"}), mid.merged({"next": "41"}), {"id": "41", "kind": "bus", "speed": 4.2, "next": null}], "loop": false},
+		"no blocker": {"chain": [stand.merged({"next": null})], "loop": false},
+		"no grant": {"chain": [stand.merged({"next": "40"}), mid.merged({"next": null})], "loop": false},
+	}
+	var rows := []
+	for w: Array in [["queue moving", "frame_ring_road_isbt", 52.6, false], ["queue granted", "frame_ring_road_isbt", 52.6, false],
+			["queue foreign", "frame_ring_road_isbt", 70.0, false], ["loop", "frame_ring_road_isbt", 52.6, true], ["stall", "frame_ring_road_isbt", 52.6, true],
+			["no blocker", "frame_ring_road_isbt", 52.6, true], ["no grant", "frame_ring_road_isbt", 52.6, true], ["queue moving", "frame_ring_road_isbt", 90.0, false],
+			["queue moving", "frame_ring_road_isbt", 90.5, true], ["queue granted", "frame_ring_road_isbt", 120.0, true], ["loop", "frame_ring_road_isbt", 39.0, false],
+			["queue moving", "cp_inner_circle", 20.5, true], ["queue granted", "ito_flyover_south", 25.0, true], ["loop", "cp_inner_circle", 19.0, false]]:
+		var vd := SpaceChain.verdict(chains[w[0]], {"40": true} if str(w[0]) == "stall" else {})
+		var f := stand_fail(str(w[1]), float(w[2]), "x", vd)
+		var q := queue_row(str(w[1]), float(w[2]), vd)
+		rows.append([w[0], w[1], w[2], vd, f != "", q])
+		t.ok((f != "") == bool(w[3]), "%s stand %.1f s, chain %s: %s ('%s')" % [w[1], float(w[2]), vd, "fails" if bool(w[3]) else "passes", f])
+		t.ok(q == (not bool(w[3]) and float(w[2]) > stand_bar(str(w[1]))), "%s stand %.1f s (%s) is %san R-253 queue row" % [w[1], float(w[2]), vd, "" if q else "not "])
+	print("    frame stand by chain [chain, site, stand s, verdict, fails, R-253 row] %s" % [rows])
+	t.ok(SpaceChain.verdict({"chain": [stand.merged({"next": "40"})], "loop": false}) == "depth reached", "a chain cut at its depth is not read as a queue")
 
 static func _median(xs: Array) -> int:
 	if xs.is_empty():
