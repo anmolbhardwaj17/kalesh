@@ -1,6 +1,6 @@
 {
   "_doc": "Written only by node harness/bin/task.mjs. Phases run in order; P0 (ADOPT + STYLE DISCOVERY) waits for the owner by design and needs task.mjs signoff and task.mjs archsignoff before its gate passes. Later phases are added by the planner at the end of P0 (task.mjs phase-add) from the game's real state.",
-  "updated": "2026-12-12T10:25:14.633Z",
+  "updated": "2026-12-12T10:39:08.953Z",
   "phases": [
     {
       "id": "P0",
@@ -42669,7 +42669,7 @@
       "agent": "cutroom-showrunner",
       "priority": 3,
       "kind": "feature",
-      "status": "doing",
+      "status": "done",
       "attempts": 1,
       "notes": [
         "Editor animatic: seam at the satellite handover steps 0.102 (limit 0.02), content mismatch; canopy pass at 6.0 to 6.6 s; pole accent 3 frames early. DP revising the plan. Tool fault for the builder: assemble checks go blind once titles are on (0 of 0 cuts, seam NaN).",
@@ -42681,7 +42681,10 @@
       "type": "reel",
       "lane": "reel",
       "order": 170,
-      "started": "2026-12-12T01:05:29.459Z"
+      "started": "2026-12-12T01:05:29.459Z",
+      "done": "2026-12-12T10:39:08.935Z",
+      "summary": "Piece 1 draft run to the end of finish: brief, treatment, scout, plan (round 2), animatic, final plates 1080x1920 with the satellite drape, edit, sound, grade, delivery. One take, 14.5 s, hook line whole by 0.4 s, seam 0.005, street on the drop 0.4 frame early (drop detected 0.000 s off), mix -14.1 LUFS, J cut lead 0.500 s. Scout: subject and edge in range; the blockout flag reads the zones.json state (all 82 zones are state blockout), so line 2 was judged by the frames, which show only built street in the corridor. Tools added: scout ground height fix, seam join, wire and tree clearance, drape, picture-under-titles checks. Strip, timeline, phone and finish sheets read. Stays DRAFT, not for posting. check:merge OK 00c2d6217.",
+      "commit": "00c2d6217"
     },
     {
       "id": "P2X-015",
