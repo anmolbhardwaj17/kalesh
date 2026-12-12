@@ -4301,3 +4301,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 07:28 refine R-357 added from P2-1166 [10m] combat: the pistol is a stand-in until P2-1171
 - 2026-12-12 07:28 [P2-1167] start (attempt 1): Search area on the minimap and the map screen, with the police tint on the compass
 - 2026-12-12 07:29 [P2-1191] failed attempt 1: Overlaps fixed (frame soak 0 over 0.05 m, was 83), but the line run-on past a kink slows the frame junction: 121 stands fail the frame rule (longest 213 s), cluster ceiling 16 to 17 a minute against 20, one loop lock at the lane drop (seed 8, two-wheelers 161 and 76, 193 s). Next: keep the claim pad fix, run on only short bodies and only where the claim reaches the piece end, get the cluster test back to 20 before soaking, check the loop lock.
+- 2026-12-12 07:29 [P2-1191] start (attempt 2): Frame ring overlaps on the space ledger: side by side lanes on f:s1841 and the f:jf4962.0 merge onto f:s1578.3
