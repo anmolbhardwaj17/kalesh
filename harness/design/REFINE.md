@@ -2,7 +2,7 @@
 
 Written by `node harness/bin/task.mjs` from `harness/state/refine.json` (P2-1078). Do not edit this page by hand: every `task.mjs done --refine`, `refine add`, `refine close` and `refine page` writes it again. Flow reset: `harness/design/audits/2026-12-09_FLOW_RESET.md` 3.2.
 
-Rows: 360 (open 314, closed 46). Open by sev: car 35, 10m 76, 3m 48, perf 29, check 126.
+Rows: 365 (open 319, closed 46). Open by sev: car 35, 10m 78, 3m 48, perf 29, check 129.
 
 ## How to use it
 
@@ -23,6 +23,7 @@ None: no system has 2 open rows of one class.
 - traffic: 45 (car 9, 10m 2, 3m 1, perf 9, check 24)
 - missions: 14 (car 1, 10m 3, 3m 4, check 6)
 - harness: 11 (check 11)
+- police: 9 (10m 3, perf 1, check 5)
 - combat: 8 (10m 1, 3m 2, check 5)
 - film: 8 (10m 1, 3m 1, check 6)
 - map screen: 8 (10m 6, check 2)
@@ -37,7 +38,6 @@ None: no system has 2 open rows of one class.
 - film beat map: 4 (check 4)
 - gps: 4 (car 2, 10m 1, perf 1)
 - plot_barricade: 4 (3m 4)
-- police: 4 (10m 1, perf 1, check 2)
 - save: 4 (car 1, check 3)
 - streaming: 4 (perf 3, check 1)
 - wall_railing: 4 (10m 1, 3m 3)
@@ -110,7 +110,7 @@ None: no system has 2 open rows of one class.
 - world/props: 1 (car 1)
 - Yamuna: 1 (10m 1)
 
-## Open rows (314)
+## Open rows (319)
 
 | Id | Date | Source | System | Class | Sev | Where | What | From |
 |---|---|---|---|---|---|---|---|---|
@@ -428,6 +428,11 @@ None: no system has 2 open rows of one class.
 | R-358 | 12-12 | self | hud | - | 10m | minimap police | the officer dot has no glow and touches the arrow disc, so it reads as a blip more than as police | P2-1167 |
 | R-359 | 12-12 | self | hud | - | 10m | minimap search | the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest | P2-1167 |
 | R-360 | 12-12 | self | hud | - | 10m | compass | the police tint on the small faint letters is hard to see in a still | P2-1167 |
+| R-361 | 12-12 | self | police | - | 10m | officer look | the officers are the player's own body with a khaki tint, so they read as clones of the player (planned officer looks stand-in) | P2-1168 |
+| R-362 | 12-12 | self | police | - | 10m | busted | after the bust the officer keeps his fists up and the lock brackets stay on him | P2-1168 |
+| R-363 | 12-12 | self | police | - | check | spawn | officers can appear in view 120 m away; spawn out of sight first | P2-1168 |
+| R-364 | 12-12 | self | police | - | check | coverage | only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post) | P2-1168 |
+| R-365 | 12-12 | self | police | - | check | search | the footpath search after losing sight is built but no scenario drives it | P2-1168 |
 
 ## Closed rows (46)
 

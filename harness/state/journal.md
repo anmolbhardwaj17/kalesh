@@ -4307,3 +4307,9 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 07:55 refine R-359 added from P2-1167 [10m] hud: the whole panel stays tinted red inside the circle; fade the fill toward the middle so the edge stays strongest
 - 2026-12-12 07:55 refine R-360 added from P2-1167 [10m] hud: the police tint on the small faint letters is hard to see in a still
 - 2026-12-12 07:55 [P2-1168] start (attempt 1): Foot police at wanted level 1: officers run to the player, whistle, and arrest when they hold him
+- 2026-12-12 08:34 [P2-1168] done: Foot police at level 1: two officers route along the footpaths from the post, reach a player 120 m away in 37.8 and 38.7 s (0 ticks in geometry, 0 on a live lane), whistle event and barks, bust after 3.0 s held, escape when moving off at 2.5 s, 0 pistol shots at level 1. Closes R-356 and R-248. check:merge OK a067c9a23, 0 console errors, day shots read.
+- 2026-12-12 08:34 refine R-361 added from P2-1168 [10m] police: the officers are the player's own body with a khaki tint, so they read as clones of the player (planned officer looks stand-in)
+- 2026-12-12 08:34 refine R-362 added from P2-1168 [10m] police: after the bust the officer keeps his fists up and the lock brackets stay on him
+- 2026-12-12 08:34 refine R-363 added from P2-1168 [check] police: officers can appear in view 120 m away; spawn out of sight first
+- 2026-12-12 08:34 refine R-364 added from P2-1168 [check] police: only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post)
+- 2026-12-12 08:34 refine R-365 added from P2-1168 [check] police: the footpath search after losing sight is built but no scenario drives it

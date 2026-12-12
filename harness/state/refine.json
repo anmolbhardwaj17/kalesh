@@ -4540,6 +4540,66 @@
       "what": "the police tint on the small faint letters is hard to see in a still",
       "from": "P2-1167",
       "state": "open"
+    },
+    {
+      "id": "R-361",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "10m",
+      "where": "officer look",
+      "what": "the officers are the player's own body with a khaki tint, so they read as clones of the player (planned officer looks stand-in)",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-362",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "10m",
+      "where": "busted",
+      "what": "after the bust the officer keeps his fists up and the lock brackets stay on him",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-363",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "spawn",
+      "what": "officers can appear in view 120 m away; spawn out of sight first",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-364",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "coverage",
+      "what": "only PD-01 and PD-02 have footpaths; police booth props are not posts yet (group police_post)",
+      "from": "P2-1168",
+      "state": "open"
+    },
+    {
+      "id": "R-365",
+      "date": "2026-12-12",
+      "source": "self",
+      "system": "police",
+      "class": "",
+      "sev": "check",
+      "where": "search",
+      "what": "the footpath search after losing sight is built but no scenario drives it",
+      "from": "P2-1168",
+      "state": "open"
     }
   ],
   "notes": [
