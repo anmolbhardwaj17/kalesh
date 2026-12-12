@@ -4354,3 +4354,4 @@ Older lines: harness/state/journal_archive/<date>.md, one file per day, word for
 - 2026-12-12 16:13 refine R-050 closed by P2-1169
 - 2026-12-12 16:15 [P2-1170] start (attempt 1): Busted and wasted outcomes: wake at a station or a hospital, pay 10 percent, a mission fail inside a mission
 - 2026-12-12 16:15 [P2-497] start (attempt 1): Preflight, picture: the measurable basics, each with a real case
+- 2026-12-12 16:29 mentor message mmxkay01l handled (triage answer): Answered in the terminal: you picked Godot on 2026-11-10 because its files are text that builders can write, test and diff without a screen; Unreal's are binary and its editor needs a big GPU window. Switching now would throw away about 720 finished tasks. Recommend staying; say if you want an Unreal look-quality test as a side check.
