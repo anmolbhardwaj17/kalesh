@@ -87,12 +87,12 @@ func set_visibility(v: String) -> bool:
 
 
 ## One reading a frame. Busy (Dynamic shows the strip) is any of: in a vehicle, on a mission, a target set, a marker
-## on the strip.
-func seen(in_vehicle: bool, on_mission: bool, has_target: bool, markers: int) -> void:
-	busy = in_vehicle or on_mission or has_target or markers > 0
+## on the strip, wanted (P2-1167: the police tint on the letters).
+func seen(in_vehicle: bool, on_mission: bool, has_target: bool, markers: int, wanted := false) -> void:
+	busy = in_vehicle or on_mission or has_target or markers > 0 or wanted
 	if busy:
 		calm_t = 0.0
-		why = "vehicle" if in_vehicle else ("mission" if on_mission else ("target" if has_target else "markers"))
+		why = "wanted" if wanted else ("vehicle" if in_vehicle else ("mission" if on_mission else ("target" if has_target else "markers")))
 
 
 func step(dt: float) -> void:

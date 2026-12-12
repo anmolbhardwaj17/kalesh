@@ -6,6 +6,7 @@ extends RefCounted
 
 const Model := preload("res://ui/map_screen/map_model.gd")
 const Words := preload("res://ui/hud/hud_words.gd")
+const Police := preload("res://ui/hud/police_view.gd")
 const BG := Color(0.07, 0.08, 0.09, 0.94)
 const INK := Color(0.95, 0.95, 0.92)
 const DIM := Color(0.72, 0.72, 0.7)
@@ -33,6 +34,8 @@ static func draw(c: Control, s: Node) -> void:
 	var fs := int(16 * k)
 	if bool(model.shown.districts):
 		_districts(c, s, off, font, fs)
+	# P2-1167: the police search circle while wanted, under the route and the markers
+	Police.draw_map(c, view.get("search"), off, k)
 	if view.route.size() > 1:
 		var col := WAYPOINT if view.waypoint != null and str(view.waypoint.kind) == "waypoint" else OBJECTIVE
 		var pts := PackedVector2Array()
